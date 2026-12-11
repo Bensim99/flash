@@ -21,6 +21,15 @@ const themes = {
   berry: [[.85,.26,.62],[.48,.2,.75],true], midnight: [[.17,.18,.4],[.05,.06,.16],true],
   graphite: [[.34,.36,.4],[.17,.18,.2],true],
 };
+
+const arts = {
+ voyager: `<rect width="600" height="300" fill="#0b0d2a"/>${Array.from({length:40},(_, i)=>`<circle cx="${(i*97)%600}" cy="${(i*53)%300}" r="${1+(i%3)*0.6}" fill="#fff" opacity=".7"/>`).join('')}<circle cx="70" cy="220" r="34" fill="#3b82f6"/><circle cx="62" cy="212" r="10" fill="#22c55e"/><path d="M110 200 C260 120 380 120 470 150" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 8" fill="none"/><g transform="translate(470 150) rotate(-15)"><rect x="-22" y="-10" width="44" height="20" rx="4" fill="#d1d5db"/><circle cx="-26" cy="0" r="14" fill="#f3f4f6"/><rect x="22" y="-3" width="46" height="6" fill="#9ca3af"/></g><text x="300" y="255" fill="#fbbf24" font-size="26" font-weight="700" text-anchor="middle" font-family="Inter">1 light-day</text>`,
+ eclipse: `<rect width="600" height="300" fill="#0b1026"/><circle cx="300" cy="150" r="96" fill="#fde68a" opacity=".25"/><circle cx="300" cy="150" r="76" fill="#fde68a" opacity=".55"/><circle cx="300" cy="150" r="62" fill="#fff7d6"/><circle cx="300" cy="150" r="60" fill="#05060f"/>${Array.from({length:16},(_, i)=>`<line x1="${300+Math.cos(i*Math.PI/8)*80}" y1="${150+Math.sin(i*Math.PI/8)*80}" x2="${300+Math.cos(i*Math.PI/8)*125}" y2="${150+Math.sin(i*Math.PI/8)*125}" stroke="#fde68a" stroke-width="3" opacity=".6"/>`).join('')}`,
+ comet: `<rect width="600" height="300" fill="#07122e"/>${Array.from({length:35},(_, i)=>`<circle cx="${(i*131)%600}" cy="${(i*71)%300}" r="1.5" fill="#fff" opacity=".7"/>`).join('')}<defs><linearGradient id="t" x1="1" x2="0"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#bae6fd" stop-opacity="0"/></linearGradient></defs><path d="M470 120 L40 40 L40 100 Z" fill="url(#t)" opacity=".9"/><circle cx="470" cy="125" r="30" fill="#e0f2fe"/><circle cx="470" cy="125" r="16" fill="#7dd3fc"/>`,
+ pitch: `<rect width="600" height="300" fill="#15803d"/><rect x="30" y="20" width="540" height="260" fill="none" stroke="#fff" stroke-width="4"/><line x1="300" y1="20" x2="300" y2="280" stroke="#fff" stroke-width="4"/><circle cx="300" cy="150" r="48" fill="none" stroke="#fff" stroke-width="4"/><rect x="30" y="90" width="70" height="120" fill="none" stroke="#fff" stroke-width="4"/><rect x="500" y="90" width="70" height="120" fill="none" stroke="#fff" stroke-width="4"/><circle cx="300" cy="150" r="22" fill="#fff"/><path d="M300 138 l11 8 -4 13 h-14 l-4 -13z" fill="#111"/>`,
+ coin: `<rect width="600" height="300" fill="#3b1d0a"/><circle cx="300" cy="150" r="110" fill="#f59e0b"/><circle cx="300" cy="150" r="92" fill="none" stroke="#fde68a" stroke-width="6"/><text x="300" y="195" font-size="130" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter">₿</text>`,
+ net: `<rect width="600" height="300" fill="#2e1065"/>${[[100,60],[100,150],[100,240],[300,40],[300,110],[300,190],[300,260],[500,100],[500,200]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#f0abfc"/>`).join('')}${[[100,60,300,40],[100,60,300,110],[100,150,300,110],[100,150,300,190],[100,240,300,190],[100,240,300,260],[300,40,500,100],[300,110,500,100],[300,110,500,200],[300,190,500,200],[300,260,500,200]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#f0abfc" stroke-width="3" opacity=".6"/>`).join('')}`,
+};
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 function html(f, side, n, total) {
@@ -34,12 +43,12 @@ function html(f, side, n, total) {
    <div style="display:flex;align-items:center;gap:20px;align-self:flex-start;background:${dark?'rgba(0,0,0,.28)':'rgba(255,255,255,.55)'};
      padding:14px 30px 14px 22px;border-radius:999px;font-weight:600;font-size:34px">
      <span style="font-size:44px">${f.emoji}</span>${esc(f.deck)}</div>
-   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:44px">
-    <div><div style="font-size:30px;font-weight:700;letter-spacing:5px;color:${secondary};margin-bottom:36px">QUESTION</div>
-     <div style="font-size:${side==='q'?84:62}px;line-height:1.18;font-weight:700">${esc(f.q)}</div></div>
+   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:${f.art?30:44}px;padding:${f.art?'24px 0':'0'}">
+    ${f.art?`<svg viewBox="0 0 600 300" style="width:${side==='a'?'50%':'100%'};align-self:center;border-radius:36px;flex:none">${arts[f.art]}</svg>`:''}<div><div style="font-size:30px;font-weight:700;letter-spacing:5px;color:${secondary};margin-bottom:${f.art?20:36}px">QUESTION</div>
+     <div style="font-size:${f.art?(side==='q'?60:46):(side==='q'?84:62)}px;line-height:1.18;font-weight:700">${esc(f.q)}</div></div>
     ${side==='a'?`<div style="height:3px;background:${secondary};opacity:.45"></div>
     <div><div style="font-size:30px;font-weight:700;letter-spacing:5px;color:${secondary};margin-bottom:36px">ANSWER</div>
-     <div style="font-size:56px;line-height:1.25;font-weight:500">${esc(f.a)}</div></div>`:''}
+     <div style="font-size:${f.art?44:56}px;line-height:1.25;font-weight:500">${esc(f.a)}</div></div>`:''}
    </div>
    <div style="display:flex;justify-content:space-between;font-size:30px;color:${secondary};font-weight:500">
      <span>Flash Them</span><span>${side==='q'?'Swipe for the answer →':`${n} / ${total}`}</span></div>
