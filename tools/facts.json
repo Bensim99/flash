@@ -184,5 +184,75 @@
   "a": "\"Attention Is All You Need\" by Vaswani and colleagues at Google.",
   "source": "https://research.google/pubs/attention-is-all-you-need/",
   "caption": "The paper behind modern AI. 🤖"
+ },
+ {
+  "deck": "Space",
+  "emoji": "🚀",
+  "theme": "ocean",
+  "art": "rocket",
+  "q": "NASA plans to roll the Artemis III \"short stack\" to Pad 39B, no earlier than Dec 28. What is the test?",
+  "a": "A wet dress rehearsal: fueling the SLS rocket without its top half to practice the countdown.",
+  "source": "https://newspaceeconomy.ca/2026/12/10/artemis-iii-short-stack-rollout-december-28-kennedy/",
+  "caption": "Artemis III's rocket heads to the pad. 🚀"
+ },
+ {
+  "deck": "Sports",
+  "emoji": "⛷️",
+  "theme": "sky",
+  "art": "snow",
+  "q": "Which two places in Italy co-hosted the 2026 Winter Olympics?",
+  "a": "Milan and Cortina d'Ampezzo. The Games ran February 6 to 22, 2026.",
+  "source": "https://www.olympics.com/en/news/the-countdown-towards-milano-cortina-2026-begins",
+  "caption": "Two host cities, one Winter Olympics. ⛷️"
+ },
+ {
+  "deck": "Space",
+  "emoji": "🌑",
+  "theme": "graphite",
+  "art": "eclipse",
+  "q": "When is the next total solar eclipse after the one in August 2026?",
+  "a": "August 2, 2027, crossing Spain and Egypt, with one of the longest totalities of the century.",
+  "source": "https://skyandtelescope.org/astronomy-news/plan-for-the-2027-eclipse-of-the-century-one-year-from-now/",
+  "caption": "Mark your calendar: August 2, 2027. 🌑"
+ },
+ {
+  "deck": "Space",
+  "emoji": "🔭",
+  "theme": "midnight",
+  "art": "telescope",
+  "q": "The James Webb Space Telescope launched on Christmas Day. Which year, and what light does it mainly see?",
+  "a": "2021, five years ago this month. Webb mainly sees infrared light.",
+  "source": "https://www.space.com/21925-james-webb-space-telescope-jwst.html",
+  "caption": "Webb turns 5 this Christmas. 🔭"
+ },
+ {
+  "deck": "Space",
+  "emoji": "🛰️",
+  "theme": "berry",
+  "art": "voyager",
+  "q": "Which launched first in 1977, Voyager 1 or Voyager 2?",
+  "a": "Voyager 2, in August 1977. Voyager 1 followed about two weeks later and overtook it.",
+  "source": "https://www.nasa.gov/image-article/voyager-2-launched-before-voyager-1/",
+  "caption": "The Voyager numbering twist. 🛰️"
+ },
+ {
+  "deck": "Tech",
+  "emoji": "₿",
+  "theme": "sunset",
+  "art": "coin",
+  "q": "After the April 2024 halving, how many bitcoins does a miner earn per block?",
+  "a": "3.125 BTC, half of the previous 6.25 reward.",
+  "source": "https://www.kraken.com/learn/bitcoin-halving-history",
+  "caption": "What the 2024 halving changed. ₿"
+ },
+ {
+  "deck": "Tech",
+  "emoji": "💬",
+  "theme": "forest",
+  "art": "net",
+  "q": "On what date did ChatGPT launch to the public?",
+  "a": "November 30, 2022. It was released as a free research preview.",
+  "source": "https://openai.com/index/chatgpt/",
+  "caption": "The day chatbots went mainstream. 💬"
  }
 ]
