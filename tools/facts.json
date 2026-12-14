@@ -254,5 +254,45 @@
   "a": "November 30, 2022. It was released as a free research preview.",
   "source": "https://openai.com/index/chatgpt/",
   "caption": "The day chatbots went mainstream. 💬"
+ },
+ {
+  "deck": "History",
+  "emoji": "🧭",
+  "theme": "ocean",
+  "art": "pole",
+  "q": "On December 14, 1911, which explorer's team became the first to reach the South Pole?",
+  "a": "Roald Amundsen's Norwegian team. Robert Falcon Scott's party arrived more than a month later, on January 18, 1912.",
+  "source": "https://www.history.com/this-day-in-history/december-14/amundsen-reaches-south-pole",
+  "caption": "Reached the bottom of the world on this day. 🧭"
+ },
+ {
+  "deck": "History",
+  "emoji": "✈️",
+  "theme": "paper",
+  "art": "biplane",
+  "q": "How far did the Wright brothers' first powered flight travel on December 17, 1903?",
+  "a": "About 120 feet, piloted by Orville. The longest flight that day, by Wilbur, covered 852 feet in 59 seconds.",
+  "source": "https://www.nps.gov/wrbr/learn/historyculture/thefirstflight.htm",
+  "caption": "Shorter than a Boeing 747's wingspan, and it changed everything. ✈️"
+ },
+ {
+  "deck": "Nature",
+  "emoji": "❄️",
+  "theme": "lavender",
+  "art": "solstice",
+  "q": "What happens at the December solstice on December 21, 2026?",
+  "a": "It is the shortest day of the year in the Northern Hemisphere and the start of astronomical winter. In the Southern Hemisphere it is the summer solstice.",
+  "source": "https://www.fox5ny.com/news/winter-solstice-2026-exact-date-time-shortest-day-year-arrives",
+  "caption": "The shortest day is almost here. ❄️"
+ },
+ {
+  "deck": "Space",
+  "emoji": "🌠",
+  "theme": "graphite",
+  "art": "meteors",
+  "q": "The Geminid meteor shower comes from debris left by what kind of object?",
+  "a": "An asteroid, 3200 Phaethon. At its peak the shower can produce about 50 meteors per hour under dark skies.",
+  "source": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/",
+  "caption": "Shooting stars from a rock, not a comet. 🌠"
  }
 ]
