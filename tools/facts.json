@@ -314,5 +314,75 @@
   "a": "342 chests, in the protest known as the Boston Tea Party, organized by Samuel Adams and the Sons of Liberty.",
   "source": "https://www.history.com/this-day-in-history/december-16/the-boston-tea-party",
   "caption": "A very expensive cup of tea. 🫖"
+ },
+ {
+  "deck": "Space",
+  "emoji": "🕳️",
+  "theme": "midnight",
+  "art": "blackholes",
+  "q": "In December 2026 astronomers found a record pair of supermassive black holes. How close together are they?",
+  "a": "Just 570 light-years apart, the closest pair ever confirmed in the early universe, about 11.8 billion light-years away.",
+  "source": "https://www.sciencedaily.com/releases/2026/12/261209235644.htm",
+  "caption": "Two monster black holes on a collision course. 🕳️"
+ },
+ {
+  "deck": "Sports",
+  "emoji": "🏊",
+  "theme": "ocean",
+  "art": "pool",
+  "q": "How many swimming world records fell at the 2026 short-course world championships in Beijing?",
+  "a": "27 world records! Léon Marchand alone set four individual ones, including the 400m IM in 3:52.23.",
+  "source": "https://jamaica-gleaner.com/article/sports/20261206/atkinsons-longstanding-world-record-among-27-broken-short-course-champs",
+  "caption": "The fastest pool on Earth? 🏊"
+ },
+ {
+  "deck": "Space",
+  "emoji": "☄️",
+  "theme": "graphite",
+  "art": "asteroid",
+  "q": "Samples from asteroid Bennu revealed which piece of life's energy molecule, ATP, in December 2026?",
+  "a": "Triphosphate, the three-phosphate chain at the heart of ATP, plus phosphoester bonds like those in DNA's backbone.",
+  "source": "https://www.eurekalert.org/news-releases/1155657",
+  "caption": "Life's ingredients, delivered by asteroid. ☄️"
+ },
+ {
+  "deck": "Science",
+  "emoji": "⚛️",
+  "theme": "berry",
+  "art": "collider",
+  "q": "CERN's ATLAS found strong evidence of a very rare Higgs boson decay. Only about 1 in how many Higgs bosons decays into two muons?",
+  "a": "About 1 in 5,000. Spotting it helps show how particles like the muon get their mass.",
+  "source": "https://www.sciencedaily.com/releases/2026/12/261210215141.htm",
+  "caption": "A one-in-5,000 shot at the secrets of mass. ⚛️"
+ },
+ {
+  "deck": "Nature",
+  "emoji": "🐋",
+  "theme": "sky",
+  "art": "manatee",
+  "q": "Guinness named Romeo, a manatee in Florida, the oldest manatee ever. How old is he?",
+  "a": "At least 71 years old. He was born in the wild around 1955.",
+  "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
+  "caption": "Meet the oldest manatee ever. 🐋"
+ },
+ {
+  "deck": "Food",
+  "emoji": "🍫",
+  "theme": "paper",
+  "art": "train",
+  "q": "The longest chocolate sculpture ever, made in Milan in 2026, is shaped like what?",
+  "a": "A train! It is 55.27 m (181 ft) long, with 22 chocolate carriages weighing 160 kg each.",
+  "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
+  "caption": "All aboard the chocolate express. 🍫"
+ },
+ {
+  "deck": "Tech",
+  "emoji": "🍿",
+  "theme": "sunset",
+  "art": "laser",
+  "q": "DARPA set a record by beaming power with a laser 8.6 km through the air. What did they cook with it?",
+  "a": "Popcorn! The laser delivered over 800 watts for 30 seconds, more than 5 miles away.",
+  "source": "https://www.darpa.mil/news/2025/darpa-program-distance-record-power-beaming",
+  "caption": "Wireless power, 5 miles away. 🍿"
  }
 ]
