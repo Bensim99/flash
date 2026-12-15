@@ -294,5 +294,25 @@
   "a": "An asteroid, 3200 Phaethon. At its peak the shower can produce about 50 meteors per hour under dark skies.",
   "source": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/",
   "caption": "Shooting stars from a rock, not a comet. 🌠"
+ },
+ {
+  "deck": "History",
+  "emoji": "🌕",
+  "theme": "midnight",
+  "art": "moonorbit",
+  "q": "On December 21, 1968, Apollo 8 launched. What was it the first crewed mission to do?",
+  "a": "Leave Earth orbit and fly to the Moon. Borman, Lovell and Anders orbited it on Christmas Eve 1968.",
+  "source": "https://www.nasa.gov/mission/apollo-8",
+  "caption": "Christmas at the Moon, 1968. 🌕"
+ },
+ {
+  "deck": "History",
+  "emoji": "🫖",
+  "theme": "ocean",
+  "art": "teaparty",
+  "q": "On December 16, 1773, colonists in Boston dumped how many chests of tea into the harbor?",
+  "a": "342 chests, in the protest known as the Boston Tea Party, organized by Samuel Adams and the Sons of Liberty.",
+  "source": "https://www.history.com/this-day-in-history/december-16/the-boston-tea-party",
+  "caption": "A very expensive cup of tea. 🫖"
  }
 ]
