@@ -384,5 +384,45 @@
   "a": "Popcorn! The laser delivered over 800 watts for 30 seconds, more than 5 miles away.",
   "source": "https://www.darpa.mil/news/2025/darpa-program-distance-record-power-beaming",
   "caption": "Wireless power, 5 miles away. 🍿"
+ },
+ {
+  "deck": "Space",
+  "emoji": "🔭",
+  "theme": "midnight",
+  "art": "romanlmc",
+  "q": "NASA's new Roman Space Telescope imaged a neighboring galaxy, the Large Magellanic Cloud. How many stars are in the snapshot?",
+  "a": "More than 10 million stars, captured in a single image.",
+  "source": "https://sciencedaily.com/releases/2026/12/261212012810.htm",
+  "caption": "10 million stars in one photo. 🔭"
+ },
+ {
+  "deck": "Records",
+  "emoji": "💇",
+  "theme": "blush",
+  "art": "longhair",
+  "q": "Guinness's longest hair on a living woman belongs to Renu Dhariyal of India. How long is it?",
+  "a": "271.5 cm (8 ft 11 in), taller than a standard door. She hasn't cut it since 2015.",
+  "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
+  "caption": "Taller than a door, and still growing. 💇"
+ },
+ {
+  "deck": "Records",
+  "emoji": "🚲",
+  "theme": "forest",
+  "art": "backflip",
+  "q": "A 14-year-old in China set the record for the highest bicycle backflip. How high?",
+  "a": "3.13 m (about 10 ft), roughly the height of a basketball hoop. Liu Haoran did it.",
+  "source": "https://www.guinnessworldrecords.com/news/2026/11/all-the-action-from-gwr-day-2026-epic-car-stunts-bicycle-backflips-and-more",
+  "caption": "Flipping a bike at basketball-hoop height. 🚲"
+ },
+ {
+  "deck": "Records",
+  "emoji": "🌯",
+  "theme": "berry",
+  "art": "burrito",
+  "q": "What is the Guinness record for the fastest time to eat a burrito?",
+  "a": "30.75 seconds, set by Leah Shutkever of the UK.",
+  "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
+  "caption": "Lunch break: 30 seconds. 🌯"
  }
 ]
