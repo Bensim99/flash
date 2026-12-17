@@ -330,99 +330,119 @@
   "emoji": "🏊",
   "theme": "ocean",
   "art": "pool",
-  "q": "How many swimming world records fell at the 2026 short-course world championships in Beijing?",
-  "a": "27 world records! Léon Marchand alone set four individual ones, including the 400m IM in 3:52.23.",
+  "q": "One swim meet. One pool. How many world records fell?",
+  "a": "27. Twenty-seven!",
   "source": "https://jamaica-gleaner.com/article/sports/20261206/atkinsons-longstanding-world-record-among-27-broken-short-course-champs",
-  "caption": "The fastest pool on Earth? 🏊"
+  "caption": "Most meets are lucky to see one. 🏊 Drop your guess 👇",
+  "hook": "GUESS BEFORE YOU SWIPE",
+  "twist": "Léon Marchand grabbed four by himself, including the 400m IM in 3:52.23."
  },
  {
   "deck": "Space",
   "emoji": "☄️",
   "theme": "graphite",
   "art": "asteroid",
-  "q": "Samples from asteroid Bennu revealed which piece of life's energy molecule, ATP, in December 2026?",
-  "a": "Triphosphate, the three-phosphate chain at the heart of ATP, plus phosphoester bonds like those in DNA's backbone.",
+  "q": "Asteroid dust just revealed part of the molecule that powers every cell in your body. Which one?",
+  "a": "ATP 🔋",
   "source": "https://www.eurekalert.org/news-releases/1155657",
-  "caption": "Life's ingredients, delivered by asteroid. ☄️"
+  "caption": "Life's starter kit might have come from space. ☄️ Any guesses? 👇",
+  "hook": "THIS JUST HAPPENED",
+  "twist": "Bennu's samples held triphosphate, the chain at the heart of ATP, plus bonds like DNA's backbone."
  },
  {
   "deck": "Science",
   "emoji": "⚛️",
   "theme": "berry",
   "art": "collider",
-  "q": "CERN's ATLAS found strong evidence of a very rare Higgs boson decay. Only about 1 in how many Higgs bosons decays into two muons?",
-  "a": "About 1 in 5,000. Spotting it helps show how particles like the muon get their mass.",
+  "q": "CERN just caught something only 1 in 5,000 Higgs bosons does. What?",
+  "a": "Split into two muons.",
   "source": "https://www.sciencedaily.com/releases/2026/12/261210215141.htm",
-  "caption": "A one-in-5,000 shot at the secrets of mass. ⚛️"
+  "caption": "The rarest of the rare, finally caught. ⚛️ Physics fans, go 👇",
+  "hook": "WAIT, REALLY?",
+  "twist": "Catching this ultra-rare decay helps show how particles like the muon get their mass."
  },
  {
   "deck": "Nature",
   "emoji": "🐋",
   "theme": "sky",
   "art": "manatee",
-  "q": "Guinness named Romeo, a manatee in Florida, the oldest manatee ever. How old is he?",
-  "a": "At least 71 years old. He was born in the wild around 1955.",
+  "q": "The oldest manatee ever was born around when Disneyland opened. How old is he?",
+  "a": "At least 71!",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
-  "caption": "Meet the oldest manatee ever. 🐋"
+  "caption": "Meet Romeo, an absolute legend. 🐋 Higher or lower than 50? 👇",
+  "hook": "GUESS BEFORE YOU SWIPE",
+  "twist": "Romeo was born in the wild around 1955. Guinness made him the oldest manatee on record."
  },
  {
   "deck": "Food",
   "emoji": "🍫",
   "theme": "paper",
   "art": "train",
-  "q": "The longest chocolate sculpture ever, made in Milan in 2026, is shaped like what?",
-  "a": "A train! It is 55.27 m (181 ft) long, with 22 chocolate carriages weighing 160 kg each.",
+  "q": "The longest chocolate sculpture ever is 55 m long. What shape is it?",
+  "a": "A train! 🚂",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
-  "caption": "All aboard the chocolate express. 🍫"
+  "caption": "Longer than an Olympic pool, and you can eat it. 🍫 Guess the shape 👇",
+  "hook": "BET YOU WON'T GUESS",
+  "twist": "22 chocolate carriages at 160 kg each. That's over 3.5 tonnes of chocolate on wheels."
  },
  {
   "deck": "Tech",
   "emoji": "🍿",
   "theme": "sunset",
   "art": "laser",
-  "q": "DARPA set a record by beaming power with a laser 8.6 km through the air. What did they cook with it?",
-  "a": "Popcorn! The laser delivered over 800 watts for 30 seconds, more than 5 miles away.",
+  "q": "Scientists beamed power through thin air for 8.6 km. What did they cook with it?",
+  "a": "Popcorn! 🍿",
   "source": "https://www.darpa.mil/news/2025/darpa-program-distance-record-power-beaming",
-  "caption": "Wireless power, 5 miles away. 🍿"
+  "caption": "The most high-tech snack ever made. 🍿 Wrong answers only 👇",
+  "hook": "BET YOU WON'T GUESS",
+  "twist": "Over 800 watts arrived more than 5 miles away. Wireless charging, extreme edition."
  },
  {
   "deck": "Space",
   "emoji": "🔭",
   "theme": "midnight",
   "art": "romanlmc",
-  "q": "NASA's new Roman Space Telescope imaged a neighboring galaxy, the Large Magellanic Cloud. How many stars are in the snapshot?",
-  "a": "More than 10 million stars, captured in a single image.",
+  "q": "NASA's newest telescope took ONE photo of a nearby galaxy. How many stars are in it?",
+  "a": "10 million+",
   "source": "https://sciencedaily.com/releases/2026/12/261212012810.htm",
-  "caption": "10 million stars in one photo. 🔭"
+  "caption": "One photo. A ridiculous number of stars. 🔭 Your guess? 👇",
+  "hook": "GUESS BEFORE YOU SWIPE",
+  "twist": "Count one star per second, nonstop, and you'd still be counting almost 4 months later."
  },
  {
   "deck": "Records",
   "emoji": "💇",
   "theme": "blush",
   "art": "longhair",
-  "q": "Guinness's longest hair on a living woman belongs to Renu Dhariyal of India. How long is it?",
-  "a": "271.5 cm (8 ft 11 in), taller than a standard door. She hasn't cut it since 2015.",
+  "q": "She hasn't cut her hair since 2015. How long is it now?",
+  "a": "8 ft 11 in (271.5 cm)",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
-  "caption": "Taller than a door, and still growing. 💇"
+  "caption": "Imagine the shampoo bill. 💇 Guess the length 👇",
+  "hook": "WAIT, REALLY?",
+  "twist": "Taller than a standard door. Renu Dhariyal of India holds the Guinness record."
  },
  {
   "deck": "Records",
   "emoji": "🚲",
   "theme": "forest",
   "art": "backflip",
-  "q": "A 14-year-old in China set the record for the highest bicycle backflip. How high?",
-  "a": "3.13 m (about 10 ft), roughly the height of a basketball hoop. Liu Haoran did it.",
+  "q": "A 14-year-old backflipped a bike for a world record. How high did he go?",
+  "a": "3.13 m (10 ft 3 in)",
   "source": "https://www.guinnessworldrecords.com/news/2026/11/all-the-action-from-gwr-day-2026-epic-car-stunts-bicycle-backflips-and-more",
-  "caption": "Flipping a bike at basketball-hoop height. 🚲"
+  "caption": "14 years old. Zero fear. 🚲 How high? 👇",
+  "hook": "YOU'LL GUESS TOO LOW",
+  "twist": "Higher than a basketball hoop. Liu Haoran from China now owns the record."
  },
  {
   "deck": "Records",
   "emoji": "🌯",
   "theme": "berry",
   "art": "burrito",
-  "q": "What is the Guinness record for the fastest time to eat a burrito?",
-  "a": "30.75 seconds, set by Leah Shutkever of the UK.",
+  "q": "What's the world record for eating a whole burrito?",
+  "a": "30.75 seconds 🌯",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
-  "caption": "Lunch break: 30 seconds. 🌯"
+  "caption": "Lunch break speedrun. 🌯 Over or under a minute? 👇",
+  "hook": "GUESS BEFORE YOU SWIPE",
+  "twist": "Leah Shutkever of the UK holds the Guinness record. Chew on that."
  }
 ]

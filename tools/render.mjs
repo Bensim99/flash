@@ -48,13 +48,15 @@ const arts = {
  laser: `<rect width="600" height="300" fill="#0f172a"/><rect y="230" width="600" height="70" fill="#1e293b"/><rect x="40" y="170" width="70" height="60" rx="6" fill="#64748b"/><line x1="105" y1="185" x2="490" y2="120" stroke="#ef4444" stroke-width="6"/><line x1="105" y1="185" x2="490" y2="120" stroke="#fecaca" stroke-width="2"/><rect x="490" y="95" width="16" height="135" fill="#94a3b8"/><rect x="470" y="85" width="60" height="40" rx="4" fill="#1d4ed8"/><ellipse cx="420" cy="215" rx="13" ry="11" fill="#fef3c7"/><ellipse cx="440" cy="205" rx="13" ry="11" fill="#fef3c7"/><ellipse cx="455" cy="220" rx="13" ry="11" fill="#fef3c7"/><ellipse cx="435" cy="225" rx="13" ry="11" fill="#fef3c7"/><ellipse cx="400" cy="222" rx="13" ry="11" fill="#fef3c7"/><path d="M390 230 L470 230 L460 200 L400 200Z" fill="#dc2626" opacity=".9"/>`,
 
  romanlmc: `<rect width="600" height="300" fill="#050816"/><ellipse cx="300" cy="150" rx="230" ry="95" fill="#6366f1" opacity=".25" transform="rotate(-20 300 150)"/><ellipse cx="300" cy="150" rx="150" ry="55" fill="#a5b4fc" opacity=".35" transform="rotate(-20 300 150)"/>${Array.from({length:160},(_, i)=>`<circle cx="${300+Math.cos(i*2.4)*(i*1.5%220)}" cy="${150+Math.sin(i*2.4)*(i*0.7%90)}" r="${1+(i%3)*0.7}" fill="#fff" opacity=".8"/>`).join('')}<rect x="20" y="20" width="560" height="260" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="10 8"/>`,
- longhair: `<rect width="600" height="300" fill="#fbcfe8"/><rect x="60" y="250" width="480" height="8" fill="#be185d" opacity=".4"/><circle cx="130" cy="70" r="34" fill="#fcd9b6"/><rect x="108" y="100" width="44" height="90" rx="16" fill="#ec4899"/><path d="M96 60 Q130 20 164 60 L168 250 Q300 300 450 240 Q520 215 540 240 Q500 280 420 280 Q300 295 150 260 Q95 200 96 60Z" fill="#451a03"/><rect x="108" y="190" width="14" height="50" fill="#fcd9b6"/><rect x="138" y="190" width="14" height="50" fill="#fcd9b6"/><text x="400" y="120" font-size="46" font-weight="800" fill="#9d174d" font-family="Inter" text-anchor="middle">271.5 cm</text>`,
+ longhair: `<rect width="600" height="300" fill="#fbcfe8"/><rect x="60" y="250" width="480" height="8" fill="#be185d" opacity=".4"/><circle cx="130" cy="70" r="34" fill="#fcd9b6"/><rect x="108" y="100" width="44" height="90" rx="16" fill="#ec4899"/><path d="M96 60 Q130 20 164 60 L168 250 Q300 300 450 240 Q520 215 540 240 Q500 280 420 280 Q300 295 150 260 Q95 200 96 60Z" fill="#451a03"/><rect x="108" y="190" width="14" height="50" fill="#fcd9b6"/><rect x="138" y="190" width="14" height="50" fill="#fcd9b6"/><text x="400" y="120" font-size="46" font-weight="800" fill="#9d174d" font-family="Inter" text-anchor="middle">??? cm</text>`,
  backflip: `<rect width="600" height="300" fill="#bae6fd"/><rect y="250" width="600" height="50" fill="#65a30d"/><line x1="470" y1="250" x2="470" y2="70" stroke="#475569" stroke-width="8"/><rect x="440" y="60" width="70" height="46" fill="#fff" stroke="#475569" stroke-width="4"/><ellipse cx="440" cy="112" rx="26" ry="6" fill="none" stroke="#ea580c" stroke-width="5"/><g transform="translate(220 120) rotate(200)"><circle cx="-40" cy="30" r="26" fill="none" stroke="#111827" stroke-width="6"/><circle cx="40" cy="30" r="26" fill="none" stroke="#111827" stroke-width="6"/><path d="M-40 30 L-5 -5 L30 -5 L40 30 M-5 -5 L0 30 Z" stroke="#dc2626" stroke-width="6" fill="none"/><circle cx="-6" cy="-40" r="12" fill="#fcd9b6"/><rect x="-14" y="-28" width="16" height="30" rx="6" fill="#2563eb"/></g><path d="M130 250 Q170 90 330 180" stroke="#fff" stroke-width="3" stroke-dasharray="6 8" fill="none"/>`,
  burrito: `<rect width="600" height="300" fill="#fde68a"/><rect y="230" width="600" height="70" fill="#d97706" opacity=".5"/><g transform="translate(300 150) rotate(-12)"><rect x="-130" y="-50" width="260" height="100" rx="50" fill="#f5deb3"/><rect x="-130" y="-50" width="120" height="100" rx="50" fill="#fff7e0"/><path d="M-110 -50 Q-90 0 -110 50" stroke="#d6b27a" stroke-width="4" fill="none"/><circle cx="130" cy="-5" r="28" fill="#16a34a"/><circle cx="125" cy="0" r="14" fill="#dc2626"/></g><circle cx="500" cy="70" r="40" fill="#fff" stroke="#374151" stroke-width="5"/><line x1="500" y1="70" x2="500" y2="44" stroke="#374151" stroke-width="5"/><line x1="500" y1="70" x2="520" y2="80" stroke="#ef4444" stroke-width="4"/>`,
 };
+const TAGS = '\n\n#flashcards #didyouknow #learning #facts #flashthem';
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 function html(f, side, n, total) {
+  if (f.twist) return hookHtml(f, side);
   const [c1, c2, dark] = themes[f.theme];
   const primary = dark ? '#fff' : 'rgb(31,31,31)';
   const secondary = dark ? 'rgba(255,255,255,.72)' : 'rgba(31,31,31,.55)';
@@ -77,17 +79,50 @@ function html(f, side, n, total) {
   </div></div></body></html>`;
 }
 
+
+// Hook format (cards with a "twist" field): kicker + short curiosity question on the front,
+// big punchline + twist on the back. See README "Card copy format".
+function hookHtml(f, side) {
+  const [c1, c2, dark] = themes[f.theme];
+  const primary = dark ? '#fff' : 'rgb(31,31,31)';
+  const secondary = dark ? 'rgba(255,255,255,.72)' : 'rgba(31,31,31,.55)';
+  const pill = dark ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.55)';
+  const accent = dark ? '#fde047' : '#c2410c';
+  const label = t => `<div style="font-size:30px;font-weight:800;letter-spacing:5px;color:${accent};margin-bottom:22px">${esc(t)}</div>`;
+  const art = f.art ? `<svg viewBox="0 0 600 300" style="width:${side==='a'?'46%':'100%'};align-self:center;border-radius:36px;flex:none">${arts[f.art]}</svg>` : '';
+  const front = `${art}<div>${label(f.hook || 'GUESS BEFORE YOU SWIPE')}
+     <div style="font-size:${f.art?64:88}px;line-height:1.15;font-weight:800">${esc(f.q)}</div></div>`;
+  const back = `${art}<div style="font-size:34px;line-height:1.3;font-weight:600;color:${secondary}">${esc(f.q)}</div>
+    <div style="height:3px;background:${secondary};opacity:.35"></div>
+    <div>${label('ANSWER')}<div style="font-size:${f.art?74:92}px;line-height:1.1;font-weight:800">${esc(f.a)}</div></div>
+    <div style="font-size:${f.art?40:46}px;line-height:1.3;font-weight:500">${esc(f.twist)}</div>`;
+  return `<html><body style="margin:0"><div style="width:1080px;height:1350px;box-sizing:border-box;padding:64px;
+  background:#f2f2f7;font-family:Inter,'Helvetica Neue',sans-serif;display:flex">
+  <div style="flex:1;border-radius:72px;padding:84px 72px;box-sizing:border-box;display:flex;flex-direction:column;
+   background:linear-gradient(135deg,${rgb(...c1)},${rgb(...c2)});color:${primary};box-shadow:0 36px 90px rgba(0,0,0,.18)">
+   <div style="display:flex;align-items:center;gap:20px;align-self:flex-start;background:${pill};
+     padding:14px 30px 14px 22px;border-radius:999px;font-weight:600;font-size:34px">
+     <span style="font-size:44px">${f.emoji}</span>${esc(f.deck)}</div>
+   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:${side==='a'?26:34}px;padding:24px 0">
+    ${side==='q'?front:back}
+   </div>
+   <div style="display:flex;justify-content:space-between;font-size:30px;color:${secondary};font-weight:500">
+     <span>Flash Them</span><span>${side==='q'?'Guess, then swipe →':'Follow @flash_them_cards'}</span></div>
+  </div></div></body></html>`;
+}
+
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 const manifest = [];
+const [lo, hi] = (process.env.ONLY || `1-${facts.length}`).split('-').map(Number);
 for (const [i, f] of facts.entries()) {
   const id = String(i + 1).padStart(3, '0');
-  for (const side of ['q', 'a']) {
+  if (i + 1 >= lo && i + 1 <= (hi || lo)) for (const side of ['q', 'a']) {
     await page.setContent(html(f, side, i + 1, facts.length));
     await page.screenshot({ path: path.join(out, `${id}-${side}.jpg`), type: 'jpeg', quality: 92 });
   }
-  manifest.push({ day: i + 1, caption: `${f.caption}\n\nQ: ${f.q}\nSwipe for the answer 👉\n\n#flashcards #didyouknow #learning #facts #flashthem`,
+  manifest.push({ day: i + 1, caption: f.twist ? `${f.caption}\n\nGuess in the comments, then swipe for the answer 👉` + TAGS : `${f.caption}\n\nQ: ${f.q}\nSwipe for the answer 👉\n\n#flashcards #didyouknow #learning #facts #flashthem`,
     question_url: `${BASE}/${id}-q.jpg`, answer_url: `${BASE}/${id}-a.jpg`, source: f.source });
 }
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));
