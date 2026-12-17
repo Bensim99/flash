@@ -122,7 +122,7 @@ for (const [i, f] of facts.entries()) {
     await page.setContent(html(f, side, i + 1, facts.length));
     await page.screenshot({ path: path.join(out, `${id}-${side}.jpg`), type: 'jpeg', quality: 92 });
   }
-  manifest.push({ day: i + 1, caption: f.twist ? `${f.caption}\n\nGuess in the comments, then swipe for the answer 👉` + TAGS : `${f.caption}\n\nQ: ${f.q}\nSwipe for the answer 👉\n\n#flashcards #didyouknow #learning #facts #flashthem`,
+  manifest.push({ day: i + 1, caption: f.twist ? `${f.caption}\n\nSwipe for the answer 👉` + TAGS : `${f.caption}\n\nQ: ${f.q}\nSwipe for the answer 👉\n\n#flashcards #didyouknow #learning #facts #flashthem`,
     question_url: `${BASE}/${id}-q.jpg`, answer_url: `${BASE}/${id}-a.jpg`, source: f.source });
 }
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));
