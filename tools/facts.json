@@ -444,5 +444,53 @@
   "caption": "Lunch break speedrun. 🌯 Over or under a minute? 👇",
   "hook": "GUESS BEFORE YOU SWIPE",
   "twist": "Leah Shutkever of the UK holds the Guinness record. Chew on that."
+ },
+ {
+  "deck": "Nature",
+  "emoji": "🔎",
+  "theme": "mint",
+  "art": "newmammal",
+  "hook": "THIS JUST HAPPENED",
+  "q": "The US just got its first brand-new land mammal in 88 years. What is it?",
+  "a": "A teeny tiny shrew! 🐾",
+  "twist": "About 3 inches long and lighter than a nickel, found high in Colorado's San Juan Mountains.",
+  "source": "https://www.colorado.edu/today/2026/12/15/cu-scientists-discover-first-new-land-mammal-us-8-decades",
+  "caption": "Hiding in the mountains for who knows how long. 🏔️ Wrong answers only 👇"
+ },
+ {
+  "deck": "Records",
+  "emoji": "🤖",
+  "theme": "graphite",
+  "art": "cuberobot",
+  "hook": "YOU'LL GUESS TOO LOW",
+  "q": "A robot just smashed the Rubik's Cube world record. How fast did it solve it?",
+  "a": "0.081 seconds. Seriously.",
+  "twist": "That's quicker than a blink, which takes about a tenth of a second or more.",
+  "source": "https://euronews.com/2026/12/03/japanese-robot-solves-rubiks-cube-in-0081-seconds-setting-new-world-record",
+  "caption": "Your best time vs. this machine. 🧩 Drop your guess 👇"
+ },
+ {
+  "deck": "Animals",
+  "emoji": "🦍",
+  "theme": "forest",
+  "art": "gorillafence",
+  "hook": "WAIT, REALLY?",
+  "q": "An electric fence guarded a tree from two gorillas. How did they get the leaves?",
+  "a": "One climbed on her sister's back!",
+  "twist": "A living ladder at Ramat Gan Safari: Amelia stood on half-sister Lisha to snap a branch about 4.5 m up.",
+  "source": "https://www.sciencedaily.com/releases/2026/11/261130075010.htm",
+  "caption": "Teamwork, gorilla style. 🌳 How would YOU do it? 👇"
+ },
+ {
+  "deck": "Weather",
+  "emoji": "🌡️",
+  "theme": "sunset",
+  "art": "decheat",
+  "hook": "BET YOU WON'T GUESS",
+  "q": "Japan just had a summer-hot day in the middle of December. How hot did it get?",
+  "a": "27.7°C (82°F) ☀️",
+  "twist": "T-shirt weather in December: 99 weather stations beat their December records on the same day.",
+  "source": "https://www.natureworldnews.com/articles/74346/20261211/japan-shatters-december-heat-records-99-stations-top-previous-highs.htm",
+  "caption": "December? Didn't feel like it. 🥵 Higher or lower than 20°C? 👇"
  }
 ]
