@@ -342,132 +342,120 @@
   "emoji": "☄️",
   "theme": "graphite",
   "art": "asteroid",
-  "q": "Asteroid dust just revealed part of the molecule that powers every cell in your body. Which one?",
-  "a": "ATP 🔋",
+  "q": "Scientists studied dust brought back from an asteroid. What did they find in it?",
+  "a": "A building block of life 🧬",
   "source": "https://www.eurekalert.org/news-releases/1155657",
-  "caption": "Life's starter kit might have come from space. ☄️ Any guesses? 👇",
-  "hook": "THIS JUST HAPPENED",
-  "twist": "Bennu's samples held triphosphate, the chain at the heart of ATP, plus bonds like DNA's backbone."
- },
- {
-  "deck": "Science",
-  "emoji": "⚛️",
-  "theme": "berry",
-  "art": "collider",
-  "q": "CERN just caught something only 1 in 5,000 Higgs bosons does. What?",
-  "a": "Split into two muons.",
-  "source": "https://www.sciencedaily.com/releases/2026/12/261210215141.htm",
-  "caption": "The rarest of the rare, finally caught. ⚛️ Physics fans, go 👇",
+  "caption": "Did life's ingredients come from space? ☄️ What's your guess? 👇",
   "hook": "WAIT, REALLY?",
-  "twist": "Catching this ultra-rare decay helps show how particles like the muon get their mass."
+  "twist": "Part of ATP, the molecule every cell in your body uses for energy, was in the dust from asteroid Bennu."
  },
  {
   "deck": "Nature",
   "emoji": "🐋",
   "theme": "sky",
   "art": "manatee",
-  "q": "The oldest manatee ever was born around when Disneyland opened. How old is he?",
-  "a": "At least 71!",
+  "q": "The oldest manatee ever lives in Florida. How old is he?",
+  "a": "At least 71 years old!",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
-  "caption": "Meet Romeo, an absolute legend. 🐋 Higher or lower than 50? 👇",
+  "caption": "Meet Romeo, a real legend. 🐋 Guess his age 👇",
   "hook": "GUESS BEFORE YOU SWIPE",
-  "twist": "Romeo was born in the wild around 1955. Guinness made him the oldest manatee on record."
+  "twist": "His name is Romeo. He was born in the wild around 1955."
  },
  {
   "deck": "Food",
   "emoji": "🍫",
   "theme": "paper",
   "art": "train",
-  "q": "The longest chocolate sculpture ever is 55 m long. What shape is it?",
+  "q": "The world's longest chocolate sculpture was made in Milan. What shape is it?",
   "a": "A train! 🚂",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
-  "caption": "Longer than an Olympic pool, and you can eat it. 🍫 Guess the shape 👇",
-  "hook": "BET YOU WON'T GUESS",
-  "twist": "22 chocolate carriages at 160 kg each. That's over 3.5 tonnes of chocolate on wheels."
+  "caption": "You could eat this record. 🍫 Guess the shape 👇",
+  "hook": "WAIT, REALLY?",
+  "twist": "It's 55 m long, with 22 chocolate carriages. That's longer than an Olympic swimming pool."
  },
  {
   "deck": "Tech",
   "emoji": "⚡",
   "theme": "sunset",
   "art": "laser",
-  "q": "Scientists beamed power through thin air for 8.6 km. What did they cook with it?",
+  "q": "Scientists used a laser to send power through the air, 8.6 km away. What did they cook with it?",
   "a": "Popcorn! 🍿",
   "source": "https://www.darpa.mil/news/2025/darpa-program-distance-record-power-beaming",
-  "caption": "The most high-tech snack ever made. 🍿 Wrong answers only 👇",
-  "hook": "BET YOU WON'T GUESS",
-  "twist": "Over 800 watts arrived more than 5 miles away. Wireless charging, extreme edition."
+  "caption": "The most high-tech snack ever. 🍿 What would you cook? 👇",
+  "hook": "WAIT, REALLY?",
+  "twist": "The laser delivered more than 800 watts from over 5 miles away, with no wires at all."
  },
  {
   "deck": "Space",
   "emoji": "🔭",
   "theme": "midnight",
   "art": "romanlmc",
-  "q": "NASA's newest telescope took ONE photo of a nearby galaxy. How many stars are in it?",
-  "a": "10 million+",
+  "q": "NASA's new telescope took one photo of a nearby galaxy. How many stars are in that photo?",
+  "a": "More than 10 million stars",
   "source": "https://sciencedaily.com/releases/2026/12/261212012810.htm",
-  "caption": "One photo. A ridiculous number of stars. 🔭 Your guess? 👇",
+  "caption": "One photo, so many stars. 🔭 Your guess? 👇",
   "hook": "GUESS BEFORE YOU SWIPE",
-  "twist": "Count one star per second, nonstop, and you'd still be counting almost 4 months later."
+  "twist": "If you counted one star per second, nonstop, it would take you almost 4 months."
  },
  {
   "deck": "Records",
   "emoji": "💇",
   "theme": "blush",
   "art": "longhair",
-  "q": "She hasn't cut her hair since 2015. How long is it now?",
+  "q": "A woman in India hasn't cut her hair since 2015. How long is it now?",
   "a": "8 ft 11 in (271.5 cm)",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
   "caption": "Imagine the shampoo bill. 💇 Guess the length 👇",
   "hook": "WAIT, REALLY?",
-  "twist": "Taller than a standard door. Renu Dhariyal of India holds the Guinness record."
+  "twist": "That's taller than a door. Renu Dhariyal holds the Guinness World Record."
  },
  {
   "deck": "Records",
   "emoji": "🚲",
   "theme": "forest",
   "art": "backflip",
-  "q": "A 14-year-old backflipped a bike for a world record. How high did he go?",
+  "q": "A 14-year-old set the world record for the highest bike backflip. How high was it?",
   "a": "3.13 m (10 ft 3 in)",
   "source": "https://www.guinnessworldrecords.com/news/2026/11/all-the-action-from-gwr-day-2026-epic-car-stunts-bicycle-backflips-and-more",
-  "caption": "14 years old. Zero fear. 🚲 How high? 👇",
-  "hook": "YOU'LL GUESS TOO LOW",
-  "twist": "Higher than a basketball hoop. Liu Haoran from China now owns the record."
+  "caption": "14 years old and fearless. 🚲 Guess the height 👇",
+  "hook": "GUESS BEFORE YOU SWIPE",
+  "twist": "That's higher than a basketball hoop. His name is Liu Haoran, from China."
  },
  {
   "deck": "Records",
   "emoji": "🌯",
   "theme": "berry",
   "art": "burrito",
-  "q": "What's the world record for eating a whole burrito?",
+  "q": "What is the world record for the fastest time to eat a burrito?",
   "a": "30.75 seconds 🌯",
   "source": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
-  "caption": "Lunch break speedrun. 🌯 Over or under a minute? 👇",
+  "caption": "Lunch in half a minute. 🌯 Over or under a minute? 👇",
   "hook": "GUESS BEFORE YOU SWIPE",
-  "twist": "Leah Shutkever of the UK holds the Guinness record. Chew on that."
+  "twist": "Leah Shutkever from the UK holds the Guinness World Record."
  },
  {
   "deck": "Nature",
   "emoji": "🔎",
   "theme": "mint",
   "art": "newmammal",
-  "hook": "THIS JUST HAPPENED",
-  "q": "The US just got its first brand-new land mammal in 88 years. What is it?",
-  "a": "A teeny tiny shrew! 🐾",
-  "twist": "About 3 inches long and lighter than a nickel, found high in Colorado's San Juan Mountains.",
+  "hook": "NEW THIS WEEK",
+  "q": "Scientists found a new kind of mammal living in the US, the first in 88 years. What animal is it?",
+  "a": "A tiny shrew 🐾",
+  "twist": "It's about 3 inches long, lighter than a nickel, and lives high in Colorado's mountains.",
   "source": "https://www.colorado.edu/today/2026/12/15/cu-scientists-discover-first-new-land-mammal-us-8-decades",
-  "caption": "Hiding in the mountains for who knows how long. 🏔️ Wrong answers only 👇"
+  "caption": "Hiding in the mountains all this time. 🏔️ What's your guess? 👇"
  },
  {
   "deck": "Records",
   "emoji": "🤖",
   "theme": "graphite",
   "art": "cuberobot",
-  "hook": "YOU'LL GUESS TOO LOW",
-  "q": "A robot just smashed the Rubik's Cube world record. How fast did it solve it?",
-  "a": "0.081 seconds. Seriously.",
-  "twist": "That's quicker than a blink, which takes about a tenth of a second or more.",
+  "hook": "NEW THIS WEEK",
+  "q": "A robot set a new world record for solving a Rubik's Cube. How fast was it?",
+  "a": "0.081 seconds 🤖",
+  "twist": "That's faster than you can blink. A blink takes about a tenth of a second.",
   "source": "https://euronews.com/2026/12/03/japanese-robot-solves-rubiks-cube-in-0081-seconds-setting-new-world-record",
-  "caption": "Your best time vs. this machine. 🧩 Drop your guess 👇"
+  "caption": "Your best time vs. this robot. 🧩 Guess its time 👇"
  },
  {
   "deck": "Animals",
@@ -475,22 +463,22 @@
   "theme": "forest",
   "art": "gorillafence",
   "hook": "WAIT, REALLY?",
-  "q": "An electric fence guarded a tree from two gorillas. How did they get the leaves?",
-  "a": "One climbed on her sister's back!",
-  "twist": "A living ladder at Ramat Gan Safari: Amelia stood on half-sister Lisha to snap a branch about 4.5 m up.",
+  "q": "Two gorillas couldn't reach leaves behind an electric fence. How did they get them?",
+  "a": "One stood on the other's back! 🦍",
+  "twist": "At Ramat Gan Safari in Israel, Amelia climbed on her half-sister Lisha to grab a branch 4.5 m up.",
   "source": "https://www.sciencedaily.com/releases/2026/11/261130075010.htm",
-  "caption": "Teamwork, gorilla style. 🌳 How would YOU do it? 👇"
+  "caption": "Teamwork, gorilla style. 🌳 How would you do it? 👇"
  },
  {
   "deck": "Weather",
   "emoji": "🌡️",
   "theme": "sunset",
   "art": "decheat",
-  "hook": "BET YOU WON'T GUESS",
-  "q": "Japan just had a summer-hot day in the middle of December. How hot did it get?",
+  "hook": "NEW THIS WEEK",
+  "q": "Japan had a record hot day in the middle of December. How hot did it get?",
   "a": "27.7°C (82°F) ☀️",
-  "twist": "T-shirt weather in December: 99 weather stations beat their December records on the same day.",
+  "twist": "That's summer weather. 99 weather stations broke their December records on the same day.",
   "source": "https://www.natureworldnews.com/articles/74346/20261211/japan-shatters-december-heat-records-99-stations-top-previous-highs.htm",
-  "caption": "December? Didn't feel like it. 🥵 Higher or lower than 20°C? 👇"
+  "caption": "December? Felt like summer. 🥵 Higher or lower than 20°C? 👇"
  }
 ]

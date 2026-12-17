@@ -111,7 +111,7 @@ function hookHtml(f, side) {
     ${side==='q'?front:back}
    </div>
    <div style="display:flex;justify-content:space-between;font-size:30px;color:${secondary};font-weight:500">
-     <span>Flash Them</span><span>${side==='q'?'Guess, then swipe →':'Follow @flash_them_cards'}</span></div>
+     <span>Flash Them</span><span>${side==='q'?'Swipe for the answer →':'Follow @flash_them_cards'}</span></div>
   </div></div></body></html>`;
 }
 
