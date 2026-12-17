@@ -88,9 +88,8 @@ Instagram fetches the video from the raw URL of the commit that added it:
 `https://raw.githubusercontent.com/Bensim99/flash/<sha>/ig/reels/reel-NNN.mp4`, where
 `<sha>` = `git log -1 --format=%H -- ig/reels/reel-NNN.mp4`.
 
-Make (free plan, at most 2 active scenarios):
+Make (free plan, at most 2 active scenarios). Since Dec 17 exactly two are active, and both stay on:
+- 10331937 "Flash cards to Instagram (09:00, 13:00, 18:00, 21:30)": all 4 daily card posts, with 20-minute windows and a 1-hour interval, so it runs once per window.
 - 10362807 "Flash Them Reel (one-off post)": on demand, CreateAReelPost, Facebook connection 14789100,
-  IG account 17841468150447703. Edit its module 2 `video_url` and `caption`.
-- To run it, briefly switch off the morning card scenario 10333912 (window 09:00–13:30, so a pause at 19:00
-  can't move or skip a card post), switch 10362807 on, run it, then switch 10362807 off and 10333912 back on.
-  Don't pause the evening scenario 10331937: re-enabling it at 19:00 can push its 21:30 post outside its window.
+  IG account 17841468150447703. Edit its module 2 `video_url` and `caption`, then run it. Don't switch any scenario off or on.
+- 10333912 (the old 09:00 + 13:00 card scenario) is switched off and replaced by 10331937.
