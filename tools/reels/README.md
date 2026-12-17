@@ -1,0 +1,96 @@
+# Flash Them funny Reels
+
+A daily scheduled task makes one new funny vertical Reel (1080×1920, about 30 s) for @flash_them_cards
+and posts it at 19:00 Israel time. Each Reel has the same structure:
+
+1. **Hook (6–12 s):** a short comic sketch with the cartoon host (a student in a blue hoodie). It sets up a bad
+   study habit or a misunderstanding, fails on a pop quiz or a reaction, and ends on a deadpan line.
+2. **Drop:** a camera flash, the beat drops, and "FLASH THEM" appears while the host fans out flash cards.
+3. **Features (fixed scenes):** AI card creation from notes, flip and grade, Live Trivia on iPhone and Android, Watch and Mac.
+4. **Payoff (optional but recommended):** the hook's quiz comes back and the host nails it (sunglasses, ding).
+5. **End card:** app icon, "FLASH THEM", "Follow @flash_them_cards", with the host waving.
+
+## Build
+
+```
+pip install -q kokoro-onnx soundfile numpy pillow
+mkdir -p node_modules && ln -sfn "$(npm root -g)/playwright" node_modules/playwright   # in tools/reels
+python3 tools/reels/build.py tools/reels/specs/NNN-slug.json --stills   # timing + contact sheet out/NNN/stills.jpg
+python3 tools/reels/build.py tools/reels/specs/NNN-slug.json            # full render -> tools/reels/out/reel-NNN.mp4
+```
+
+The full build takes about 1 minute. The output is already encoded for Instagram (H.264 at about 4.2 Mbps, AAC 48 kHz, faststart, -14 LUFS).
+Kokoro voice models (about 350 MB) are downloaded from GitHub to ~/.cache/kokoro on the first run.
+
+## Spec format (`specs/NNN-slug.json`)
+
+```jsonc
+{
+  "id": "005",                       // next number after the highest in posted.json / queue / ig/reels
+  "gag": "one-line description, logged so later gags don't repeat it",
+  "caption": "Instagram caption: the hook line, 4 feature lines with emoji, Follow @flash_them_cards, a comment prompt, hashtags",
+  "hook": [                          // 3–6 beats; each beat = one spoken line + one scene
+    {
+      "speaker": "host",             // host (af_heart) | quiz (am_puck, off-screen quizzer) | friend (am_michael) | mom (af_sarah)
+      "text": "Day forty-seven of learning by sleeping on my textbook.",   // spoken text (write numbers as words)
+      "caption": "Day 47 of learning by sleeping on my textbook.",         // optional on-screen text if it differs
+      "speed": 1.0,                  // 0.8–1.15
+      "hot": ["sleeping", "textbook."],  // words shown yellow (ALL-CAPS words are hot automatically)
+      "bg": "night",                 // night | dark | ["sunburst","#hex","#hex"] | ["grad","#hex","#hex"]
+      "pose": "sleep",               // idle | shock (hands up) | fan (holds cards up, use "cards":[...]) | wave | hem | sleep (face down on a textbook at a desk)
+      "cards": ["BIOLOGY 101"],      // for pose fan: up to 4 card fronts
+      "face": {"brow": 0, "lid": 0, "wide": 0, "smirk": 0, "messy": false, "shades": false, "eyeX": 0, "tilt": 0, "eyesOpen": false},
+                                     // brow -1 sly..1 surprised; lid 0..0.6 sleepy/deadpan; wide 1 = shocked; smirk 0..1; eyesOpen only for sleep
+      "enter": true,                 // host pops up from the bottom
+      "bubble": {"title": "POP QUIZ! 🚨", "text": "Capital of Australia?"},   // speech bubble at the top (y≈250–470)
+      "stickers": [{"text": "DAY 47 😴", "x": 540, "y": 330, "rot": -0.05, "bg": "#FFD60A", "fg": "#000", "size": 90, "at": 0.3}],
+      "emojis": [{"e": "⏰", "x": 830, "y": 520, "size": 190, "at": 0, "wobble": true}],
+      "fx": ["zz", "rain", "shake", "freeze"],
+      "sfx": "alarm",                // alarm | scratch (record scratch) | trombone (sad) | boing | ding | whoosh | none (plays at the beat start)
+      "mood": "musicbox",            // music under this beat: musicbox | sneaky | tense | epic | silence
+      "pause": 0.15                  // gap after the line
+    }
+  ],
+  "drop": {"text": "New plan. Flash Them!"},
+  "features": {                      // optional rewording, keep the same meaning and length
+    "ai": "Snap my notes, and AI makes the cards.",
+    "flip": "Flip it. Grade it. It knows what I'll forget.",
+    "games": "Trivia night with friends, on iPhone and Android.",
+    "devices": "Watch. Mac. Everywhere."
+  },
+  "flip_card": ["How many bones in the human body?", "206 🦴"],   // the card flipped in the flip scene
+  "payoff": {"quiz": "Capital of Australia?", "answer": "Canberra. Obviously.", "card_a": "Canberra",
+             "sticker": "✅ CANBERRA", "emoji": "😎", "hot": ["Canberra."]},
+  "outro": "Follow at flash them cards."
+}
+```
+
+Layout: the canvas is 1080×1920. Captions sit at y≈1560 and the host's head is at about y 800–1150, so put
+stickers and bubbles in y 250–800 and emojis at the sides (x 150–250 or 800–900).
+
+## Gag rules
+
+- Fresh every day: read `posted.json` and `queue/` and don't repeat a premise, punchline or quiz question.
+- Relatable student humour: bad study hacks, procrastination, group chats, exam panic, the night before, parents
+  asking about grades, the "I'll start at 9:00" lie, highlighting the whole page, and wordplay on "flash".
+- Must stay within Instagram's community guidelines and be brand-safe: no nudity or sexual content beyond a mild
+  wink, no slurs, no mocking real people or groups, no real brands or celebrities, no alcohol or drugs, and no
+  dangerous stunts.
+- The quiz facts must be true and well known (capitals, science basics, history dates).
+- Only claim features the app has: AI card creation from notes or photos, flip and grade with spaced repetition,
+  streaks, the games (Live Trivia, Flashcard Buzzer, Flashcard War) on iPhone and Android, Watch, Mac, and iPad.
+
+## Posting
+
+`queue/NNN.json` holds a Reel that's built and ready, with `{id, video, gag, caption}`, and the oldest one is
+posted first. After posting, append `{id, date, gag, media_id}` to `posted.json` and delete the queue file.
+Instagram fetches the video from the raw URL of the commit that added it:
+`https://raw.githubusercontent.com/Bensim99/flash/<sha>/ig/reels/reel-NNN.mp4`, where
+`<sha>` = `git log -1 --format=%H -- ig/reels/reel-NNN.mp4`.
+
+Make (free plan, at most 2 active scenarios):
+- 10362807 "Flash Them Reel (one-off post)": on demand, CreateAReelPost, Facebook connection 14789100,
+  IG account 17841468150447703. Edit its module 2 `video_url` and `caption`.
+- To run it, briefly switch off the morning card scenario 10333912 (window 09:00–13:30, so a pause at 19:00
+  can't move or skip a card post), switch 10362807 on, run it, then switch 10362807 off and 10333912 back on.
+  Don't pause the evening scenario 10331937: re-enabling it at 19:00 can push its 21:30 post outside its window.

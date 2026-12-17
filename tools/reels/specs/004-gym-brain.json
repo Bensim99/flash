@@ -1,0 +1,197 @@
+{
+ "id": "004",
+ "gag": "Brain at the gym: she 'trains' her brain by staring at a textbook like it's a dumbbell, flexes, pop quiz fails, payoff with flash cards",
+ "caption": "Leg day? Nah. BRAIN day 💪🧠\n\nSpoiler: staring at the textbook harder doesn't count as reps 😅\n\nFlash Them ⚡ the flash card app:\n📸 Snap your notes, AI makes the cards\n🔄 Flip it, grade it, it knows what you'll forget\n🎮 Trivia with friends on iPhone and Android\n⌚ Watch and Mac too\n\nFollow @flash_them_cards for daily brain reps 👆\nWhat's your worst study hack? 👇\n\n#flashcards #studygram #studytok #studytips #studentlife #funny #relatable #studymotivation #examprep #ai #studyapp",
+ "hook": [
+  {
+   "speaker": "host",
+   "text": "Welcome to brain day. Today we're doing reps.",
+   "speed": 1.05,
+   "bg": [
+    "sunburst",
+    "#FF8A00",
+    "#7A1E00"
+   ],
+   "pose": "fan",
+   "cards": [
+    "BIOLOGY 101"
+   ],
+   "face": {
+    "brow": 0.6,
+    "smirk": 0.6
+   },
+   "mood": "epic",
+   "stickers": [
+    {
+     "text": "BRAIN DAY 💪",
+     "y": 330,
+     "at": 0.2,
+     "bg": "#FFD60A"
+    }
+   ],
+   "emojis": [
+    {
+     "e": "🏋️",
+     "x": 170,
+     "y": 640,
+     "at": 0.6
+    }
+   ],
+   "hot": [
+    "brain",
+    "reps."
+   ]
+  },
+  {
+   "speaker": "host",
+   "text": "One. Two. Ugh. Feel the burn.",
+   "speed": 1.0,
+   "bg": [
+    "sunburst",
+    "#FF8A00",
+    "#7A1E00"
+   ],
+   "pose": "shock",
+   "face": {
+    "lid": 0.3,
+    "brow": 1
+   },
+   "fx": [
+    "shake"
+   ],
+   "mood": "epic",
+   "emojis": [
+    {
+     "e": "💦",
+     "x": 820,
+     "y": 560,
+     "at": 0.4
+    },
+    {
+     "e": "🔥",
+     "x": 220,
+     "y": 560,
+     "at": 1.2
+    }
+   ],
+   "hot": [
+    "burn."
+   ]
+  },
+  {
+   "speaker": "quiz",
+   "text": "Pop quiz! What's the powerhouse of the cell?",
+   "speed": 1.1,
+   "sfx": "alarm",
+   "bg": [
+    "sunburst",
+    "#FF6B6B",
+    "#5B0F2E"
+   ],
+   "pose": "idle",
+   "face": {
+    "wide": 1,
+    "brow": 1
+   },
+   "mood": "tense",
+   "bubble": {
+    "title": "POP QUIZ! 🚨",
+    "text": "Powerhouse of the cell?"
+   },
+   "hot": [
+    "quiz!",
+    "cell?"
+   ]
+  },
+  {
+   "speaker": "host",
+   "text": "Um... protein shake?",
+   "speed": 0.95,
+   "bg": [
+    "sunburst",
+    "#FF6B6B",
+    "#5B0F2E"
+   ],
+   "pose": "idle",
+   "face": {
+    "lid": 0.35,
+    "eyeX": 0.6,
+    "tilt": 0.08
+   },
+   "mood": "tense",
+   "emojis": [
+    {
+     "e": "🥤",
+     "x": 830,
+     "y": 740,
+     "at": 0.3
+    }
+   ],
+   "stickers": [
+    {
+     "text": "❌ WRONG",
+     "x": 260,
+     "y": 780,
+     "rot": -0.15,
+     "bg": "#EF4444",
+     "fg": "#fff",
+     "at": 0.9,
+     "size": 70
+    }
+   ],
+   "hot": [
+    "protein",
+    "shake?"
+   ]
+  },
+  {
+   "speaker": "host",
+   "text": "Okay. Staring harder is not a workout.",
+   "speed": 0.98,
+   "sfx": "trombone",
+   "bg": "dark",
+   "pose": "idle",
+   "face": {
+    "lid": 0.55
+   },
+   "fx": [
+    "rain"
+   ],
+   "mood": "silence",
+   "stickers": [
+    {
+     "text": "STUDY HACK: FAILED",
+     "y": 360,
+     "bg": "#EF4444",
+     "fg": "#fff",
+     "size": 80,
+     "at": 0.05
+    }
+   ],
+   "hot": [
+    "NOT",
+    "workout."
+   ]
+  }
+ ],
+ "drop": {
+  "text": "Real reps. Flash Them!"
+ },
+ "features": {},
+ "payoff": {
+  "quiz": "Powerhouse of the cell?",
+  "answer": "Mitochondria. Easy.",
+  "card_a": "Mitochondria",
+  "sticker": "✅ MITOCHONDRIA",
+  "emoji": "💪",
+  "hot": [
+   "Mitochondria.",
+   "Easy."
+  ]
+ },
+ "outro": "Follow at flash them cards.",
+ "flip_card": [
+  "How many bones in the human body?",
+  "206 🦴"
+ ]
+}
