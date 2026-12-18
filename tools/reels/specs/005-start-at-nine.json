@@ -1,0 +1,87 @@
+{
+ "id": "005",
+ "gag": "The 'I'll start at 9:00' lie: it's 9:01 so she pushes it to 10, then it's suddenly midnight; pop quiz 'chemical symbol for gold?' answer 'G-O-L-D?'; payoff 'Au. Gold star for me.'",
+ "caption": "\"I'll start studying at 9:00 sharp\" 🕘\n*looks up* it's 9:01. Guess it's 10:00 now 🙃\n\nFlash Them ⚡ the flash card app:\n📸 Snap your notes, AI makes the cards\n🔄 Flip it, grade it, it knows what you'll forget\n🎮 Trivia with friends on iPhone and Android\n⌚ Watch and Mac too\n\nFollow @flash_them_cards so you actually start on time 👆\nWhat time are YOU starting tonight? 👇\n\n#flashcards #studygram #studytok #studytips #studentlife #procrastination #funny #relatable #examprep #studyapp #ai",
+ "hook": [
+  {
+   "speaker": "host",
+   "text": "Okay. I start studying at nine. Sharp.",
+   "caption": "Okay. I start studying at 9:00. Sharp.",
+   "speed": 1.02,
+   "bg": ["grad", "#3B82F6", "#1E1B4B"],
+   "pose": "idle",
+   "enter": true,
+   "face": {"brow": 0.4, "smirk": 0.5},
+   "mood": "sneaky",
+   "stickers": [{"text": "8:59 PM 🕗", "y": 330, "at": 0.1, "bg": "#FFD60A", "rot": -0.04}],
+   "emojis": [{"e": "📚", "x": 180, "y": 620, "at": 0.5}],
+   "hot": ["nine.", "Sharp."]
+  },
+  {
+   "speaker": "host",
+   "text": "Nine oh one? Ugh. Ruined. Ten it is.",
+   "caption": "9:01?! Ugh. Ruined. 10:00 it is.",
+   "speed": 1.05,
+   "sfx": "scratch",
+   "bg": ["sunburst", "#FF8A00", "#7A1E00"],
+   "pose": "shock",
+   "face": {"wide": 1, "brow": 1},
+   "fx": ["shake"],
+   "mood": "tense",
+   "stickers": [{"text": "9:01 PM 😱", "y": 330, "at": 0.05, "bg": "#EF4444", "fg": "#fff", "rot": 0.05}],
+   "emojis": [{"e": "⏰", "x": 830, "y": 560, "at": 0.2, "wobble": true}],
+   "hot": ["Ruined.", "Ten"]
+  },
+  {
+   "speaker": "host",
+   "text": "Wait. How is it midnight?",
+   "speed": 0.98,
+   "sfx": "boing",
+   "bg": "night",
+   "pose": "idle",
+   "face": {"wide": 1, "brow": 0.8, "messy": true},
+   "mood": "tense",
+   "stickers": [{"text": "12:00 AM 🌙", "y": 330, "at": 0.05, "bg": "#8B5CF6", "fg": "#fff", "rot": -0.05}],
+   "emojis": [{"e": "📱", "x": 180, "y": 600, "at": 0.4}],
+   "hot": ["midnight?"]
+  },
+  {
+   "speaker": "quiz",
+   "text": "Pop quiz! What's the chemical symbol for gold?",
+   "speed": 1.1,
+   "sfx": "alarm",
+   "bg": ["sunburst", "#FF6B6B", "#5B0F2E"],
+   "pose": "idle",
+   "face": {"wide": 1, "brow": 1, "messy": true},
+   "mood": "tense",
+   "bubble": {"title": "POP QUIZ! 🚨", "text": "Chemical symbol for gold?"},
+   "hot": ["quiz!", "gold?"]
+  },
+  {
+   "speaker": "host",
+   "text": "G. O. L. D?",
+   "caption": "G... O... L... D?",
+   "speed": 0.9,
+   "sfx": "trombone",
+   "bg": "dark",
+   "pose": "idle",
+   "face": {"lid": 0.5, "eyeX": 0.6, "tilt": 0.08, "messy": true},
+   "fx": ["rain"],
+   "mood": "silence",
+   "stickers": [{"text": "❌ WRONG", "x": 260, "y": 760, "rot": -0.15, "bg": "#EF4444", "fg": "#fff", "at": 0.8, "size": 70}],
+   "hot": ["D?"]
+  }
+ ],
+ "drop": {"text": "Start now. Flash Them!"},
+ "features": {},
+ "payoff": {
+  "quiz": "Chemical symbol for gold?",
+  "answer": "A U. Gold star for me.",
+  "card_a": "Au",
+  "sticker": "✅ Au",
+  "emoji": "🥇",
+  "hot": ["Gold", "star"]
+ },
+ "outro": "Follow at flash them cards.",
+ "flip_card": ["How many planets in our solar system?", "8 🪐"]
+}
