@@ -17,7 +17,7 @@ SHOTS.push(mk(0, 3.5, 'whip', (ctx, lt, t) => {
   for (let i = 0; i < 5; i++) book(ctx, 180, 1300 - i * 46, 190, 44, ['#e0392f', '#2f63c9', '#3fa35b', '#f2b52a', '#7a4bc4'][i], (i % 2 ? .04 : -.03));
   S({ x: 560, y: 1560, s: 760, face: { eyes: lt > 2.3 ? 'spiral' : 'normal', mouth: lt > 2.3 ? 'o' : 'flat', look: [0, .6], t }, arms: { L: { ik: [-.16, -.42] }, R: { ik: [.16, -.42] } } });
   openBook(ctx, 560, 1250, 1, (lt * 2.2) % 1, t);
-  badge(ctx, 'STUDY MYTH #1', 540, 300, 70, FT.gold, -.03, 1);
+  badge(ctx, "YOU'RE STUDYING WRONG", 540, 300, 62, FT.gold, -.03, 1);
   const pop = backOut(clamp((lt - (n - 1) * .45) / .2));
   bigNum(ctx, '×' + n, 840, 620, 230, .7 + .3 * pop);
   if (lt > 2.3) { burst(ctx, 300, 640, 110 * backOut(clamp((lt - 2.3) / .2)), 11, FT.red); text(ctx, 'WORST?', 300, 640, 54, '#fff', INK, 10); }

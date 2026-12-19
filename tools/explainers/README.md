@@ -14,19 +14,23 @@ ENGINE=~/anim-kit/skills/stick-figure/engine; PY=~/anim-kit/kit/.venv/bin/python
 cp -r "$ENGINE/template" ~/reels/NNN && cd ~/reels/NNN && rm -rf audio/* stills seg
 cp ~/flash/tools/explainers/example-008-rereading/web/{env2.js,index.html} web/   # Flash Them props: desk, books, lamp, clock, flashCard, badge, bigNum, phone, bubble, hair
 # write script.json (list of sentences) and captions.json (spoken -> shown, e.g. {"forty percent": "40%"})
-"$PY" "$ENGINE/tools/tts_kokoro.py" af_heart 1.05 && cp audio/vo_kokoro.wav audio/vo.wav
+cp ~/flash/tools/explainers/tts_fast.py "$ENGINE/tools/"   # adds voice blends and a GAP setting
+GAP=0.05 "$PY" "$ENGINE/tools/tts_fast.py" "af_heart:0.6+af_bella:0.4" 1.18 && cp audio/vo_kokoro.wav audio/vo.wav
 "$PY" "$ENGINE/tools/align.py" audio/vo.wav    # word times in audio/words_new.json: time the shots to them
 # write web/shots.js (start from the example's), copy and re-cue the example's audio.py
 NODE_PATH=~/anim-kit/kit/node_modules node "$ENGINE/tools/render.js" stills 0.1,3,7,...   # look at stills/, fix, max 2 rounds
 WORKERS=6 bash "$ENGINE/make.sh" ~/reels/NNN    # about 1 minute -> NNN.mp4
 ffmpeg -i NNN.mp4 -c:v libx264 -preset slow -b:v 4200k -maxrate 4800k -bufsize 9600k -pix_fmt yuv420p -profile:v high -c:a copy -movflags +faststart ig.mp4
 ```
+The example's warp.json maps its first timing to the faster voice line by line; for a new reel just align (no warp needed).
 `make.sh` counts lines containing `SHOTS.push`, so write every shot as `SHOTS.push(mk(start, end, 'whip'|'cut', (ctx, lt, t) => { ... }));`
 on its own line, as the example does. If you change script.json, delete audio/words_ref.json before aligning.
 
 ## Script rules
-- 100–120 words, 9–11 sentences, one idea each. Sentence 1 is a "What if ..." question the viewer recognizes
-  themself in; then the common belief, a turn on "But", the evidence with numbers, the mechanism, the payoff that
+- 80–95 words, 9–11 short sentences, one idea each, about 28–32 s (Ben asked for more hook, faster and better speech on Dec 19).
+  Sentence 1 is a punchy hook the viewer recognizes themself in (a question plus a blunt claim, e.g. "Reading your notes five
+  times? Science says that barely works.") and the frame-1 badge says it bluntly ("YOU'RE STUDYING WRONG"); fragments like
+  "Exam tomorrow." are fine in the VO, but every claim stays true; then the common belief, a turn on "But", the evidence with numbers, the mechanism, the payoff that
   answers the hook. Last sentence ends with "Follow for more."
 - Topics: how studying and memory work (spaced repetition, testing effect, sleep and memory, interleaving,
   the forgetting curve, why cramming fails), or a trending verified fact from tools/facts.json told as a "what if".
