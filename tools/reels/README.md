@@ -68,6 +68,41 @@ Kokoro voice models (about 350 MB) are downloaded from GitHub to ~/.cache/kokoro
 Layout: the canvas is 1080×1920. Captions sit at y≈1560 and the host's head is at about y 800–1150, so put
 stickers and bubbles in y 250–800 and emojis at the sides (x 150–250 or 800–900).
 
+## Style v2 (Dec 19): hooks and animation from Ben's reference Reels
+
+Ben shared 3 top-performing Reels to copy (a mascot "None of it was filmed. It's code." Reel, a talking-head "4 free skills"
+list Reel, and a light-paper "Claude Code can make 3D shorts" Reel). What they share, and what every new Reel must do:
+
+1. **Text on frame 0.** The first frame already shows the hook: set `"headline"` (a gold badge banner at the top that stays
+   for the whole hook, with an optional big number, like "4 FREE SKILLS") and give beat 1 `"enter": false` so the host is
+   already on screen. The first caption line is also shown greyed at frame 0.
+2. **Hook formula:** a number or bold claim the viewer recognizes themself in ("6 hours of studying", "3 questions most adults
+   miss", "I read this page 5 times"), then a twist within about 2 seconds, then an open loop that the payoff closes.
+   Keep beat 1 under about 3.5 s.
+3. **One idea per beat, keyword in a box.** `hot` words now sit in a yellow marker box (teal for the quizzer). Mark 1 or 2
+   words per beat, the ones that carry the joke.
+4. **Motion on every beat:** use at least one of the v2 stickers below in beats 1 and 2, and change `bg` every beat
+   (the new `"wave"` dark gold-particle stage and `"paper"` light grid studio look best next to the sunbursts).
+5. **Comment CTA ending:** set `"comment"` (short, under about 32 characters, emoji OK). It types into an Instagram-style
+   comment bar on the end card, then the frame dims to the app icon and @flash_them_cards. The caption's comment prompt
+   should ask for the same thing. Never promise a DM, a link or a freebie: we can't send them.
+6. Feature scenes now carry a "FEATURE 0N/04" progress chip automatically.
+
+New spec fields (all optional, older specs still build):
+
+```jsonc
+"headline": {"num": "6", "text": "hours of studying", "bg": "#FFB020", "fg": "#111"},   // num optional, text ≤ ~22 chars
+"comment": "🖍️ guilty. I highlight everything",
+// hook sticker styles:
+{"count": [0, 100], "suf": "%", "pre": "", "style": "giant", "x": 540, "y": 560, "size": 280, "at": 0.4, "dur": 1.6},  // counts up with ticks + ding
+{"count": [0, 206], "suf": " bones", "at": 0.3},                         // counter on a normal sticker
+{"text": "every word", "style": "select", "y": 420, "at": 0.2, "size": 100}  // dashed design-tool selection box, italic serif
+```
+
+Layout with a headline: keep stickers and the bubble below y≈300 (the bubble moves down to y≈410 automatically).
+`--stills` now also shows frame 0 and the dimmed last frame: check that frame 0 reads as a hook on its own.
+Reference build: specs/007-highlight-everything.json.
+
 ## Gag rules
 
 - Fresh every day: read `posted.json` and `queue/` and don't repeat a premise, punchline or quiz question.

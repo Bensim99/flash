@@ -58,6 +58,12 @@ def main():
         start = t if TL else 0.0
         lead = 0.25 if b.get("sfx") in ("alarm", "scratch", "trombone", "boing") else 0.05
         if b.get("sfx") and b.get("sfx") != "none": sfx_events.append((b["sfx"], start + 0.02))
+        for stk in b.get("stickers", []):  # v2 counters tick while they count up, then pop
+            if stk.get("count"):
+                a0, d = start + stk.get("at", 0), stk.get("dur", 1.2); n = 10
+                for j in range(n): sfx_events.append(("tick", a0 + d * (1 - (1 - j / n) ** 1.6)))
+                sfx_events.append(("ding", a0 + d))
+            elif stk.get("style") in ("giant", "select"): sfx_events.append(("whoosh", start + stk.get("at", 0) - 0.1))
         a = tts(k, b["text"], b.get("speaker", "host"), b.get("speed", 1.0))
         vs = max(start + lead, 0.3)
         lines.append((vs, a, b.get("speaker", "host"), b.get("caption", b["text"]), b.get("hot", [])))
@@ -92,7 +98,7 @@ def main():
     outro = spec.get("outro", "Follow at flash them cards.")
     a = tts(k, outro, "host", 1.05); follow_at = es + 1.8
     lines.append((follow_at, a, "host", "Follow @flash_them_cards", []))
-    END = follow_at + len(a) / SR + 1.6
+    END = follow_at + len(a) / SR + 1.6 + (1.3 if spec.get("comment") else 0)
     TL.append({"kind": "end", "start": es, "end": END + 1})
     N = int(END * SR)
 
@@ -117,7 +123,7 @@ def main():
     m = max(lip) or 1; lip = [round(min(1, v / m * 1.6), 3) for v in lip]
     with open(os.path.join(out, "data.js"), "w") as f:
         f.write("const CAPS=" + json.dumps(caps) + ";\nconst LIP=" + json.dumps(lip) + ";\nconst TL=" + json.dumps(TL) +
-                f";\nconst END={END:.3f};const FOLLOW_AT={follow_at:.3f};\nconst FLIP=" + json.dumps(spec.get("flip_card", ["What is the powerhouse of the cell?", "Mitochondria ⚡"])) + ";\n")
+                f";\nconst END={END:.3f};const FOLLOW_AT={follow_at:.3f};\nconst HEAD=" + json.dumps(spec.get("headline")) + ";\nconst CMT=" + json.dumps(spec.get("comment")) + ";\nconst FLIP=" + json.dumps(spec.get("flip_card", ["What is the powerhouse of the cell?", "Mitochondria ⚡"])) + ";\n")
     shutil.copy(os.path.join(HERE, "engine.html"), os.path.join(out, "engine.html"))
     if not os.path.exists(os.path.join(HERE, "icon.js")):
         import base64
@@ -129,7 +135,7 @@ def main():
     print(f"duration {END:.1f}s")
     for s in TL: print(f"  {s['kind']:8s} {s['start']:6.2f} - {min(s['end'], END):6.2f}")
     # stills: middle of each scene
-    times = [round((s["start"] + min(s["end"], END)) / 2, 2) for s in TL]
+    times = [0.0] + [round((s["start"] + min(s["end"], END)) / 2, 2) for s in TL] + [round(END - 0.9, 2)]
     subprocess.run(["node", os.path.join(HERE, "render.js"), out, "stills", *map(str, times)], check=True)
     if stills_only: return
     mp4 = os.path.join(HERE, "out", f"reel-{rid}.mp4")
@@ -253,6 +259,8 @@ def make_music(N, moods, drop_at, END, TL, sfx_events):
             add(sfx, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) * 0.5, at)
         elif name == "ding":
             add(sfx, ding(), at)
+        elif name == "tick":
+            n = int(.025 * SR); tt2 = np.arange(n) / SR; add(sfx, np.sin(2 * np.pi * 2600 * tt2) * np.exp(-tt2 * 160) * 0.35, at)
         elif name == "whoosh":
             add(sfx, whoosh(), at, 0.7)
         elif name == "win":
