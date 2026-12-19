@@ -52,5 +52,13 @@
   "slot": "19:00",
   "gag": "Study group chat: 3 hours, 147 memes sent, topics studied zero; pop quiz 'boiling point of water in Celsius?' answer 'um... spicy?'; payoff '100 degrees. Easy.'",
   "media_id": "17958635217299879"
+ },
+ {
+  "id": "vox-002",
+  "date": "2026-12-19",
+  "slot": "extra",
+  "kind": "vox",
+  "gag": "Vox paper-collage download hook: forget half by tomorrow -> notes into Flash Them phone -> on the App Store",
+  "media_id": "17879846694638580"
  }
 ]
