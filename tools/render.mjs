@@ -105,35 +105,64 @@ function html(f, side, n, total) {
 }
 
 
-// Hook format (cards with a "twist" field): kicker + short curiosity question on the front,
-// big punchline + twist on the back. See README "Card copy format".
+// Hook format (cards with a "twist" field), style v2 (Dec 19, from Ben's reference Reels):
+// gold hook badge readable at a glance, keyword marker highlight (optional "hl"), a fanned stack of cards
+// behind the main card, gold corner brackets on the art, a 1/2 · 2/2 progress chip, and on the back the
+// answer in a design-tool selection box plus a comment prompt. See README "Card copy format".
+function hlText(q, hl) { // wrap the phrases listed in f.hl (exact substrings of q) in a marker highlight
+  let h = esc(q);
+  if (!hl) { // default: mark the actual question, i.e. the last sentence when there is a setup sentence before it
+    const m = q.match(/^(.*[.!])\s+([^.!?]+\?)$/); if (m) hl = [m[2]];
+  }
+  for (const w of (hl || [])) { const e = esc(w); if (e && h.includes(e)) h = h.replace(e, `<span class="mk">${e}</span>`); }
+  return h;
+}
 function hookHtml(f, side) {
   const [c1, c2, dark] = themes[f.theme];
   const primary = dark ? '#fff' : 'rgb(31,31,31)';
   const secondary = dark ? 'rgba(255,255,255,.72)' : 'rgba(31,31,31,.55)';
-  const pill = dark ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.55)';
-  const accent = dark ? '#fde047' : '#c2410c';
-  const label = t => `<div style="font-size:30px;font-weight:800;letter-spacing:5px;color:${accent};margin-bottom:22px">${esc(t)}</div>`;
-  const art = f.art ? `<svg viewBox="0 0 600 300" style="width:${side==='a'?'46%':'100%'};align-self:center;border-radius:36px;flex:none">${arts[f.art]}</svg>` : '';
-  const front = `${art}<div>${label(f.hook || 'GUESS BEFORE YOU SWIPE')}
-     <div style="font-size:${f.art?64:88}px;line-height:1.15;font-weight:800">${esc(f.q)}</div></div>`;
-  const back = `${art}<div style="font-size:34px;line-height:1.3;font-weight:600;color:${secondary}">${esc(f.q)}</div>
-    <div style="height:3px;background:${secondary};opacity:.35"></div>
-    <div>${label('ANSWER')}<div style="font-size:${f.art?74:92}px;line-height:1.1;font-weight:800">${esc(f.a)}</div></div>
-    <div style="font-size:${f.art?40:46}px;line-height:1.3;font-weight:500">${esc(f.twist)}</div>`;
-  return `<html><body style="margin:0"><div style="width:1080px;height:1350px;box-sizing:border-box;padding:64px;
+  const pill = dark ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.6)';
+  const corner = (pos) => { const [v, h] = pos; return `<div style="position:absolute;${v}:-10px;${h}:-10px;width:56px;height:56px;
+    border-${v}:9px solid #FFB020;border-${h}:9px solid #FFB020;border-${v}-${h}-radius:22px"></div>`; };
+  const artBox = (w) => f.art ? `<div style="position:relative;width:${w};align-self:center;flex:none">
+    <svg viewBox="0 0 600 300" style="display:block;width:100%;border-radius:30px">${arts[f.art]}</svg>
+    ${[['top','left'],['top','right'],['bottom','left'],['bottom','right']].map(corner).join('')}</div>` : '';
+  const badge = t => `<div style="align-self:center;transform:rotate(-1.5deg);background:#FFB020;color:#111;border:5px solid #111;
+    border-radius:16px;padding:10px 30px 8px;font-size:44px;font-weight:900;letter-spacing:1px;box-shadow:0 10px 0 #111">${esc(t)}</div>`;
+  const chip = side === 'q' ? 'QUESTION 1/2' : 'ANSWER 2/2';
+  const bars = [0, 1].map(i => `<span style="display:inline-block;width:34px;height:12px;border-radius:4px;margin-left:8px;
+    background:${(side === 'a' || i === 0) ? '#FFB020' : (dark ? 'rgba(255,255,255,.3)' : 'rgba(0,0,0,.18)')}"></span>`).join('');
+  const front = `${artBox('100%')}${badge(f.hook || 'GUESS BEFORE YOU SWIPE')}
+     <div style="font-size:${f.art ? 62 : 86}px;line-height:1.16;font-weight:800">${hlText(f.q, f.hl)}</div>`;
+  const handles = ['top:-14px;left:-14px', 'top:-14px;right:-14px', 'bottom:-14px;left:-14px', 'bottom:-14px;right:-14px']
+    .map(p => `<div style="position:absolute;${p};width:24px;height:24px;background:#fff;border:4px solid #7C5CFF"></div>`).join('');
+  const back = `${artBox('44%')}<div style="font-size:33px;line-height:1.3;font-weight:600;color:${secondary}">${esc(f.q)}</div>
+    <div style="position:relative;align-self:center;max-width:92%;margin:14px 0 6px;padding:22px 40px 18px;background:${dark ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.7)'};
+      border:5px dashed #7C5CFF;border-radius:6px">${handles}
+      <div style="font-size:26px;font-weight:800;letter-spacing:5px;color:#7C5CFF;margin-bottom:8px">ANSWER</div>
+      <div style="font-size:${f.art ? 70 : 88}px;line-height:1.08;font-weight:900">${esc(f.a)}</div></div>
+    <div style="font-size:${f.art ? 39 : 45}px;line-height:1.3;font-weight:500">${esc(f.twist)}</div>
+    <div style="align-self:center;background:#111;color:#fff;border-radius:999px;padding:14px 34px;font-size:32px;font-weight:700">Did you get it? Comment ✅ or ❌</div>`;
+  const ghost = (rot, dx, col) => `<div style="position:absolute;inset:0;border-radius:72px;transform:translate(${dx}px,10px) rotate(${rot}deg);
+    background:${col};box-shadow:0 20px 50px rgba(0,0,0,.12)"></div>`;
+  return `<html><head><style>.mk{background:linear-gradient(transparent 12%,#FFD60A 12%,#FFD60A 92%,transparent 92%);color:#111;
+    padding:0 10px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}</style></head>
+  <body style="margin:0"><div style="width:1080px;height:1350px;box-sizing:border-box;padding:70px 78px 64px;
   background:#f2f2f7;font-family:Inter,'Helvetica Neue',sans-serif;display:flex">
-  <div style="flex:1;border-radius:72px;padding:84px 72px;box-sizing:border-box;display:flex;flex-direction:column;
-   background:linear-gradient(135deg,${rgb(...c1)},${rgb(...c2)});color:${primary};box-shadow:0 36px 90px rgba(0,0,0,.18)">
-   <div style="display:flex;align-items:center;gap:20px;align-self:flex-start;background:${pill};
-     padding:14px 30px 14px 22px;border-radius:999px;font-weight:600;font-size:34px">
-     <span style="font-size:44px">${f.emoji}</span>${esc(f.deck)}</div>
-   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:${side==='a'?26:34}px;padding:24px 0">
-    ${side==='q'?front:back}
+  <div style="flex:1;position:relative;display:flex">
+   ${ghost(-5, -26, '#5B4BDB')}${ghost(3.5, 22, '#FFB020')}
+   <div style="flex:1;position:relative;border-radius:72px;padding:70px 66px 64px;box-sizing:border-box;display:flex;flex-direction:column;
+    background:linear-gradient(135deg,${rgb(...c1)},${rgb(...c2)});color:${primary};box-shadow:0 36px 90px rgba(0,0,0,.22)">
+   <div style="display:flex;justify-content:space-between;align-items:center">
+    <div style="display:flex;align-items:center;gap:18px;background:${pill};padding:12px 28px 12px 20px;border-radius:999px;font-weight:600;font-size:32px">
+     <span style="font-size:42px">${f.emoji}</span>${esc(f.deck)}</div>
+    <div style="font-size:24px;font-weight:800;letter-spacing:3px;color:${secondary};display:flex;align-items:center">${chip}${bars}</div></div>
+   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:${side === 'a' ? 22 : 34}px;padding:20px 0">
+    ${side === 'q' ? front : back}
    </div>
-   <div style="display:flex;justify-content:space-between;font-size:30px;color:${secondary};font-weight:500">
-     <span>Flash Them</span><span>${side==='q'?'Swipe for the answer →':'Follow @flash_them_cards'}</span></div>
-  </div></div></body></html>`;
+   <div style="display:flex;justify-content:space-between;font-size:30px;color:${secondary};font-weight:600">
+     <span>⚡ Flash Them</span><span>${side === 'q' ? 'Swipe for the answer →' : 'Follow @flash_them_cards'}</span></div>
+  </div></div></div></body></html>`;
 }
 
 fs.mkdirSync(out, { recursive: true });
