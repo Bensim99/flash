@@ -10,3 +10,11 @@ auto-highlighted with a yellow marker (the last sentence when a setup sentence c
 behind the card, gold corner brackets on the art, a "QUESTION 1/2" / "ANSWER 2/2" chip, and on the back the answer in a
 dashed selection box plus "Did you get it? Comment ✅ or ❌". Optional `hl`: a list of exact phrases from `q` to highlight
 instead of the default. Clarity rules are unchanged: the front must still read as one plain question.
+
+## Course cards (Dec 19, from card 76)
+Ben asked that from Dec 19 every card covers an interesting topic from an academic course, with the course named at the
+top. Set `course` (e.g. "Psychology 101") and the hook layout swaps the deck pill for a banner: course emoji, a gold
+COURSE tag, then the course name. Keep `deck` equal to `course`. Hooks: "GUESS BEFORE YOU SWIPE", "WAIT, REALLY?",
+"MOST GET THIS WRONG". Image numbers (ig/NNN) follow facts.json order; since Dec 19 they no longer equal the Make
+data store keys (keys 53-62 hold cards 76-85). The old news cards 63-75 were taken off the queue; their captions and
+URLs are still in ig/manifest.json.
