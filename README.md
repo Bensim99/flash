@@ -18,3 +18,7 @@ COURSE tag, then the course name. Keep `deck` equal to `course`. Hooks: "GUESS B
 "MOST GET THIS WRONG". Image numbers (ig/NNN) follow facts.json order; since Dec 19 they no longer equal the Make
 data store keys (keys 53-62 hold cards 76-85). The old news cards 63-75 were taken off the queue; their captions and
 URLs are still in ig/manifest.json.
+
+Dec 20 (Ben): course cards must be things students actually learn in class (core concepts, laws, famous experiments,
+named effects), picked for being interesting, not random trivia. Cards 100-110 replaced the trivia cards at keys
+59, 60, 61, 65, 67, 69, 70, 71, 73, 75, 76.
