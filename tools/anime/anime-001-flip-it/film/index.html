@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Flip it — html-anime</title>
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        src: url("fonts/montserrat-latin-800-normal.woff2") format("woff2");
+        font-weight: 800;
+        font-style: normal;
+        font-display: block;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #101628;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #101628;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .clip svg {
+        display: block;
+        width: 1080px;
+        height: 1920px;
+      }
+      #s1 { z-index: 1; }
+      #s2 { z-index: 2; opacity: 0; }
+      #s3 { z-index: 3; opacity: 0; }
+      #s4 { z-index: 4; opacity: 0; }
+      .dip { z-index: 9; opacity: 0; }
+      #dip1, #dip3 { background: #101628; }
+      #dip2 { background: #e23b4a; }
+      .cam { transform-origin: 50% 45%; }
+      .t {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        text-anchor: middle;
+      }
+      .d { opacity: 0; }
+      .d.on { opacity: 1; }
+    </style>
+    <script src="vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="film" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <div id="s1" class="clip" data-start="0" data-duration="2.75" data-track-index="1"></div>
+      <div id="s2" class="clip" data-start="2.25" data-duration="3" data-track-index="2"></div>
+      <div id="s3" class="clip" data-start="4.75" data-duration="4.5" data-track-index="1"></div>
+      <div id="s4" class="clip" data-start="8.75" data-duration="3.25" data-track-index="2"></div>
+      <div id="dip1" class="clip dip" data-start="2.2" data-duration="0.7" data-track-index="3"></div>
+      <div id="dip2" class="clip dip" data-start="4.7" data-duration="0.7" data-track-index="4"></div>
+      <div id="dip3" class="clip dip" data-start="8.7" data-duration="0.7" data-track-index="5"></div>
+    </div>
+    <script>
+      // Paints: only the hexes on the sheet (Indigo moon).
+      const C = {
+        sky: "#1b2d6b", ink: "#101628", moon: "#d5e2ff", accent: "#e23b4a", practical: "#f0c36a",
+        iris: "#e7a04a", skin: "#f0c2ae", hair: "#16141c", sclera: "#f6f3ee", line: "#e7eefc",
+      };
+      const svg = (inner) => `<svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+
+      // ---------- one eye, drawn for the right side; the left is mirrored ----------
+      function eye(state, look) {
+        const ly = look || 0;
+        const open = `
+          <ellipse cx="0" cy="0" rx="44" ry="48" fill="${C.sclera}"/>
+          <ellipse cx="-4" cy="${6 + ly}" rx="30" ry="38" fill="${C.iris}"/>
+          <ellipse cx="-4" cy="${10 + ly}" rx="14" ry="19" fill="${C.hair}"/>
+          <path d="M-34,${-4 + ly} Q-4,${-22 + ly} 26,${-4 + ly}" fill="none" stroke="${C.hair}" stroke-width="10" opacity="0.55"/>
+          <rect x="-26" y="${-14 + ly}" width="14" height="16" fill="${C.moon}"/>
+          <rect x="6" y="${22 + ly}" width="7" height="7" fill="${C.line}"/>
+          <path d="M-36,46 Q0,58 34,44" fill="none" stroke="${C.hair}" stroke-width="3"/>`;
+        if (state === "closed") {
+          return `<ellipse cx="0" cy="2" rx="48" ry="52" fill="${C.skin}"/>
+            <path d="M-50,6 Q0,30 50,4" fill="none" stroke="${C.hair}" stroke-width="9" stroke-linecap="round"/>
+            <path d="M44,6 L62,-6" stroke="${C.hair}" stroke-width="7" stroke-linecap="round"/>`;
+        }
+        if (state === "half") {
+          return `${open}
+            <path d="M-56,-64 L58,-64 L58,2 Q0,-14 -56,2 Z" fill="${C.skin}"/>
+            <path d="M-52,2 Q0,-16 54,0" fill="none" stroke="${C.hair}" stroke-width="10" stroke-linecap="round"/>
+            <path d="M50,0 L68,-12" stroke="${C.hair}" stroke-width="7" stroke-linecap="round"/>`;
+        }
+        // wide / smile
+        return `${open}
+          <path d="M-50,-30 Q-4,-66 50,-34" fill="none" stroke="${C.hair}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M46,-34 L70,-46" stroke="${C.hair}" stroke-width="8" stroke-linecap="round"/>`;
+      }
+
+      // ---------- the student's head and shoulders, centered on the face ----------
+      function head(o) {
+        const lightBelow = o.light === "below";
+        const brow = o.brow === "up"
+          ? `<path d="M30,-98 Q78,-118 124,-96" fill="none" stroke="${C.hair}" stroke-width="7" stroke-linecap="round"/>`
+          : `<path d="M32,-80 Q80,-88 124,-74" fill="none" stroke="${C.hair}" stroke-width="7" stroke-linecap="round"/>`;
+        const browL = brow.replace(/M30|M32/, (m) => m).replace("<path", '<path transform="scale(-1,1)"');
+        const mouths = {
+          flat: `<path d="M-20,138 Q2,133 24,139" fill="none" stroke="${C.hair}" stroke-width="5" stroke-linecap="round"/>`,
+          o: `<ellipse cx="2" cy="140" rx="13" ry="16" fill="${C.hair}"/><ellipse cx="2" cy="148" rx="8" ry="5" fill="${C.accent}"/>`,
+          smile: `<path d="M-40,124 Q2,176 44,124 Q2,140 -40,124 Z" fill="${C.hair}"/><path d="M-22,146 Q2,160 26,146 Q2,152 -22,146 Z" fill="${C.accent}"/>`,
+        };
+        const shadow = lightBelow
+          ? `<path d="M-172,-30 C-170,-150 -100,-230 0,-232 C100,-232 170,-150 172,-30 C120,-96 -120,-96 -172,-30 Z" fill="${C.ink}" opacity="0.2"/>`
+          : `<path d="M64,-205 C150,-172 178,-62 170,8 C160,92 112,172 22,208 C72,142 96,62 92,-18 C88,-98 74,-160 64,-205 Z" fill="${C.ink}" opacity="0.2"/>`;
+        return `
+          <path d="M-212,-40 C-222,-232 -82,-302 10,-300 C142,-298 226,-202 216,-40 C212,90 232,210 246,300 L124,310 L112,70 L-112,70 L-124,310 L-246,300 C-232,210 -214,90 -212,-40 Z" fill="${C.hair}"/>
+          <path d="M-262,700 L-262,440 C-252,316 -150,256 -40,250 L40,250 C150,256 252,316 262,440 L262,700 Z" fill="${C.accent}"/>
+          <path d="M262,440 C252,316 150,256 40,250 L40,700 L262,700 Z" fill="${C.ink}" opacity="0.2"/>
+          <path d="M-120,262 C-90,340 90,340 120,262" fill="none" stroke="${C.ink}" stroke-width="5" opacity="0.45"/>
+          <path d="M-40,318 L-46,430 M40,318 L46,430" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-40,150 L-38,262 L38,262 L40,150 Z" fill="${C.skin}"/>
+          <path d="M-40,150 L-39,206 C-10,226 20,226 40,200 L40,150 Z" fill="${C.ink}" opacity="0.2"/>
+          <path d="M0,-232 C112,-234 176,-140 172,-30 C168,64 104,168 0,212 C-104,168 -168,64 -172,-30 C-176,-140 -112,-234 0,-232 Z" fill="${C.skin}" stroke="${C.hair}" stroke-width="6"/>
+          ${shadow}
+          ${o.blush ? `<ellipse cx="-104" cy="70" rx="30" ry="14" fill="${C.accent}" opacity="0.3"/><ellipse cx="108" cy="70" rx="30" ry="14" fill="${C.accent}" opacity="0.3"/>` : ""}
+          <g transform="translate(80,0)">${eye(o.eyes, o.look)}</g>
+          <g transform="translate(-76,0) scale(-1,1)">${eye(o.eyes, o.look)}</g>
+          ${brow}${browL}
+          <path d="M8,62 Q18,84 4,96" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+          ${mouths[o.mouth]}
+          <path d="M-196,-6 C-206,-200 -82,-282 10,-280 C132,-278 208,-192 202,-6 L170,-150 L150,-36 L118,-196 L70,-52 L30,-226 L-12,-60 L-52,-220 L-96,-44 L-142,-190 L-178,-20 Z" fill="${C.hair}"/>
+          <path d="M-124,-222 C-62,-258 62,-260 124,-220 L114,-202 C54,-238 -54,-238 -114,-204 Z" fill="${C.moon}"/>
+          <path d="M-212,-40 C-214,80 -230,190 -246,300 L-200,300 C-196,200 -190,80 -186,-10 Z" fill="${C.hair}"/>
+          <path d="M216,-40 C214,80 232,190 246,300 L200,300 C196,200 190,80 188,-10 Z" fill="${C.hair}"/>`;
+      }
+
+      // ---------- shot 1: establish (the room at night) ----------
+      function figure1(tf) {
+        // seen from behind against the window: hoodie, hair, a rim of lamp light on the left
+        return `<g transform="${tf}">
+          <path d="M-190,260 C-196,90 -120,10 0,4 C120,10 196,90 190,260 Z" fill="${C.accent}"/>
+          <path d="M-190,260 C-196,90 -120,10 0,4 C120,10 196,90 190,260 Z" fill="${C.ink}" opacity="0.55"/>
+          <path d="M-190,260 C-196,90 -120,10 0,4 L-6,22 C-110,30 -172,100 -170,260 Z" fill="${C.practical}"/>
+          <g transform="translate(0,-70)">
+            <path d="M-104,40 C-118,-110 -50,-160 4,-160 C80,-158 120,-100 108,40 C104,90 112,130 118,170 L-116,170 C-110,130 -100,90 -104,40 Z" fill="${C.hair}"/>
+            <path d="M-104,40 C-118,-110 -50,-160 4,-160 L0,-142 C-60,-136 -92,-90 -88,40 C-86,90 -94,130 -100,170 L-116,170 C-110,130 -100,90 -104,40 Z" fill="${C.practical}"/>
+            <path d="M-70,-120 C-30,-148 40,-148 80,-116 L74,-104 C36,-132 -28,-132 -64,-108 Z" fill="${C.moon}" opacity="0.7"/>
+          </g>
+        </g>`;
+      }
+      function arm1(d) {
+        return `<path d="${d}" fill="${C.accent}"/><path d="${d}" fill="${C.ink}" opacity="0.55"/>`;
+      }
+      const windows = [[230, 1030, 10, 16], [300, 990, 9, 14], [410, 1060, 10, 15], [520, 1010, 8, 14], [700, 1050, 10, 16], [790, 980, 9, 14], [880, 1040, 10, 15]];
+      document.getElementById("s1").innerHTML = svg(`
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="${C.ink}"/><stop offset="0.6" stop-color="${C.sky}"/><stop offset="1" stop-color="${C.sky}"/>
+          </linearGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="${C.practical}" stop-opacity="0.45"/><stop offset="1" stop-color="${C.practical}" stop-opacity="0.12"/>
+          </linearGradient>
+        </defs>
+        <g class="cam" id="cam1">
+          <rect width="1080" height="1920" fill="${C.ink}"/>
+          <rect x="110" y="200" width="860" height="1000" fill="url(#g1)"/>
+          <circle cx="760" cy="430" r="120" fill="${C.moon}" opacity="0.12"/>
+          <circle cx="760" cy="430" r="74" fill="${C.moon}"/>
+          <path d="M110,1200 L110,1000 L170,1000 L190,930 L250,930 L270,1010 L340,1010 L340,960 L420,900 L500,960 L500,1040 L580,1040 L600,980 L680,980 L700,1060 L760,1060 L780,950 L860,930 L920,970 L920,1060 L970,1060 L970,1200 Z" fill="${C.moon}" opacity="0.1"/>
+          ${windows.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.practical}"/>`).join("")}
+          <rect x="526" y="200" width="28" height="1000" fill="${C.ink}"/>
+          <rect x="110" y="680" width="860" height="24" fill="${C.ink}"/>
+          <rect x="96" y="188" width="888" height="24" fill="${C.ink}"/>
+          <rect x="96" y="1188" width="888" height="30" fill="${C.ink}"/>
+          <polygon points="250,860 330,860 520,1240 40,1240" fill="url(#cone)"/>
+          <g id="f1a" class="d on">${figure1("translate(640,1000)")}</g>
+          <g id="f1b" class="d">${figure1("translate(652,1046) rotate(12)")}</g>
+          <g id="f1c" class="d">${figure1("translate(636,984) rotate(-3)")}</g>
+          <rect x="0" y="1236" width="1080" height="684" fill="${C.ink}"/>
+          <rect x="0" y="1236" width="1080" height="6" fill="${C.line}" opacity="0.35"/>
+          <ellipse cx="290" cy="1240" rx="280" ry="34" fill="${C.practical}" opacity="0.25"/>
+          <path d="M220,1238 L230,1222 L350,1222 L360,1238 Z" fill="${C.hair}"/>
+          <path d="M290,1224 L250,980 L330,880" fill="none" stroke="${C.hair}" stroke-width="14" stroke-linecap="round"/>
+          <path d="M290,830 L372,868 L330,910 L230,868 Z" fill="${C.hair}"/>
+          <path d="M240,866 L330,906 L326,912 L234,872 Z" fill="${C.practical}"/>
+          <polygon points="400,1238 640,1238 628,1226 412,1226" fill="${C.moon}"/>
+          <polygon points="410,1226 630,1226 620,1214 420,1214" fill="${C.moon}" opacity="0.8"/>
+          <polygon points="424,1214 616,1214 606,1202 434,1202" fill="${C.moon}" opacity="0.65"/>
+          <polygon points="700,1238 900,1238 892,1228 708,1228" fill="${C.moon}" opacity="0.6"/>
+          <text class="t" x="540" y="1440" font-size="72" fill="${C.line}">Reading the same notes</text>
+          <text class="t" x="540" y="1530" font-size="72" fill="${C.line}">for the <tspan fill="${C.practical}">5th time?</tspan></text>
+        </g>`);
+
+      // ---------- shot 2: approach (her face, nodding off) ----------
+      const noteLines = [0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="70" y="${70 + i * 46}" width="${i % 3 === 2 ? 420 : 560}" height="10" fill="${C.ink}" opacity="0.35"/>`).join("");
+      const noteMarks = [1, 2, 4, 5].map((i) => `<rect x="62" y="${58 + i * 46}" width="${i === 4 ? 380 : 540}" height="30" fill="${C.practical}" opacity="0.7"/>`).join("");
+      document.getElementById("s2").innerHTML = svg(`
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="${C.ink}"/><stop offset="1" stop-color="${C.sky}"/>
+          </linearGradient>
+          <radialGradient id="lamp2" cx="0.1" cy="0.85" r="0.75">
+            <stop offset="0" stop-color="${C.practical}" stop-opacity="0.45"/><stop offset="1" stop-color="${C.practical}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="cam" id="cam2">
+          <rect width="1080" height="1920" fill="url(#g2)"/>
+          <rect x="820" y="0" width="30" height="1300" fill="${C.ink}" opacity="0.6"/>
+          <circle cx="950" cy="260" r="58" fill="${C.moon}" opacity="0.9"/>
+          <rect width="1080" height="1920" fill="url(#lamp2)"/>
+          <g id="f2a" class="d on"><g transform="translate(530,700) rotate(-7) scale(1.12)">${head({ eyes: "half", mouth: "flat", look: 8 })}</g></g>
+          <g id="f2b" class="d"><g transform="translate(540,738) rotate(-12) scale(1.12)">${head({ eyes: "closed", mouth: "flat" })}</g></g>
+          <g id="f2c" class="d"><g transform="translate(528,690) rotate(-5) scale(1.12)">${head({ eyes: "half", mouth: "flat", look: 4, brow: "up" })}</g></g>
+          <g transform="translate(170,1010) rotate(-4) scale(0.95)">
+            <rect x="0" y="0" width="720" height="420" fill="${C.moon}"/>
+            ${noteMarks}${noteLines}
+          </g>
+          <rect x="0" y="1340" width="1080" height="580" fill="${C.ink}"/>
+          <text id="t2a" class="t" x="540" y="1440" font-size="64" fill="${C.line}">Rereading feels like learning.</text>
+          <text id="t2b" class="t" x="540" y="1530" font-size="64" fill="${C.practical}">It barely sticks.</text>
+        </g>`);
+
+      // ---------- shot 3: the flip (sakuga) ----------
+      function cardFront() {
+        return `<rect x="-410" y="-260" width="820" height="520" rx="22" fill="${C.sclera}" stroke="${C.hair}" stroke-width="6"/>
+          <rect x="-410" y="-160" width="820" height="6" fill="${C.accent}"/>
+          ${[-60, 20, 100, 180].map((y) => `<rect x="-380" y="${y}" width="760" height="3" fill="${C.sky}" opacity="0.3"/>`).join("")}
+          <rect x="-370" y="-232" width="250" height="52" rx="10" fill="${C.accent}"/>
+          <text class="t" x="-245" y="-193" font-size="30" fill="${C.line}">QUESTION</text>
+          <text class="t" x="0" y="-30" font-size="60" fill="${C.ink}">How many hearts</text>
+          <text class="t" x="0" y="50" font-size="60" fill="${C.ink}">does an octopus</text>
+          <text class="t" x="0" y="130" font-size="60" fill="${C.ink}">have?</text>`;
+      }
+      function cardBack() {
+        return `<rect x="-410" y="-260" width="820" height="520" rx="22" fill="${C.sclera}" stroke="${C.hair}" stroke-width="6"/>
+          <rect x="-410" y="-260" width="820" height="520" rx="22" fill="${C.practical}" opacity="0.18"/>
+          <rect x="-370" y="-232" width="210" height="52" rx="10" fill="${C.practical}"/>
+          <text class="t" x="-265" y="-193" font-size="30" fill="${C.ink}">ANSWER</text>
+          <text class="t" x="0" y="60" font-size="170" fill="${C.ink}">Three.</text>
+          <text class="t" x="0" y="150" font-size="34" fill="${C.ink}" opacity="0.75">Two pump blood to the gills,</text>
+          <text class="t" x="0" y="196" font-size="34" fill="${C.ink}" opacity="0.75">one pumps it to the body.</text>`;
+      }
+      function handHold(tf) {
+        return `<g transform="${tf}">
+          <path d="M150,640 L60,330 C50,290 90,262 130,276 L300,360 L330,640 Z" fill="${C.accent}"/>
+          <path d="M60,330 C40,270 70,220 130,214 C190,210 240,250 250,300 L210,380 C160,390 90,380 60,330 Z" fill="${C.skin}" stroke="${C.hair}" stroke-width="6"/>
+          <path d="M70,250 C40,210 30,160 64,146 C92,136 110,170 120,214 Z" fill="${C.skin}" stroke="${C.hair}" stroke-width="6"/>
+          <path d="M210,300 C180,330 130,340 90,320" fill="none" stroke="${C.ink}" stroke-width="4" opacity="0.4"/>
+        </g>`;
+      }
+      function handOpen(tf) {
+        return `<g transform="${tf}">
+          <path d="M170,640 L90,360 C80,320 120,292 160,306 L330,390 L350,640 Z" fill="${C.accent}"/>
+          <path d="M90,360 C70,300 100,250 160,244 C220,240 270,280 280,330 L240,410 C190,420 120,410 90,360 Z" fill="${C.skin}" stroke="${C.hair}" stroke-width="6"/>
+          <path d="M110,262 L60,150 C54,128 84,116 96,138 L150,250 Z" fill="${C.skin}" stroke="${C.hair}" stroke-width="5"/>
+          <path d="M150,248 L130,120 C128,96 160,94 164,118 L190,244 Z" fill="${C.skin}" stroke="${C.hair}" stroke-width="5"/>
+          <path d="M196,252 L206,136 C210,112 240,116 238,140 L232,262 Z" fill="${C.skin}" stroke="${C.hair}" stroke-width="5"/>
+        </g>`;
+      }
+      const rays = Array.from({ length: 14 }, (_, i) => {
+        const a = (i / 14) * Math.PI * 2, b = a + 0.12;
+        const R = 1300;
+        return `M0,0 L${(Math.cos(a) * R).toFixed(1)},${(Math.sin(a) * R).toFixed(1)} L${(Math.cos(b) * R).toFixed(1)},${(Math.sin(b) * R).toFixed(1)} Z`;
+      }).join(" ");
+      const sparks = [[150, 520, 1.0], [930, 560, 0.8], [200, 1240, 0.7], [900, 1210, 1.1], [540, 470, 0.6], [80, 880, 0.6], [1000, 900, 0.7], [700, 1290, 0.5]];
+      const star = (x, y, s, i) => `<path class="spark" id="sp${i}" transform="translate(${x},${y}) scale(${s})" d="M0,-46 L10,-10 L46,0 L10,10 L0,46 L-10,10 L-46,0 L-10,-10 Z" fill="${i % 2 ? C.line : C.practical}"/>`;
+      const scatter = `
+        ${[[-80, 300, -14], [790, 1420, 10], [-60, 1470, 6]].map(([x, y, r]) => `<g transform="translate(${x},${y}) rotate(${r})" opacity="0.22"><rect width="340" height="240" fill="${C.moon}"/>${[40, 80, 120, 160].map((ly) => `<rect x="30" y="${ly}" width="270" height="8" fill="${C.ink}" opacity="0.5"/>`).join("")}</g>`).join("")}`;
+      document.getElementById("s3").innerHTML = svg(`
+        <defs>
+          <radialGradient id="pool" cx="0.5" cy="0.45" r="0.6">
+            <stop offset="0" stop-color="${C.practical}" stop-opacity="0.35"/><stop offset="1" stop-color="${C.practical}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="${C.ink}"/>
+        <rect width="1080" height="1920" fill="url(#pool)"/>
+        ${scatter}
+        <g id="rays" transform="translate(540,860)" opacity="0"><path d="${rays}" fill="${C.practical}" opacity="0.35"/></g>
+        <g id="c1" class="d on"><g transform="translate(540,860)">${cardFront()}</g>${handHold("translate(780,760)")}</g>
+        <g id="c2" class="d"><g transform="translate(540,900) scale(1.03,0.9)">${cardFront()}</g>${handHold("translate(784,808)")}</g>
+        <g id="c3" class="d"><g transform="translate(570,780) rotate(-12) scale(0.66,1.04)">${cardFront()}</g>${handHold("translate(760,700) rotate(-14)")}</g>
+        <g id="c4" class="d">
+          <path d="M120,1180 C180,820 520,520 960,520 L980,600 C620,620 330,880 260,1200 Z" fill="${C.sclera}"/>
+          <path d="M260,1200 C330,880 620,620 980,600 L976,616 C630,640 344,894 276,1204 Z" fill="${C.practical}"/>
+          <g stroke="${C.line}" stroke-width="6" stroke-linecap="round" opacity="0.9">
+            <path d="M80,700 L360,600"/><path d="M60,980 L300,900"/><path d="M700,1320 L1000,1210"/><path d="M640,400 L920,300"/><path d="M780,1460 L1020,1380"/>
+          </g>
+          ${handOpen("translate(800,860) rotate(10)")}
+        </g>
+        <g id="c5" class="d">
+          <g transform="translate(540,860) rotate(18)"><rect x="-22" y="-290" width="44" height="580" rx="10" fill="${C.sclera}" stroke="${C.hair}" stroke-width="6"/><rect x="-6" y="-280" width="12" height="560" fill="${C.practical}"/></g>
+          <g stroke="${C.line}" stroke-width="6" stroke-linecap="round" opacity="0.9">
+            <path d="M120,620 L380,560"/><path d="M700,1180 L980,1120"/><path d="M640,420 L900,370"/>
+          </g>
+          ${handOpen("translate(810,900) rotate(14)")}
+        </g>
+        <g id="c6" class="d"><g transform="translate(530,830) rotate(9) scale(0.52,1.05)">${cardBack()}</g>${handOpen("translate(820,920) rotate(16)")}</g>
+        <g id="c7" class="d"><g transform="translate(540,850) rotate(3) scale(1.08)">${cardBack()}</g>${handOpen("translate(830,960) rotate(18)")}</g>
+        <g id="c8" class="d"><g transform="translate(540,860)">${cardBack()}</g>${handOpen("translate(830,960) rotate(18)")}</g>
+        <g id="sparks" opacity="0">${sparks.map(([x, y, s], i) => star(x, y, s, i)).join("")}</g>
+      `);
+
+      // ---------- shot 4: button (the answer lights up her face) ----------
+      document.getElementById("s4").innerHTML = svg(`
+        <defs>
+          <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="${C.ink}"/><stop offset="0.7" stop-color="${C.sky}"/><stop offset="1" stop-color="${C.sky}"/>
+          </linearGradient>
+          <linearGradient id="band4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="${C.ink}" stop-opacity="0"/><stop offset="0.22" stop-color="${C.ink}" stop-opacity="0.96"/><stop offset="1" stop-color="${C.ink}"/>
+          </linearGradient>
+          <linearGradient id="glow4" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="${C.practical}" stop-opacity="0.6"/><stop offset="0.55" stop-color="${C.practical}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g id="w4">
+          <rect width="1080" height="1920" fill="url(#g4)"/>
+          <g id="f4a" class="d on"><g transform="translate(540,690) scale(1.4)">${head({ eyes: "wide", mouth: "o", brow: "up", light: "below", blush: true })}</g></g>
+          <g id="f4b" class="d"><g transform="translate(540,694) scale(1.4)">${head({ eyes: "closed", mouth: "o", brow: "up", light: "below", blush: true })}</g></g>
+          <g id="f4c" class="d"><g transform="translate(540,684) scale(1.4)">${head({ eyes: "wide", mouth: "smile", brow: "up", light: "below", blush: true })}</g></g>
+          <rect width="1080" height="1920" fill="url(#glow4)"/>
+          <path transform="translate(150,330) scale(0.8)" d="M0,-46 L10,-10 L46,0 L10,10 L0,46 L-10,10 L-46,0 L-10,-10 Z" fill="${C.practical}"/>
+          <path transform="translate(940,420) scale(0.6)" d="M0,-46 L10,-10 L46,0 L10,10 L0,46 L-10,10 L-46,0 L-10,-10 Z" fill="${C.line}"/>
+          <rect x="0" y="1180" width="1080" height="740" fill="url(#band4)"/>
+          <text id="l1" class="t" x="540" y="1420" font-size="92" fill="${C.line}">Stop rereading.</text>
+          <text id="l2" class="t" x="540" y="1530" font-size="92" fill="${C.practical}">Quiz yourself.</text>
+          <text id="l3" class="t" x="540" y="1620" font-size="38" fill="${C.moon}">@flash_them_cards</text>
+        </g>`);
+
+      // ---------- timeline ----------
+      const F = 1 / 24;
+      const tl = gsap.timeline({ paused: true });
+      const dip = (id, cut) => {
+        tl.set(id, { opacity: 0 }, cut - 0.5);
+        tl.to(id, { opacity: 1, duration: 0.25, ease: "power2.in" }, cut - 0.25);
+        tl.to(id, { opacity: 0, duration: 0.35, ease: "power2.out" }, cut + 0.05);
+      };
+      const cut = (from, to, t) => { tl.set(to, { opacity: 1 }, t); tl.set(from, { opacity: 0 }, t); };
+      const swap = (from, to, t) => { tl.set(to, { opacity: 1 }, t); tl.set(from, { opacity: 0 }, t); };
+
+      // 1 · establish 0.00–2.50: one move 100% to 106%
+      tl.fromTo("#cam1", { scale: 1 }, { scale: 1.06, duration: 2.5, ease: "power1.inOut" }, 0);
+      swap("#f1a", "#f1b", 0.8);
+      swap("#f1b", "#f1c", 1.7);
+      dip("#dip1", 2.5);
+      cut("#s1", "#s2", 2.5);
+
+      // 2 · approach 2.50–5.00
+      tl.fromTo("#cam2", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "power1.inOut" }, 2.5);
+      tl.from("#t2a", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 2.6);
+      tl.from("#t2b", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 3.15);
+      swap("#f2a", "#f2b", 3.6);
+      swap("#f2b", "#f2c", 4.3);
+      dip("#dip2", 5.0);
+      cut("#s2", "#s3", 5.0);
+
+      // 3 · sakuga 5.00–9.00: hold the question, anticipate, flip, smear, settle
+      const k = 6.6;
+      swap("#c1", "#c2", k);              // anticipation, 4 frames
+      swap("#c2", "#c3", k + 4 * F);      // lift, 2 frames
+      swap("#c3", "#c4", k + 6 * F);      // smear, 1 frame
+      swap("#c4", "#c5", k + 7 * F);      // edge-on, 1 frame
+      swap("#c5", "#c6", k + 8 * F);      // back turning, 2 frames
+      swap("#c6", "#c7", k + 10 * F);     // overshoot, 2 frames
+      swap("#c7", "#c8", k + 12 * F);     // settled, then hold
+      tl.set("#rays", { opacity: 1, scale: 0.5 }, k + 7 * F);
+      tl.to("#rays", { scale: 1.1, duration: 0.5, ease: "steps(12)" }, k + 7 * F);
+      tl.to("#rays", { rotation: 8, duration: 1.8, ease: "none" }, k + 0.5);
+      tl.set("#sparks", { opacity: 1 }, k + 8 * F);
+      sparks.forEach((_, i) => {
+        tl.fromTo(`#sp${i}`, { opacity: 0 }, { opacity: 1, duration: 2 * F, ease: "steps(1)" }, k + (8 + i) * F);
+        tl.to(`#sp${i}`, { opacity: 0.25, duration: 0.6, ease: "steps(14)", repeat: 2, yoyo: true }, k + 0.3 + i * 0.05);
+      });
+      dip("#dip3", 9.0);
+      cut("#s3", "#s4", 9.0);
+
+      // 4 · button 9.00–12.00: the line, a blink, a smile, fade to ink
+      tl.from("#l1", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 9.3);
+      tl.from("#l2", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 10.45);
+      tl.from("#l3", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 11.0);
+      swap("#f4a", "#f4b", 9.9);
+      swap("#f4b", "#f4c", 9.9 + 2 * F);
+      tl.to("#w4", { opacity: 0, duration: 8 * F, ease: "power1.in" }, 12 - 8 * F);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["film"] = tl;
+    </script>
+  </body>
+</html>
