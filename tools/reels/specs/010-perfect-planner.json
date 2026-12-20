@@ -1,0 +1,77 @@
+{
+ "id": "010",
+ "gag": "Spent 4 hours making the perfect color-coded study planner (12 colors), time left to study: 4 minutes; pop quiz 'how many continents are there?' answer 'um... teal?'; payoff 'Seven. Easy.'",
+ "headline": {"num": "4", "text": "hours on my study plan", "bg": "#FFB020", "fg": "#111"},
+ "comment": "🖊️ my planner > my grades",
+ "caption": "4 hours making the perfect study planner. 4 minutes left to study 🖊️\nPlanning to study isn't studying. Testing yourself is.\n\nFlash Them ⚡ the flash card app:\n📸 Snap your notes, AI makes the cards\n🔄 Flip it, grade it, it knows what you'll forget\n🎮 Trivia with friends on iPhone and Android\n⌚ Watch and Mac too\n\nFollow @flash_them_cards for smarter study hacks 👆\nComment 🖊️ if your planner is prettier than your grades 👇\n\n#flashcards #studygram #studytok #studytips #studentlife #studyplanner #funny #relatable #examprep #studyapp #ai",
+ "hook": [
+  {
+   "speaker": "host",
+   "text": "Four hours making the perfect study plan. Twelve colors.",
+   "caption": "4 hours making the PERFECT study plan. 12 colors.",
+   "speed": 1.08,
+   "bg": "paper",
+   "pose": "idle",
+   "enter": false,
+   "face": {"brow": 0.5, "smirk": 0.8},
+   "mood": "sneaky",
+   "stickers": [
+    {"count": [0, 12], "suf": " colors", "style": "giant", "x": 540, "y": 560, "size": 150, "at": 0.4, "dur": 1.4}
+   ],
+   "emojis": [{"e": "🖍️", "x": 170, "y": 760, "at": 0.3, "size": 150}],
+   "hot": ["PERFECT", "colors."]
+  },
+  {
+   "speaker": "host",
+   "text": "Time left to actually study? Four minutes.",
+   "caption": "Time left to actually study? 4 minutes.",
+   "speed": 0.95,
+   "sfx": "boing",
+   "bg": "wave",
+   "pose": "idle",
+   "face": {"brow": -0.6, "smirk": 1, "lid": 0.2},
+   "mood": "sneaky",
+   "stickers": [
+    {"text": "4 minutes", "style": "select", "y": 420, "at": 0.2, "size": 100}
+   ],
+   "emojis": [{"e": "⏳", "x": 850, "y": 640, "at": 0.3, "size": 170, "wobble": true}],
+   "hot": ["minutes."]
+  },
+  {
+   "speaker": "quiz",
+   "text": "Pop quiz! How many continents are there?",
+   "speed": 1.1,
+   "sfx": "alarm",
+   "bg": ["sunburst", "#4F8CFF", "#10204A"],
+   "pose": "shock",
+   "face": {"wide": 1, "brow": 1},
+   "fx": ["shake"],
+   "mood": "tense",
+   "bubble": {"title": "POP QUIZ! 🚨", "text": "How many continents are there?"},
+   "hot": ["quiz!", "continents"]
+  },
+  {
+   "speaker": "host",
+   "text": "Um. Teal?",
+   "caption": "Um... teal?",
+   "speed": 0.9,
+   "sfx": "trombone",
+   "bg": "dark",
+   "pose": "idle",
+   "face": {"lid": 0.5, "eyeX": 0.6, "tilt": 0.08, "messy": true},
+   "fx": ["rain"],
+   "mood": "silence",
+   "stickers": [
+    {"text": "❌ WRONG", "x": 270, "y": 700, "rot": -0.15, "bg": "#EF4444", "fg": "#fff", "at": 0.7, "size": 70}
+   ],
+   "emojis": [{"e": "🎨", "x": 850, "y": 640, "at": 0.4, "size": 150, "wobble": true}],
+   "hot": ["teal?"]
+  }
+ ],
+ "drop": {"text": "Less planning. Flash Them!"},
+ "features": {},
+ "flip_card": ["What's the largest ocean on Earth?", "The Pacific 🌊"],
+ "payoff": {"quiz": "How many continents are there?", "answer": "Seven. Easy.", "card_a": "7 continents",
+            "sticker": "✅ SEVEN", "emoji": "😎", "hot": ["Seven."]},
+ "outro": "Follow at flash them cards."
+}
