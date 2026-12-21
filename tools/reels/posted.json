@@ -1,121 +1,131 @@
 [
-  {
-    "id": "001",
-    "date": "2026-12-17",
-    "gag": "Talking host intro commercial (features tour, volcano deck)",
-    "media_id": null
-  },
-  {
-    "id": "002",
-    "date": "2026-12-17",
-    "gag": "'Flash them' double meaning: she grabs her hoodie hem, record scratch, 'Not like THAT!', pulls out flash cards",
-    "media_id": "18044529125891178"
-  },
-  {
-    "id": "003",
-    "date": "2026-12-17",
-    "slot": "19:00",
-    "gag": "Sleeping on the textbook to learn by osmosis; pop quiz 'Capital of Australia?' fails; payoff 'Canberra. Obviously.' with shades",
-    "media_id": "18126647833987504"
-  },
-  {
-    "id": "004",
-    "date": "2026-12-18",
-    "slot": "13:00",
-    "gag": "Brain at the gym: she 'trains' her brain by staring at a textbook like it's a dumbbell, flexes, pop quiz fails, payoff with flash cards",
-    "media_id": "17877075480641285"
-  },
-  {
-    "id": "005",
-    "date": "2026-12-18",
-    "slot": "19:00",
-    "gag": "The 'I'll start at 9:00' lie: it's 9:01 so she pushes it to 10, then it's suddenly midnight; pop quiz 'chemical symbol for gold?' answer 'G-O-L-D?'; payoff 'Au. Gold star for me.'",
-    "media_id": "18123416372107772"
-  },
-  {
-    "id": "006",
-    "date": "2026-12-19",
-    "slot": "10:40 one-off",
-    "gag": "Trend hook 'I went from failing every class to straight A's with one app': report card F->A, 2 AM before the bio midterm, snap notes -> cards, exam-date plan, review, trivia; built with Animation Studio (source in project files commercial/reel-006-source/)",
-    "media_id": "18157937104548242"
-  },
-  {
-    "id": "007",
-    "date": "2026-12-19",
-    "slot": "13:00",
-    "gag": "Highlighted 100% of the textbook in 6 hours ('every single word, yellow'); pop quiz 'largest organ in the human body?' answer 'um... the yellow one?'; payoff 'The skin. Easy.'",
-    "media_id": "17922496752352760"
-  },
-  {
-    "id": "009",
-    "date": "2026-12-19",
-    "slot": "19:00",
-    "gag": "Study group chat: 3 hours, 147 memes sent, topics studied zero; pop quiz 'boiling point of water in Celsius?' answer 'um... spicy?'; payoff '100 degrees. Easy.'",
-    "media_id": "17958635217299879"
-  },
-  {
-    "id": "vox-002",
-    "date": "2026-12-19",
-    "slot": "extra",
-    "kind": "vox",
-    "gag": "Vox paper-collage download hook: forget half by tomorrow -> notes into Flash Them phone -> on the App Store",
-    "media_id": "17879846694638580"
-  },
-  {
-    "id": "anime-001",
-    "date": "2026-12-20",
-    "slot": "extra",
-    "kind": "anime",
-    "media_id": "18615612676064151"
-  },
-  {
-    "id": "008",
-    "date": "2026-12-20",
-    "slot": "13:00",
-    "kind": "explainer",
-    "gag": "Explainer v2 (faster): rereading notes barely works. Forgetting curve, Roediger & Karpicke 2006 testing effect (40% vs 61% after a week), flash cards flip-guess-check",
-    "source": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
-    "media_id": "18158501467544517"
-  },
-  {
-    "id": "010",
-    "date": "2026-12-20",
-    "slot": "19:00",
-    "gag": "Spent 4 hours making the perfect color-coded study planner (12 colors), time left to study: 4 minutes; pop quiz 'how many continents are there?' answer 'um... teal?'; payoff 'Seven. Easy.'",
-    "media_id": "18122063021111536"
-  },
-  {
-    "id": "011",
-    "date": "2026-12-21",
-    "slot": "one-off 00:41",
-    "kind": "explainer",
-    "gag": "All-nighters backfire (hippocampus save button, ~20% worse recall)",
-    "hook_formula": "name the viewer + bad news",
-    "source": "https://pubmed.ncbi.nlm.nih.gov/17293859/",
-    "media_id": "18119360543616731"
-  },
-  {
-    "id": "anime-002",
-    "date": "2026-12-21",
-    "slot": "one-off 00:42",
-    "kind": "anime",
-    "gag": "Flashcard War fight, rival answers mitochondria",
-    "media_id": "18125325842064924"
-  },
-  {
-    "id": "silent-001",
-    "date": "2026-12-21",
-    "slot": "one-off 00:43",
-    "kind": "silent-caption",
-    "gag": "App tour: snap notes, AI writes cards, test, grade, explain, streak",
-    "media_id": "18112716233250486"
-  },
-  {
-    "id": "vox-003",
-    "date": "2026-12-21",
-    "slot": "one-off 00:44",
-    "kind": "vox",
-    "gag": "1-3-7 spaced review trick",
-    "media_id": "18134798092888334"
-  }
+ {
+  "id": "001",
+  "date": "2026-12-17",
+  "gag": "Talking host intro commercial (features tour, volcano deck)",
+  "media_id": null
+ },
+ {
+  "id": "002",
+  "date": "2026-12-17",
+  "gag": "'Flash them' double meaning: she grabs her hoodie hem, record scratch, 'Not like THAT!', pulls out flash cards",
+  "media_id": "18044529125891178"
+ },
+ {
+  "id": "003",
+  "date": "2026-12-17",
+  "slot": "19:00",
+  "gag": "Sleeping on the textbook to learn by osmosis; pop quiz 'Capital of Australia?' fails; payoff 'Canberra. Obviously.' with shades",
+  "media_id": "18126647833987504"
+ },
+ {
+  "id": "004",
+  "date": "2026-12-18",
+  "slot": "13:00",
+  "gag": "Brain at the gym: she 'trains' her brain by staring at a textbook like it's a dumbbell, flexes, pop quiz fails, payoff with flash cards",
+  "media_id": "17877075480641285"
+ },
+ {
+  "id": "005",
+  "date": "2026-12-18",
+  "slot": "19:00",
+  "gag": "The 'I'll start at 9:00' lie: it's 9:01 so she pushes it to 10, then it's suddenly midnight; pop quiz 'chemical symbol for gold?' answer 'G-O-L-D?'; payoff 'Au. Gold star for me.'",
+  "media_id": "18123416372107772"
+ },
+ {
+  "id": "006",
+  "date": "2026-12-19",
+  "slot": "10:40 one-off",
+  "gag": "Trend hook 'I went from failing every class to straight A's with one app': report card F->A, 2 AM before the bio midterm, snap notes -> cards, exam-date plan, review, trivia; built with Animation Studio (source in project files commercial/reel-006-source/)",
+  "media_id": "18157937104548242"
+ },
+ {
+  "id": "007",
+  "date": "2026-12-19",
+  "slot": "13:00",
+  "gag": "Highlighted 100% of the textbook in 6 hours ('every single word, yellow'); pop quiz 'largest organ in the human body?' answer 'um... the yellow one?'; payoff 'The skin. Easy.'",
+  "media_id": "17922496752352760"
+ },
+ {
+  "id": "009",
+  "date": "2026-12-19",
+  "slot": "19:00",
+  "gag": "Study group chat: 3 hours, 147 memes sent, topics studied zero; pop quiz 'boiling point of water in Celsius?' answer 'um... spicy?'; payoff '100 degrees. Easy.'",
+  "media_id": "17958635217299879"
+ },
+ {
+  "id": "vox-002",
+  "date": "2026-12-19",
+  "slot": "extra",
+  "kind": "vox",
+  "gag": "Vox paper-collage download hook: forget half by tomorrow -> notes into Flash Them phone -> on the App Store",
+  "media_id": "17879846694638580"
+ },
+ {
+  "id": "anime-001",
+  "date": "2026-12-20",
+  "slot": "extra",
+  "kind": "anime",
+  "media_id": "18615612676064151"
+ },
+ {
+  "id": "008",
+  "date": "2026-12-20",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Explainer v2 (faster): rereading notes barely works. Forgetting curve, Roediger & Karpicke 2006 testing effect (40% vs 61% after a week), flash cards flip-guess-check",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+  "media_id": "18158501467544517"
+ },
+ {
+  "id": "010",
+  "date": "2026-12-20",
+  "slot": "19:00",
+  "gag": "Spent 4 hours making the perfect color-coded study planner (12 colors), time left to study: 4 minutes; pop quiz 'how many continents are there?' answer 'um... teal?'; payoff 'Seven. Easy.'",
+  "media_id": "18122063021111536"
+ },
+ {
+  "id": "011",
+  "date": "2026-12-21",
+  "slot": "one-off 00:41",
+  "kind": "explainer",
+  "gag": "All-nighters backfire (hippocampus save button, ~20% worse recall)",
+  "hook_formula": "name the viewer + bad news",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17293859/",
+  "media_id": "18119360543616731"
+ },
+ {
+  "id": "anime-002",
+  "date": "2026-12-21",
+  "slot": "one-off 00:42",
+  "kind": "anime",
+  "gag": "Flashcard War fight, rival answers mitochondria",
+  "media_id": "18125325842064924"
+ },
+ {
+  "id": "silent-001",
+  "date": "2026-12-21",
+  "slot": "one-off 00:43",
+  "kind": "silent-caption",
+  "gag": "App tour: snap notes, AI writes cards, test, grade, explain, streak",
+  "media_id": "18112716233250486"
+ },
+ {
+  "id": "vox-003",
+  "date": "2026-12-21",
+  "slot": "one-off 00:44",
+  "kind": "vox",
+  "gag": "1-3-7 spaced review trick",
+  "media_id": "18134798092888334"
+ },
+ {
+  "id": "012",
+  "date": "2026-12-21",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Interleaving: practicing one kind of problem at a time feels easy (autopilot) but mixers scored 63% vs 20% a week later; Shuffle. Don't stack.",
+  "hook_formula": "contrarian",
+  "source": "https://doi.org/10.1007/s11251-007-9015-8",
+  "media_id": "18132327991909881"
+ }
 ]
