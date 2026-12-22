@@ -127,5 +127,13 @@
   "hook_formula": "contrarian",
   "source": "https://doi.org/10.1007/s11251-007-9015-8",
   "media_id": "18132327991909881"
+ },
+ {
+  "id": "promo-001",
+  "date": "2026-12-22",
+  "slot": "one-off 09:10",
+  "kind": "promo explainer",
+  "gag": "Don't write flash cards by hand: notes into ChatGPT/Gemini/Claude, paste into Flash Them Import AI (free), then games, Apple Watch, Mac, TV; comment FLASHCARD CTA",
+  "media_id": "18010497068794526"
  }
 ]
