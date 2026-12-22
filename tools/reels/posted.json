@@ -135,5 +135,15 @@
   "kind": "promo explainer",
   "gag": "Don't write flash cards by hand: notes into ChatGPT/Gemini/Claude, paste into Flash Them Import AI (free), then games, Apple Watch, Mac, TV; comment FLASHCARD CTA",
   "media_id": "18010497068794526"
+ },
+ {
+  "id": "013",
+  "date": "2026-12-22",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Drawing effect: an ugly doodle beats writing a word over and over; students often recalled more than twice as many drawn words, even 4 s of drawing helped; Bad art. Great memory.",
+  "hook_formula": "cold open with the result",
+  "source": "https://uwaterloo.ca/news/news/need-remember-something-better-draw-it-study-finds",
+  "media_id": "18086202158447110"
  }
 ]
