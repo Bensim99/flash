@@ -145,5 +145,15 @@
   "hook_formula": "cold open with the result",
   "source": "https://uwaterloo.ca/news/news/need-remember-something-better-draw-it-study-finds",
   "media_id": "18086202158447110"
+ },
+ {
+  "id": "014",
+  "date": "2026-12-22",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Pretesting effect: guess at questions before you read; guesses were ~95% wrong, yet 75% vs 56% on the final test in the same total time; Guess wrong. Remember right.",
+  "hook_formula": "curiosity gap",
+  "source": "https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf (Richland, Kornell & Kao 2009, Experiment 1)",
+  "media_id": "18141941320709384"
  }
 ]
