@@ -136,7 +136,7 @@ const arts = {
   potato: `<rect width="600" height="300" fill="#d1fae5"/><g transform="translate(200 160) rotate(-10)"><ellipse rx="120" ry="80" fill="#d4a373"/><circle cx="-50" cy="-20" r="7" fill="#a47148"/><circle cx="30" cy="-40" r="6" fill="#a47148"/><circle cx="60" cy="20" r="7" fill="#a47148"/><circle cx="-20" cy="35" r="5" fill="#a47148"/></g><g transform="translate(450 150)"><circle r="90" fill="#bfdbfe" stroke="#047857" stroke-width="5"/><path d="M-60-40q30-20 60 0t50 30M-80 10h160M-60 55q40 20 100 0" stroke="#047857" stroke-width="3" fill="none"/><path d="M0-90v180" stroke="#047857" stroke-width="3"/><circle r="34" fill="#fff" stroke="#059669" stroke-width="6"/><text y="17" font-size="48" font-weight="800" text-anchor="middle" fill="#059669" font-family="sans-serif">?</text></g><text x="60" y="60" font-size="44">🚢</text>`,
   pizza: `<rect width="600" height="300" fill="#cffafe"/><g font-family="sans-serif" font-weight="800"><g transform="translate(80 150)"><path d="M0-70l50 120h-100z" fill="#facc15" stroke="#b45309" stroke-width="5"/><circle cx="-8" cy="10" r="9" fill="#dc2626"/><circle cx="14" cy="30" r="8" fill="#dc2626"/><text y="100" font-size="26" text-anchor="middle" fill="#0e7490">#1</text></g><g transform="translate(300 150)"><path d="M0-70l50 120h-100z" fill="#facc15" stroke="#b45309" stroke-width="5"/><circle cx="-8" cy="10" r="9" fill="#dc2626"/><circle cx="14" cy="30" r="8" fill="#dc2626"/><text y="100" font-size="26" text-anchor="middle" fill="#0e7490">#3</text></g><g transform="translate(520 150)"><path d="M0-70l50 120h-100z" fill="#facc15" stroke="#b45309" stroke-width="5"/><circle cx="-8" cy="10" r="9" fill="#dc2626"/><circle cx="14" cy="30" r="8" fill="#dc2626"/><text y="100" font-size="26" text-anchor="middle" fill="#0e7490">#5</text></g></g><text x="80" y="60" font-size="44" text-anchor="middle">😍</text><text x="300" y="60" font-size="44" text-anchor="middle">🙂</text><text x="520" y="60" font-size="44" text-anchor="middle">😐</text><g transform="translate(410 230)"><circle r="28" fill="#fff" stroke="#0891b2" stroke-width="6"/><text y="14" font-size="40" font-weight="800" text-anchor="middle" fill="#0891b2" font-family="sans-serif">?</text></g>`,
 };
-const TAGS = '\n\n#flashcards #didyouknow #learning #facts #flashthem';
+const TAGS = '\n\n#flashcards #didyouknow #learning #facts #flashyah';
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 function html(f, side, n, total) {
@@ -159,7 +159,7 @@ function html(f, side, n, total) {
      <div style="font-size:${f.art?44:56}px;line-height:1.25;font-weight:500">${esc(f.a)}</div></div>`:''}
    </div>
    <div style="display:flex;justify-content:space-between;font-size:30px;color:${secondary};font-weight:500">
-     <span>Flash Them</span><span>${side==='q'?'Swipe for the answer →':`${n} / ${total}`}</span></div>
+     <span>Flashyah</span><span>${side==='q'?'Swipe for the answer →':`${n} / ${total}`}</span></div>
   </div></div></body></html>`;
 }
 
@@ -228,7 +228,7 @@ function hookHtml(f, side) {
     ${side === 'q' ? front : back}
    </div>
    <div style="display:flex;justify-content:space-between;font-size:30px;color:${secondary};font-weight:600">
-     <span>⚡ Flash Them</span><span>${side === 'q' ? 'Swipe for the answer →' : 'Follow @flash_them_cards'}</span></div>
+     <span>⚡ Flashyah</span><span>${side === 'q' ? 'Swipe for the answer →' : 'Follow @flash_them_cards'}</span></div>
   </div></div></div></body></html>`;
 }
 
@@ -243,7 +243,7 @@ for (const [i, f] of facts.entries()) {
     await page.setContent(html(f, side, i + 1, facts.length));
     await page.screenshot({ path: path.join(out, `${id}-${side}.jpg`), type: 'jpeg', quality: 92 });
   }
-  manifest.push({ day: i + 1, caption: f.twist ? `${f.caption}\n\nSwipe for the answer 👉` + TAGS : `${f.caption}\n\nQ: ${f.q}\nSwipe for the answer 👉\n\n#flashcards #didyouknow #learning #facts #flashthem`,
+  manifest.push({ day: i + 1, caption: f.twist ? `${f.caption}\n\nSwipe for the answer 👉` + TAGS : `${f.caption}\n\nQ: ${f.q}\nSwipe for the answer 👉\n\n#flashcards #didyouknow #learning #facts #flashyah`,
     question_url: `${BASE}/${id}-q.jpg`, answer_url: `${BASE}/${id}-a.jpg`, source: f.source });
 }
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));
