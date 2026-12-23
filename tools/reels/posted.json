@@ -155,5 +155,15 @@
   "hook_formula": "curiosity gap",
   "source": "https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf (Richland, Kornell & Kao 2009, Experiment 1)",
   "media_id": "18141941320709384"
+ },
+ {
+  "id": "015",
+  "date": "2026-12-23",
+  "slot": "one-off 10:05 (missed Dec 21 19:00)",
+  "kind": "explainer",
+  "gag": "Wakeful rest: after studying, sit quietly for 10 minutes instead of grabbing your phone; older adults remembered much more of the story they rested after, a week later; Close the book. Close your eyes.",
+  "hook_formula": "mistake",
+  "source": "https://www.psychologicalscience.org/news/releases/boosting-new-memories-with-wakeful-resting.html (Dewar et al. 2012, Psychological Science)",
+  "media_id": "17995319022094466"
  }
 ]
