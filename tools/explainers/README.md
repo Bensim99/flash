@@ -2,7 +2,8 @@
 
 App name: **Flashyah** since Dec 23, 2026 (it was "Flash Them"). Say and write Flashyah in every new script, picture and
 caption, and use #flashyah. The Instagram handle is still @flash_them_cards until Ben changes it. Old specs and
-posted.json keep the old name as history.
+posted.json keep the old name as history. The voice model reads "Flashyah" as "flash-ee-uh", so write "Flash yah" in
+script.json and map it back in captions.json: {"flash yah": "Flashyah"}. tools/reels/build.py does this by itself.
 
 Ben picked this on Dec 19 for 13:00. On Dec 21 he saw explainer 008 v2 and said "this was very good please make the
 scheduled reels like this", so BOTH daily slots (13:00 and 19:00) now post a fast stick-figure explainer made with the free

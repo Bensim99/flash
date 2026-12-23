@@ -38,7 +38,7 @@ def models():
 
 
 def tts(k, text, speaker, speed):
-    a, sr = k.create(text, voice=VOICES.get(speaker, speaker), speed=speed, lang="en-us")
+    a, sr = k.create(text.replace("Flashyah", "Flash yah"), voice=VOICES.get(speaker, speaker), speed=speed, lang="en-us")
     idx = np.where(np.abs(a) > 0.01)[0]
     return a[max(0, idx[0] - 200): idx[-1] + 800]
 
