@@ -1,5 +1,9 @@
 # Daily fact explainer Reels: 13:00 AND 19:00 (since Dec 21, 2026)
 
+App name: **Flashyah** since Dec 23, 2026 (it was "Flash Them"). Say and write Flashyah in every new script, picture and
+caption, and use #flashyah. The Instagram handle is still @flash_them_cards until Ben changes it. Old specs and
+posted.json keep the old name as history.
+
 Ben picked this on Dec 19 for 13:00. On Dec 21 he saw explainer 008 v2 and said "this was very good please make the
 scheduled reels like this", so BOTH daily slots (13:00 and 19:00) now post a fast stick-figure explainer made with the free
 MIT-licensed kit github.com/artemnovitckii/claude-animation-skills (skill `/stick-figure`, pinned in setup.sh).
@@ -16,7 +20,7 @@ Roediger & Karpicke 2006 testing-effect study), posted as reel 008.
 bash tools/explainers/setup.sh                 # prints ENGINE=...; kit, voice + word-timing models, Playwright link
 ENGINE=~/anim-kit/skills/stick-figure/engine; PY=~/anim-kit/kit/.venv/bin/python
 cp -r "$ENGINE/template" ~/reels/NNN && cd ~/reels/NNN && rm -rf audio/* stills seg
-cp ~/flash/tools/explainers/example-008-rereading/web/{env2.js,index.html} web/   # Flash Them props: desk, books, lamp, clock, flashCard, badge, bigNum, phone, bubble, hair
+cp ~/flash/tools/explainers/example-008-rereading/web/{env2.js,index.html} web/   # Flashyah props: desk, books, lamp, clock, flashCard, badge, bigNum, phone, bubble, hair
 # write script.json (list of sentences) and captions.json (spoken -> shown, e.g. {"forty percent": "40%"})
 cp ~/flash/tools/explainers/tts_fast.py "$ENGINE/tools/"   # adds voice blends and a GAP setting
 GAP=0.05 "$PY" "$ENGINE/tools/tts_fast.py" "af_heart:0.6+af_bella:0.4" 1.18 && cp audio/vo_kokoro.wav audio/vo.wav
@@ -58,7 +62,7 @@ picture every 2–3 s; deliver the hook's promise early and the payoff in the la
   Tie it to flash cards only where it's true. Don't repeat a topic from posted.json.
 - Every fact checked against a reputable source (put the URL in the spec); hedge theories ("scientists think").
   Plain words a 12-year-old gets (Ben's clarity rule). Brand-safe, no real people or brands.
-- Only claim app features Flash Them has (see tools/reels/README.md).
+- Only claim app features Flashyah has (see tools/reels/README.md).
 
 ## Picture rules (style v2)
 - Frame 1 already shows the hook: a gold `badge` at the top (e.g. "STUDY MYTH #1") plus a big counter or prop in action.
@@ -68,6 +72,6 @@ picture every 2–3 s; deliver the hook's promise early and the payoff in the la
 
 ## Post
 Same as tools/reels/README.md "Posting" (Make scenario 10362807), video at ig/reels/reel-NNN.mp4. Caption: hook line,
-2–3 lines of the explanation, "Flash Them ⚡ makes the flash cards for you" style line, Follow @flash_them_cards,
+2–3 lines of the explanation, "Flashyah ⚡ makes the flash cards for you" style line, Follow @flash_them_cards,
 a comment prompt, hashtags (#studytips #studyhacks #learning #memory #flashcards #studygram ...). Log in posted.json with
 slot "13:00" or "19:00" and "kind": "explainer". The two slots must not repeat a topic or use the same hook formula on the same day. A ready one can wait in tools/explainers/explainer-queue/NNN.json ({id, video, gag, caption}).

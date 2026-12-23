@@ -1,4 +1,4 @@
-// Flash Them explainer: "What if rereading your notes is the worst way to study?"
+// Flashyah explainer: "What if rereading your notes is the worst way to study?"
 const C = (base, extra) => Object.assign({}, base, extra);
 const handheld = (t, a = 4) => shake(t * .35, a, 1, 2);
 const kid = (o) => { drawStick(ctx_, o); };
@@ -121,7 +121,7 @@ SHOTS.push(mk(31.1, 34.0, 'whip', (ctx, lt, t) => {
   const cam = { x: 540, y: 960, z: 1 + lt * .03, r: 0 }; applyCam(ctx, cam, .2); ctx.fillStyle = '#1E1B4B'; ctx.fillRect(-600, -600, 2400, 3000);
   for (let i = 0; i < 60; i++) { const px = i / 59 * W; circle(ctx, px, 220 + Math.sin(px * .01 + t * 2) * 40, 4); ctx.fillStyle = `rgba(255,176,32,${.3 + .4 * Math.abs(Math.sin(i + t * 3))})`; ctx.fill(); }
   applyCam(ctx, cam, 1);
-  phone(ctx, 540, 900, 500, -.04 + .02 * Math.sin(t), (sw, sh) => { ctx.fillStyle = '#F4F3FB'; ctx.fillRect(0, 0, sw, sh); text(ctx, 'Flash Them', sw / 2, sw * .2, sw * .08, INK, INK, 0);
+  phone(ctx, 540, 900, 500, -.04 + .02 * Math.sin(t), (sw, sh) => { ctx.fillStyle = '#F4F3FB'; ctx.fillRect(0, 0, sw, sh); text(ctx, 'Flashyah', sw / 2, sw * .2, sw * .08, INK, INK, 0);
     flashCard(ctx, sw / 2, sh * .45, sw * .82, sw * .95, 0, clamp((lt - 1.5) / .35), 'How many hearts does an octopus have?', '3 hearts ❤️', FT.purple);
     const L = [['Again', FT.red], ['Good', FT.green], ['Easy', FT.blue]]; if (lt > 2.2) L.forEach(([n, c], i) => { rrect(ctx, sw * .08 + i * sw * .29, sh * .8, sw * .26, sw * .12, 14); fillStroke(ctx, c, 5); text(ctx, n, sw * .21 + i * sw * .29, sh * .8 + sw * .06, sw * .05, '#fff', INK, 0); }); });
   ['FLIP', 'GUESS', 'CHECK'].forEach((w, i) => { const at = [1.6, 2.0, 2.4][i] - .4; if (lt > at) badge(ctx, w, [230, 540, 850][i], 1560, 56, [FT.yellow, FT.gold, '#b7f7c8'][i], [-.06, .03, -.03][i], backOut(clamp((lt - at) / .2))); });

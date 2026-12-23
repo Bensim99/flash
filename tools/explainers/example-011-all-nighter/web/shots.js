@@ -1,4 +1,4 @@
-// Flash Them explainer: "All-nighter before your test? Bad news." (sleep and memory, Yoo & Walker 2007)
+// Flashyah explainer: "All-nighter before your test? Bad news." (sleep and memory, Yoo & Walker 2007)
 const C = (base, extra) => Object.assign({}, base, extra);
 const handheld = (t, a = 4) => shake(t * .35, a, 1, 2);
 const kid = (o) => { drawStick(ctx_, o); };

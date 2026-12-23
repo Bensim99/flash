@@ -1,14 +1,14 @@
-# Flash Them funny Reels
+# Flashyah funny Reels
 
 A daily scheduled task makes one new funny vertical Reel (1080×1920, about 30 s) for @flash_them_cards
 and posts it at 19:00 Israel time. Each Reel has the same structure:
 
 1. **Hook (6–12 s):** a short comic sketch with the cartoon host (a student in a blue hoodie). It sets up a bad
    study habit or a misunderstanding, fails on a pop quiz or a reaction, and ends on a deadpan line.
-2. **Drop:** a camera flash, the beat drops, and "FLASH THEM" appears while the host fans out flash cards.
+2. **Drop:** a camera flash, the beat drops, and "FLASHYAH" appears while the host fans out flash cards.
 3. **Features (fixed scenes):** AI card creation from notes, flip and grade, Live Trivia on iPhone and Android, Watch and Mac.
 4. **Payoff (optional but recommended):** the hook's quiz comes back and the host nails it (sunglasses, ding).
-5. **End card:** app icon, "FLASH THEM", "Follow @flash_them_cards", with the host waving.
+5. **End card:** app icon, "FLASHYAH", "Follow @flash_them_cards", with the host waving.
 
 ## Build
 
@@ -51,7 +51,7 @@ Kokoro voice models (about 350 MB) are downloaded from GitHub to ~/.cache/kokoro
       "pause": 0.15                  // gap after the line
     }
   ],
-  "drop": {"text": "New plan. Flash Them!"},
+  "drop": {"text": "New plan. Flashyah!"},
   "features": {                      // optional rewording, keep the same meaning and length
     "ai": "Snap my notes, and AI makes the cards.",
     "flip": "Flip it. Grade it. It knows what I'll forget.",

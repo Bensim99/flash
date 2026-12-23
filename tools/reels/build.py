@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a Flash Them funny Reel from a JSON spec.
+"""Build a Flashyah funny Reel from a JSON spec.
 
 Usage:
   python3 build.py specs/004-something.json            # full build -> out/reel-004.mp4
@@ -18,7 +18,7 @@ MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model
 VOICES = {"host": "af_heart", "quiz": "am_puck", "friend": "am_michael", "mom": "af_sarah"}
 SR = 24000
 FEATURE_LINES = {
-    "drop": "New plan. Flash Them!",
+    "drop": "New plan. Flashyah!",
     "ai": "Snap my notes, and AI makes the cards.",
     "flip": "Flip it. Grade it. It knows what I'll forget.",
     "games": "Trivia night with friends, on iPhone and Android.",

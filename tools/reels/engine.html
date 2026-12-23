@@ -43,7 +43,7 @@ function card(cx,cy,w,h,rot,flip,front,backTxt,opt={}){
   x.shadowColor='transparent';
   x.fillStyle=opt.band||'#5B4BDB';rr(-w/2,-h/2,w,h*.12,[w*.07,w*.07,0,0]);x.fill();
   x.fillStyle='#fff';x.font=`800 ${h*.06}px ${F}`;x.textAlign='left';x.textBaseline='middle';
-  x.fillText(showBack?'ANSWER':'FLASH THEM',-w/2+w*.07,-h/2+h*.06);
+  x.fillText(showBack?'ANSWER':'FLASHYAH',-w/2+w*.07,-h/2+h*.06);
   x.fillStyle='#1b1640';x.textAlign='center';
   const txt=showBack?backTxt:front; const fs=opt.fs||h*.12;
   x.font=`900 ${fs}px ${F}`;
@@ -237,7 +237,7 @@ function scene3(t){ // 6.0 - 9.5
   const lg=back(seg(t,6.05,6.4));
   x.save();x.translate(W/2,290);x.scale(lg,lg);x.rotate(-.04);
   x.font=`900 140px ${F}`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=24;x.strokeStyle='#000';x.lineJoin='round';
-  x.strokeText('FLASH THEM',0,0);x.fillStyle='#FFD60A';x.fillText('FLASH THEM',0,0);
+  x.strokeText('FLASHYAH',0,0);x.fillStyle='#FFD60A';x.fillText('FLASHYAH',0,0);
   x.font=`800 60px ${F}`;x.lineWidth=14;x.strokeText('⚡ the flash card app',0,120);x.fillStyle='#fff';x.fillText('⚡ the flash card app',0,120);
   x.restore();
   if(t>7.3) emoji('🧠',170,620,150*back(seg(t,7.35,7.6)),-.2);
@@ -357,7 +357,7 @@ function scene8(t){ // 19.0 - 23.5 end
   x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=50;x.shadowOffsetY=20;x.save();rr(-200,-200,400,400,90);x.clip();
   if(iconImg.complete)x.drawImage(iconImg,-200,-200,400,400);x.restore();x.restore();
   const b=back(seg(t,19.25,19.6));x.save();x.translate(W/2,860);x.scale(b,b);
-  x.font=`900 128px ${F}`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=22;x.strokeStyle='#000';x.lineJoin='round';x.strokeText('FLASH THEM',0,0);x.fillStyle='#FFD60A';x.fillText('FLASH THEM',0,0);
+  x.font=`900 128px ${F}`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=22;x.strokeStyle='#000';x.lineJoin='round';x.strokeText('FLASHYAH',0,0);x.fillStyle='#FFD60A';x.fillText('FLASHYAH',0,0);
   x.font=`800 50px ${F}`;x.fillStyle='#fff';x.fillText('iPhone · iPad · Mac · Watch · Android',0,110);x.restore();
   const f=back(seg(t,20.8,21.15)),pl=1+.04*Math.sin(t*8)*(t>21.2?1:0);
   x.save();x.translate(W/2,1180);x.scale(f*pl,f*pl);rr(-420,-80,840,160,80);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=40;x.fill();x.shadowColor='transparent';

@@ -1,4 +1,4 @@
-// ---------- Flash Them study props (desk, books, lamp, clock, cards, graph, phone) ----------
+// ---------- Flashyah study props (desk, books, lamp, clock, cards, graph, phone) ----------
 const FT = { purple: '#6C4CF5', yellow: '#FFD60A', gold: '#FFB020', red: '#ef4444', green: '#22c55e', blue: '#3b82f6' };
 function roomBG(ctx, wall = '#f5d9a8', floor = '#c98a52', night = 0) {
   ctx.fillStyle = mix(wall, '#2b2f5a', night); ctx.fillRect(-600, -600, 2400, 2000);
