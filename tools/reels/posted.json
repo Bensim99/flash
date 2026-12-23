@@ -175,5 +175,15 @@
   "hook_formula": "number",
   "source": "https://bps.org.uk/research-digest/why-youre-more-likely-remember-something-if-you-read-it-yourself-out-loud (Forrin & MacLeod 2018, Memory; paper: https://uwaterloo.ca/memory-attention-cognition-lab/sites/default/files/uploads/files/forrinmacleodmem18.pdf)",
   "media_id": "18007847831806211"
+ },
+ {
+  "id": "017",
+  "date": "2026-12-23",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Sleep between two study sessions: evening + next morning vs morning + evening, same 12-hour gap; sleepers relearned 16 foreign words in about 3 rounds vs 6, and a week later knew about 15 vs 11; Study. Sleep. Repeat.",
+  "hook_formula": "contrarian",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html (Mazza et al. 2016, Psychological Science)",
+  "media_id": "18186144064434868"
  }
 ]
