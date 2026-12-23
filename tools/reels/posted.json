@@ -165,5 +165,15 @@
   "hook_formula": "mistake",
   "source": "https://www.psychologicalscience.org/news/releases/boosting-new-memories-with-wakeful-resting.html (Dewar et al. 2012, Psychological Science)",
   "media_id": "17995319022094466"
+ },
+ {
+  "id": "016",
+  "date": "2026-12-23",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Production effect: four ways to study words (silently, someone else's voice, your own recording, out loud); out loud won, 77% vs 65% silent; Say it. Hear it. Keep it.",
+  "hook_formula": "number",
+  "source": "https://bps.org.uk/research-digest/why-youre-more-likely-remember-something-if-you-read-it-yourself-out-loud (Forrin & MacLeod 2018, Memory; paper: https://uwaterloo.ca/memory-attention-cognition-lab/sites/default/files/uploads/files/forrinmacleodmem18.pdf)",
+  "media_id": "18007847831806211"
  }
 ]
