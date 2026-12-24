@@ -35,6 +35,17 @@ The example's warp.json maps its first timing to the faster voice line by line; 
 `make.sh` counts lines containing `SHOTS.push`, so write every shot as `SHOTS.push(mk(start, end, 'whip'|'cut', (ctx, lt, t) => { ... }));`
 on its own line, as the example does. If you change script.json, delete audio/words_ref.json before aligning.
 
+## Ben's two rules (Dec 24, 2026) - they come before every other script rule
+Reel 019 used a one-session experiment, left out how the study was spaced, and made no sense to viewers. Since then:
+1. **Name the source.** If the Reel uses research, say where it's from in the Reel and in the caption: in the voice in plain
+   words ("In a 2009 study, UCLA students...") and on screen (author, year, journal or university) at the study shot and
+   the result shot. The caption gets a "Source: ..." line. Naming a study's author as the source is fine.
+2. **It must make sense to a viewer who knows nothing about it.** Say who did what, on which days, how often and when the
+   test was, so the viewer sees WHY one side won. Never leave out the part that causes the result. Draw the setup so it is
+   clear with the sound off. Reread the script as a newcomer before building.
+Read the study itself. If a paper has several experiments, take the setup and the numbers from the same one. Clarity beats
+length: up to about 110 words and 35 s is fine when the study needs it. Example: `020-same-cards-more-days/`.
+
 ## Hook, script and voice rules (researched Dec 21, 2026)
 Research (opus.pro hook formulas, fluxnote.io faceless retention guide, syllaby.io pacing, Social Media Today on Emplifi
 Reels data): the 3-second hold decides reach; speech in the first 3 s beats music-only by about 25% at 10 s; change the
