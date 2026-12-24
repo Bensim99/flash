@@ -185,5 +185,15 @@
   "hook_formula": "contrarian",
   "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html (Mazza et al. 2016, Psychological Science)",
   "media_id": "18186144064434868"
+ },
+ {
+  "id": "018",
+  "date": "2026-12-24",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Music with lyrics while studying: 30 students did reading tests in quiet, with loved songs and with hated songs; quiet won and loved songs were just as bad as hated ones; rated distraction 10 (quiet) vs 75 (favorites) out of 100; Lyrics off. Brain on.",
+  "hook_formula": "mistake",
+  "source": "https://www.gwern.net/doc/music/music-distraction/2014-perham.pdf (Perham & Currie 2014, Applied Cognitive Psychology; backed by Souza & Barbosa 2023, https://pmc.ncbi.nlm.nih.gov/articles/PMC10162369/)",
+  "media_id": "18176486311482290"
  }
 ]
