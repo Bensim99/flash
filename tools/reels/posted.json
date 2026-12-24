@@ -205,5 +205,15 @@
   "hook_formula": "name the viewer + bad news",
   "source": "https://web.williams.edu/Psychology/Faculty/Kornell/Publications/Kornell.2009b.pdf (Kornell 2009, Applied Cognitive Psychology, Experiment 1; the 72% belief figure is across experiments)",
   "media_id": "17889976569627766"
+ },
+ {
+  "id": "020",
+  "date": "2026-12-24",
+  "slot": "one-off 19:32 (corrects 019)",
+  "kind": "explainer",
+  "gag": "Corrects 019. 25 UCLA students studied word cards for 4 days: a new pile of 5 each day (8 times that day) vs all 20 cards every day (twice a day); same 8 reviews per card; day-5 test 21% vs 54%; Same work. More days.",
+  "hook_formula": "name the viewer + bad news",
+  "source": "https://web.williams.edu/Psychology/Faculty/Kornell/Publications/Kornell.2009b.pdf (Kornell 2009, Applied Cognitive Psychology, Experiment 2)",
+  "media_id": "18114271628245967"
  }
 ]
