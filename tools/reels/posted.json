@@ -195,5 +195,15 @@
   "hook_formula": "mistake",
   "source": "https://www.gwern.net/doc/music/music-distraction/2014-perham.pdf (Perham & Currie 2014, Applied Cognitive Psychology; backed by Souza & Barbosa 2023, https://pmc.ncbi.nlm.nih.gov/articles/PMC10162369/)",
   "media_id": "18176486311482290"
+ },
+ {
+  "id": "019",
+  "date": "2026-12-24",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "One big flash card pile beats tiny piles: 20 students learned words in four piles of 5 or one pile of 20, same number of reviews; next day 49% (big pile) vs 36% (small piles), yet most students thought small piles worked better; Big pile. Big score.",
+  "hook_formula": "name the viewer + bad news",
+  "source": "https://web.williams.edu/Psychology/Faculty/Kornell/Publications/Kornell.2009b.pdf (Kornell 2009, Applied Cognitive Psychology, Experiment 1; the 72% belief figure is across experiments)",
+  "media_id": "17889976569627766"
  }
 ]
