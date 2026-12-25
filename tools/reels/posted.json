@@ -225,5 +225,15 @@
   "hook_formula": "name the viewer + bad news",
   "source": "https://web.williams.edu/Psychology/Faculty/Kornell/Publications/Kornell.2009b.pdf (Kornell 2009, Applied Cognitive Psychology, Experiment 2)",
   "media_id": "17925225690243549"
+ },
+ {
+  "id": "022",
+  "date": "2026-12-25",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Don't drop a flash card after one right answer: 40 Swahili words in one day, 4 look+quiz rounds; group 1 stopped being quizzed on words they got right (only reread them), group 2 stopped rereading but kept being quizzed; tie that day, a week later 36% vs about 80%; Don't reread. Recall.",
+  "hook_formula": "contrarian",
+  "source": "https://www.brucehayes.org/Teaching/papers/2008_Roediger_Karpicke_Science.pdf (Karpicke & Roediger 2008, Science; https://pubmed.ncbi.nlm.nih.gov/18276894/)",
+  "media_id": "18001147221065723"
  }
 ]
