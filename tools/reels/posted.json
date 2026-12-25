@@ -235,5 +235,15 @@
   "hook_formula": "contrarian",
   "source": "https://www.brucehayes.org/Teaching/papers/2008_Roediger_Karpicke_Science.pdf (Karpicke & Roediger 2008, Science; https://pubmed.ncbi.nlm.nih.gov/18276894/)",
   "media_id": "18001147221065723"
+ },
+ {
+  "id": "023",
+  "date": "2026-12-25",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Someone else's laptop drags down your score: 38 students took notes by hand in a 45-min lecture; half sat behind two helpers on laptops (notes, email, social media), half behind people using paper; test right after 56% vs 73%; Their screen. Your grade.",
+  "hook_formula": "cold open with the result",
+  "source": "https://www.eecs.yorku.ca/course_archive/2015-16/F/2011/laptop%20in%20classroom%20article.pdf (Sana, Weston & Cepeda 2013, Computers & Education 62, 24-31, Experiment 2; https://www.yorku.ca/ncepeda/laptopFAQ.html)",
+  "media_id": "17897068818619935"
  }
 ]
