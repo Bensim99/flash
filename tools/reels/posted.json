@@ -255,5 +255,15 @@
   "hook_formula": "mistake",
   "source": "https://people.wku.edu/steven.wininger/Kruger%20First%20Instinct%20Myth.pdf (Kruger, Wirtz & Miller 2005, Journal of Personality and Social Psychology 88(5), 725-735, Study 1; memory explanation from Studies 2-4; https://pubmed.ncbi.nlm.nih.gov/15898871/)",
   "media_id": "18168497140443507"
+ },
+ {
+  "id": "025",
+  "date": "2026-12-26",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Expecting to teach: 56 UCLA students read the same 1,541-word history text for 10 minutes; half were told they'd be tested, half that they'd teach it to another student (a lie, nobody taught); 25 minutes later both wrote down all they remembered: 13% vs 17%, about a third more; Don't just read it. Plan to teach it.",
+  "hook_formula": "curiosity gap",
+  "source": "https://link.springer.com/article/10.3758/s13421-014-0416-z (Nestojko, Bui, Kornell & Bjork 2014, Memory & Cognition, Experiment 1: free recall .17 vs .13, p = .043, d = 0.56. Experiment 2 used a fill-in-the-blank test and found no significant overall difference, so the Reel only covers free recall)",
+  "media_id": "18149762635613114"
  }
 ]
