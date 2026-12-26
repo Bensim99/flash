@@ -245,5 +245,15 @@
   "hook_formula": "cold open with the result",
   "source": "https://www.eecs.yorku.ca/course_archive/2015-16/F/2011/laptop%20in%20classroom%20article.pdf (Sana, Weston & Cepeda 2013, Computers & Education 62, 24-31, Experiment 2; https://www.yorku.ca/ncepeda/laptopFAQ.html)",
   "media_id": "17897068818619935"
+ },
+ {
+  "id": "024",
+  "date": "2026-12-26",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "First instinct fallacy: 1,561 University of Illinois students' multiple-choice midterm, eraser marks show switched answers; 25% right to wrong, 51% wrong to right, 23% wrong to wrong; switching helped twice as often as it hurt, but losing a right answer stings so you remember it; Good reason? Switch it.",
+  "hook_formula": "mistake",
+  "source": "https://people.wku.edu/steven.wininger/Kruger%20First%20Instinct%20Myth.pdf (Kruger, Wirtz & Miller 2005, Journal of Personality and Social Psychology 88(5), 725-735, Study 1; memory explanation from Studies 2-4; https://pubmed.ncbi.nlm.nih.gov/15898871/)",
+  "media_id": "18168497140443507"
  }
 ]
