@@ -265,5 +265,15 @@
   "hook_formula": "curiosity gap",
   "source": "https://link.springer.com/article/10.3758/s13421-014-0416-z (Nestojko, Bui, Kornell & Bjork 2014, Memory & Cognition, Experiment 1: free recall .17 vs .13, p = .043, d = 0.56. Experiment 2 used a fill-in-the-blank test and found no significant overall difference, so the Reel only covers free recall)",
   "media_id": "18149762635613114"
+ },
+ {
+  "id": "026",
+  "date": "2026-12-27",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Reread in a different room: 16 University of Michigan students went over the same 40 words twice, 3 hours apart, in the same room twice or in two different rooms; surprise recall test 3 hours later in a third room new to everyone: about 16 vs about 24 words; New spot. More recall.",
+  "hook_formula": "contrarian",
+  "source": "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/07/Smith_Glenberg_Bjork_1978.pdf (Smith, Glenberg & Bjork 1978, Memory & Cognition 6(4), 342-353, Experiment 1: 15.9 vs 24.4 of 40, p < .001. Imundo, Pan, Bjork & Bjork 2020, https://sc-pan.github.io/pdf/IPBB_2020.pdf: a new room helped restudying in Exp 2 but not in Exp 1, and did not help practice testing, so the Reel only gives the tip for rereading)",
+  "media_id": "18104829182645274"
  }
 ]
