@@ -285,5 +285,15 @@
   "hook_formula": "cold open with the result",
   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5439266 (Dresler et al. 2017, Neuron, training experiment); word counts from the Cell Press release https://www.eurekalert.org/news-releases/750131; group sizes https://alzforum.org/node/761291",
   "media_id": "18106170311388645"
+ },
+ {
+  "id": "028",
+  "date": "2026-12-28",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Exercise 4 hours after learning: 72 students learned 90 picture-location pairs and took a quiz; 24 rode a bike 35 min right away, 24 did the same ride 4 hours later, 24 didn't ride; two days later they kept 80%, 87% and 80% of their first score; Study first. Sweat later.",
+  "hook_formula": "mistake",
+  "source": "https://core.ac.uk/download/195266576.pdf (van Dongen, Kersten, Wagner, Morris & Fernandez 2016, Current Biology; retention ratios 0.800 none, 0.795 immediate, 0.866 delayed)",
+  "media_id": "17985707130140282"
  }
 ]
