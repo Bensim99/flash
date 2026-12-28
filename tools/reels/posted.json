@@ -295,5 +295,15 @@
   "hook_formula": "mistake",
   "source": "https://core.ac.uk/download/195266576.pdf (van Dongen, Kersten, Wagner, Morris & Fernandez 2016, Current Biology; retention ratios 0.800 none, 0.795 immediate, 0.866 delayed)",
   "media_id": "17985707130140282"
+ },
+ {
+  "id": "029",
+  "date": "2026-12-28",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Quizzes between lecture parts stop zoning out: 48 Harvard students watched one 21-min statistics lecture in four parts; in the breaks 16 did math, 16 read questions with answers, 16 answered the questions from memory (2-min quiz); asked once per part if their mind was wandering, yes 41%, 39%, 19%; final test, last part of the lecture 70%, 65%, 89%; Pause, quiz, play.",
+  "hook_formula": "number",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3631699 (Szpunar, Khan & Schacter 2013, PNAS, Experiment 2)",
+  "media_id": "18062124962604245"
  }
 ]
