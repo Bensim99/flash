@@ -305,5 +305,15 @@
   "hook_formula": "number",
   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3631699 (Szpunar, Khan & Schacter 2013, PNAS, Experiment 2)",
   "media_id": "18062124962604245"
+ },
+ {
+  "id": "030",
+  "date": "2026-12-29",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Learning styles myth: 52 women at Central Michigan University took a picture-person/word-person quiz, studied 30 picture pairs and 30 word pairs (6 s each), guessed after each pair if they'd remember it, cued recall test 2 min after each list; more visual = surer about pictures, but type didn't predict scores; whole group 51% pictures vs 37% words; Feeling sure isn't knowing.",
+  "hook_formula": "name the viewer + bad news",
+  "source": "https://www.gwern.net/doc/iq/2016-knoll.pdf (Knoll, Otani, Skeel & Van Horn 2016, British Journal of Psychology, doi 10.1111/bjop.12214, single study)",
+  "media_id": "17886488469632786"
  }
 ]
