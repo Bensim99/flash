@@ -128,7 +128,7 @@ SHOTS.push(mk(0, .92, 'cut', (ctx, lt, t) => {
   cam0(ctx, lt, '#bfe6ff', 1.0, .06); badge(ctx, 'VISUAL LEARNER?', 540, 300, 92, FT.gold, -.03, 1); bubble(ctx, 540, 650, 760, 400, 545, 940); [2, 0, 4].forEach((n, i) => icon(ctx, n, 320 + i * 220, 650 + Math.sin(t * 7 + i) * 8, .95)); S(Object.assign({}, P1, { x: 540, y: 1800, s: 860, face: { eyes: 'happy', mouth: 'grin', look: [0, -.6], t }, arms: { L: [.4, -.1], R: [2.2, 1.9] } }));
 }));
 SHOTS.push(mk(.92, 2.28, 'whip', (ctx, lt, t) => {
-  cam0(ctx, lt, '#ffb4b4', 1.0, .05, 0); const k = pop(lt, .62, .16); tag(ctx, 540, 565, 1.05, -.04, 'VISUAL', 'LEARNER', '#fff'); badge(ctx, "THAT'S A...", 540, 310, 84, '#fff', .02, 1); if (k > 0) badge(ctx, 'STUDY MYTH', 540, 815, 124, FT.red, -.05, k); S(Object.assign({}, P1, { x: 540, y: 1720, s: 780, face: { eyes: 'wide', mouth: 'o', look: [0, -.8], t }, arms: k > 0 ? { L: [2.4, .3], R: [2.4, .3] } : still }));
+  cam0(ctx, lt, '#ffb4b4', 1.0, .05, 0); const k = pop(lt, .4, .16); tag(ctx, 540, 565, 1.05, -.04, 'VISUAL', 'LEARNER', '#fff'); badge(ctx, "THAT'S A...", 540, 310, 84, '#fff', .02, 1); if (k > 0) badge(ctx, 'STUDY MYTH', 540, 815, 124, FT.red, -.05, k); S(Object.assign({}, P1, { x: 540, y: 1720, s: 780, face: { eyes: 'wide', mouth: 'o', look: [0, -.8], t }, arms: k > 0 ? { L: [2.4, .3], R: [2.4, .3] } : still }));
 }));
 // B study
 SHOTS.push(mk(2.28, 3.94, 'whip', (ctx, lt, t) => {

@@ -82,7 +82,7 @@ def heartbeat():
 
 sfx = np.zeros(N)
 for w in [.92, 2.28, 5.72, 8.84, 10.98, 12.42, 15.24, 17.8, 20.2, 23.96, 26.6, 29.56, 32.2]: place(sfx, whoosh(.36), w - .22, .33)
-place(sfx, sparkle_sfx(), .1, .2); place(sfx, thud(60, .45, .9), 1.6)
+place(sfx, sparkle_sfx(), .1, .2); place(sfx, thud(60, .45, .9), 1.4)
 for i in range(9): place(sfx, tick(), 3.96 + i * .07, .22)
 place(sfx, pop(640), 6.72, .3); place(sfx, pop(520), 7.92, .3)
 for x in (9.56, 10.28, 11.58, 12.18): place(sfx, pop(600), x, .26)
