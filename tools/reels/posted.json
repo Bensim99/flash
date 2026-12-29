@@ -315,5 +315,15 @@
   "hook_formula": "name the viewer + bad news",
   "source": "https://www.gwern.net/doc/iq/2016-knoll.pdf (Knoll, Otani, Skeel & Van Horn 2016, British Journal of Psychology, doi 10.1111/bjop.12214, single study)",
   "media_id": "17886488469632786"
+ },
+ {
+  "id": "031",
+  "date": "2026-12-29",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Sing foreign phrases: 60 English-speaking adults, 20 Hungarian phrases, 15 min listen-and-repeat (each heard twice, then copied aloud); 20 heard them spoken, 20 spoken to a beat, 20 sung; then said them in a normal voice: 1.9 vs 2.7 vs 4.0 of 20 right; mini chat 20 min later 2.3 / 1.8 / 3.7 of 10; Stuck? Hum it.",
+  "hook_formula": "curiosity gap",
+  "source": "https://ferreiralab.faculty.ucdavis.edu/wp-content/uploads/sites/222/2015/05/Ludke-et-al.-2014_SingingForeignLanguage_Mem-Cog.pdf (Ludke, Ferreira & Overy 2014, Memory & Cognition 42, 41-52; production sung vs spoken p < .05, d = 0.75; no significant difference on recall of meaning, recognition or vocabulary)",
+  "media_id": "18139708438705432"
  }
 ]
