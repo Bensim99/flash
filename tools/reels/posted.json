@@ -325,5 +325,15 @@
   "hook_formula": "curiosity gap",
   "source": "https://ferreiralab.faculty.ucdavis.edu/wp-content/uploads/sites/222/2015/05/Ludke-et-al.-2014_SingingForeignLanguage_Mem-Cog.pdf (Ludke, Ferreira & Overy 2014, Memory & Cognition 42, 41-52; production sung vs spoken p < .05, d = 0.75; no significant difference on recall of meaning, recognition or vocabulary)",
   "media_id": "18139708438705432"
+ },
+ {
+  "id": "032",
+  "date": "2026-12-30",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Concept maps vs recalling from memory: Purdue students read a 276-word sea otter text; 20 drew a concept map with the text open (5 min reading + 25 min map), 20 put the text away and wrote what they remembered, reread, and did it again (5+10+5+10 min); same 30 min; test a week later 45% (map) vs 67% (memory); Don't copy it. Recall it.",
+  "hook_formula": "contrarian",
+  "source": "https://www.bates.edu/research/files/2018/07/science.1199327.full_.pdf (Karpicke & Blunt 2011, Science, Experiment 1; methods: https://learninglab.psych.purdue.edu/downloads/2011/2011_Karpicke_Blunt_ScienceSupportingMaterial.pdf)",
+  "media_id": "18039778634918940"
  }
 ]
