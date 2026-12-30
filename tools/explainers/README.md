@@ -33,7 +33,9 @@ ffmpeg -i NNN.mp4 -c:v libx264 -preset slow -b:v 4200k -maxrate 4800k -bufsize 9
 ```
 The example's warp.json maps its first timing to the faster voice line by line; for a new reel just align (no warp needed).
 `make.sh` counts lines containing `SHOTS.push`, so write every shot as `SHOTS.push(mk(start, end, 'whip'|'cut', (ctx, lt, t) => { ... }));`
-on its own line, as the example does. If you change script.json, delete audio/words_ref.json before aligning.
+on its own line, as the example does. web/main.js strips apostrophes and decimal points from captions ("2.5x" shows as "25x"): set its capText to
+`.replace(/[^\p{L}\p{N}%.' ]/gu, '').replace(/\.(?!\d)/g, '')`.
+If you change script.json, delete audio/words_ref.json before aligning.
 
 ## Ben's two rules (Dec 24, 2026) - they come before every other script rule
 Reel 019 used a one-session experiment, left out how the study was spaced, and made no sense to viewers. Since then:
