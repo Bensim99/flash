@@ -335,5 +335,15 @@
   "hook_formula": "contrarian",
   "source": "https://www.bates.edu/research/files/2018/07/science.1199327.full_.pdf (Karpicke & Blunt 2011, Science, Experiment 1; methods: https://learninglab.psych.purdue.edu/downloads/2011/2011_Karpicke_Blunt_ScienceSupportingMaterial.pdf)",
   "media_id": "18039778634918940"
+ },
+ {
+  "id": "033",
+  "date": "2026-12-30",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Lecture video speed: 231 UCLA students watched the same two lectures (13 and 14 min, no pausing, no notes) at 1x, 1.5x, 2x or 2.5x; quiz right after each video 65/60/62/55%, a week later 59/54/53/50%; only 1x vs 2.5x differed significantly; Double? Okay. Faster? Nope.",
+  "hook_formula": "cold open with the result",
+  "source": "https://castel.psych.ucla.edu/wp-content/uploads/sites/111/2022/03/Applied-Cognitive-Psychology-2021-Murphy-Learning-in-double-time-The-effect-of-lecture-video-speed-on-immediate-and.pdf (Murphy, Hoover, Agadzhanyan, Kuehn & Castel 2022, Applied Cognitive Psychology 36(1), 69-82, Experiment 1; the 'too fast to follow' reason is the authors' likely explanation)",
+  "media_id": "18358248277281606"
  }
 ]
