@@ -1,0 +1,271 @@
+// Flashyah explainer 034: bedtime to-do lists (Scullin et al. 2018, J. Exp. Psychology: General)
+const handheld = (t, a = 4) => shake(t * .35, a, 1, 2);
+function S(o) { const st = Object.assign({}, STUDENT, o); drawStick(CTX, st); if (st.hairOn !== false) hair(CTX, st.x, st.y, st.s, st.hairCol); }
+const easeInOut = p => p * p * (3 - 2 * p);
+let CTX = null;
+const SHOTS = [];
+function mk(start, end, tr, fn) { return { start, end, tr, draw(ctx, lt, t) { CTX = ctx; fn(ctx, lt, t); } }; }
+const fill = (ctx, c) => { ctx.fillStyle = c; ctx.fillRect(-600, -600, 2400, 3000); };
+const pop = (lt, at, d = .22) => lt < at ? 0 : backOut(clamp((lt - at) / d));
+function paper(ctx, x, y, w, h, rot = 0, sc = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); rrect(ctx, -w / 2 + 8, -h / 2 + 12, w, h, 16); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fill(); rrect(ctx, -w / 2, -h / 2, w, h, 16); fillStroke(ctx, '#fffdf5', 8); ctx.restore(); }
+function cross(ctx, x, y, r, a = 1, w = 18) { if (a <= 0) return; line(ctx, x - r * a, y - r * a, x + r * a, y + r * a, w, FT.red); line(ctx, x + r * a, y - r * a, x - r * a, y + r * a, w, FT.red); }
+function check(ctx, x, y, s, a = 1) { if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * a, s * a); ctx.beginPath(); ctx.moveTo(-30, 0); ctx.lineTo(-8, 24); ctx.lineTo(34, -26); ctx.lineWidth = 15; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = FT.green; ctx.stroke(); ctx.restore(); }
+function testSheet(ctx, x, y, w, h, rot, wrong = 0, title = 'TEST') { paper(ctx, x, y, w, h, rot, 1); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); text(ctx, title, 0, -h / 2 + 62, 60, INK, INK, 0);
+  for (let i = 0; i < 4; i++) { const yy = -h / 2 + 150 + i * (h - 190) / 4; line(ctx, -w / 2 + 50, yy, w / 2 - 130, yy, 8, '#c3c8d6'); line(ctx, -w / 2 + 50, yy + 28, w / 2 - 200, yy + 28, 8, '#dfe2ea'); if (wrong > i) cross(ctx, w / 2 - 70, yy + 12, 26, clamp((wrong - i) * 2), 12); } ctx.restore(); }
+function brainShape(ctx, x, y, s, glow) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-300, 40); ctx.bezierCurveTo(-330, -180, -120, -300, 20, -250); ctx.bezierCurveTo(200, -320, 360, -150, 320, 20); ctx.bezierCurveTo(340, 160, 200, 230, 60, 190); ctx.bezierCurveTo(-60, 250, -300, 220, -300, 40); ctx.closePath(); fillStroke(ctx, '#ffb3c7', 10);
+  for (const [a, b, c, d] of [[-220, -60, -80, -140], [-60, 20, 80, -110], [100, -40, 240, -120], [-200, 100, -40, 60], [60, 80, 220, 120]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo((a + c) / 2, b - 70, c, d); ctx.lineWidth = 8; ctx.strokeStyle = '#d9708f'; ctx.stroke(); }
+  // hippocampus spot
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(20, 90, 4, 20, 90, 140); g.addColorStop(0, `rgba(255,214,10,${.9 * glow})`); g.addColorStop(1, 'rgba(255,214,10,0)'); ctx.fillStyle = g; ctx.fillRect(-160, -60, 360, 300); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-20, 60); ctx.bezierCurveTo(40, 40, 80, 90, 50, 130); ctx.bezierCurveTo(30, 160, -10, 140, 10, 110); fillStroke(ctx, mix('#9aa3b5', FT.yellow, glow), 7);
+  ctx.restore(); }
+function wordCard(ctx, x, y, w, str, bg = '#fff', rot = 0, sc = 1) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); rrect(ctx, -w / 2 + 6, -56, w, 124, 18); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fill(); rrect(ctx, -w / 2, -62, w, 124, 18); fillStroke(ctx, bg, 8); text(ctx, str, 0, 2, 64, INK, INK, 0); ctx.restore(); }
+const bob = t => Math.abs(Math.sin(t * 7)) * -14;
+function pile(ctx, x, y, w, n, o = {}) { const h = w * .62, d = o.d || 13; ctx.save(); ctx.translate(x, y); ctx.scale(o.sc == null ? 1 : o.sc, o.sc == null ? 1 : o.sc); if (o.sc === 0) { ctx.restore(); return; }
+  for (let i = 0; i < n; i++) { const top = i === n - 1; ctx.save(); ctx.translate(Math.sin(i * 2.7) * w * .02, -i * d); ctx.rotate(Math.sin(i * 1.9) * .012); rrect(ctx, -w / 2, -h / 2, w, h, w * .07); fillStroke(ctx, i % 2 ? '#fff' : '#efeaff', 6);
+    if (top) { ctx.save(); rrect(ctx, -w / 2, -h / 2, w, h, w * .07); ctx.clip(); ctx.fillStyle = o.col || FT.purple; ctx.fillRect(-w / 2, -h / 2, w, h * .2); ctx.restore(); text(ctx, o.face || '?', 0, h * .1, h * .55, o.fc || FT.purple, INK, 0); } ctx.restore(); } ctx.restore(); }
+function halo2(ctx, x, y, r) { if (r < 25) return; const g = ctx.createRadialGradient(x, y, 20, x, y, r); g.addColorStop(0, "rgba(255,225,77,.9)"); g.addColorStop(1, "rgba(255,225,77,0)"); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
+const PCOL = [FT.purple, FT.red, FT.green, FT.blue];
+
+function day(ctx, x, y, label, sc = 1, on = 1, h = 330) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); rrect(ctx, -104, -h / 2, 208, h, 22); fillStroke(ctx, on ? '#fffdf5' : '#d9d6ea', 7); ctx.save(); rrect(ctx, -104, -h / 2, 208, h, 22); ctx.clip(); ctx.fillStyle = FT.red; ctx.fillRect(-104, -h / 2, 208, 66); ctx.restore(); rrect(ctx, -104, -h / 2, 208, h, 22); fillStroke(ctx, null, 7); text(ctx, label, 0, -h / 2 + 35, label.length > 6 ? 29 : 44, '#fff', INK, 0); ctx.restore(); }
+
+const HC = ['#3b2417', '#a3541f', '#16161c'];
+const G1 = '#ffc4d0', G2 = '#bfe0ff';
+function cam0(ctx, lt, bg, z = 1.01, k = .025, room = 1, sh = 0) { const c = { x: 540 + sh, y: 1000, z: z + lt * k, r: 0 }; applyCam(ctx, c, .2); if (room) roomBG(ctx, bg, '#9fb6cc', 0); else fill(ctx, bg); applyCam(ctx, c, 1); }
+function crowd(ctx, t, n = 3, y = 1640, face = {}) { [230, 540, 850].slice(0, n).forEach((x, i) => S(Object.assign({}, [STUDENT, STUDENT2, STUDENT3][i], { x, y, s: 540, hairCol: HC[i], face: Object.assign({ eyes: 'normal', mouth: 'smile', look: [(1 - i) * .3, -.8], t }, face), arms: { L: [.4, -.1], R: [.4, -.1] } }))); }
+function teacher(ctx, x, y, s, t) { S({ x, y, s, cols: PAL.red, hairCol: '#6b7386', face: { eyes: 'normal', mouth: Math.sin(t * 16) > 0 ? 'o' : 'smile', look: [-.2, .5], t }, arms: { L: [1.5 + Math.sin(t * 5) * .15, .2], R: [.4, -.1] } }); }
+function pencil(ctx, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.rotate(.5); ctx.scale(s, s); path(ctx, [[0, 0], [-14, -34], [-14, -170], [14, -170], [14, -34]]); fillStroke(ctx, FT.yellow, 6); path(ctx, [[0, 0], [-14, -34], [14, -34]]); fillStroke(ctx, '#f5d9a8', 5); ctx.restore(); }
+const RD = '#ffc4d0', GN = '#b7f7c8';
+// one multiple choice question: `a` = first answer (erased by e 0..1), `b` = new answer (filled by f 0..1)
+function mcq(ctx, x, y, w, o = {}) { const h = w * .72, R = w * .075; ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(o.sc == null ? 1 : o.sc, o.sc == null ? 1 : o.sc); paper(ctx, 0, 0, w, h);
+  text(ctx, o.q || 'QUESTION 7', 0, -h * .33, w * .085, INK, INK, 0); line(ctx, -w * .38, -h * .16, w * .38, -h * .16, w * .014, '#c3c8d6'); line(ctx, -w * .38, -h * .07, w * .2, -h * .07, w * .014, '#dfe2ea');
+  'ABCD'.split('').forEach((L, i) => { const bx = (i - 1.5) * w * .22, by = h * .17; circle(ctx, bx, by, R); fillStroke(ctx, '#fff', w * .011);
+    const er = o.e || 0, fl = o.f || 0; const on = i === o.a ? 1 - er : i === o.b ? fl : 0;
+    if (i === o.a && er > 0) { ctx.save(); ctx.globalAlpha = .5 * er; ctx.beginPath(); ctx.ellipse(bx + 4, by + 3, R * 1.45, R * .95, -.35, 0, TAU); ctx.fillStyle = '#8b8f9c'; ctx.fill(); ctx.restore(); }
+    if (on > 0) { ctx.save(); ctx.globalAlpha = on; circle(ctx, bx, by, R * .84); ctx.fillStyle = '#3a3d4a'; ctx.fill(); ctx.restore(); }
+    text(ctx, L, bx, by + 2, R * 1.05, on > .5 ? '#fff' : INK, INK, 0); });
+  if (o.mark) o.mark(w, h, i => [(i - 1.5) * w * .22, h * .17]); ctx.restore(); }
+function eraser(ctx, x, y, s, r = -.4) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); rrect(ctx, -90, -48, 180, 96, 18); fillStroke(ctx, '#ff9db5', 8); rrect(ctx, -20, -48, 110, 96, 10); fillStroke(ctx, FT.blue, 8); ctx.restore(); }
+function lens(ctx, x, y, r) { line(ctx, x + r * .7, y + r * .7, x + r * 1.6, y + r * 1.6, 34, INK); line(ctx, x + r * .75, y + r * .75, x + r * 1.55, y + r * 1.55, 20, '#9a5a2e'); circle(ctx, x, y, r); ctx.fillStyle = 'rgba(190,225,255,.28)'; ctx.fill(); ctx.lineWidth = 20; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = '#c3c8d6'; ctx.stroke(); }
+function chip(ctx, x, y, ok, sc = 1) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); circle(ctx, 0, 0, 74); fillStroke(ctx, ok ? '#dcfce7' : '#fee2e2', 8); ok ? check(ctx, 0, 0, 1.4) : cross(ctx, 0, 0, 32, 1, 18); ctx.restore(); }
+function arrow(ctx, x1, x2, y, col, a = 1) { if (a <= 0) return; const e = lerp(x1, x2, a); line(ctx, x1, y, e, y, 22, INK); line(ctx, x1, y, e, y, 12, col); path(ctx, [[e - 6, y - 34], [e + 46, y], [e - 6, y + 34]]); fillStroke(ctx, col, 7); }
+function eraseFill(ctx, x, y, w, lt, t0, t1, o) { const e = clamp((lt - t0) / .5), f = clamp((lt - t1) / .4); mcq(ctx, x, y, w, Object.assign({ e, f }, o)); const by = y + w * .72 * .17; if (e > 0 && e < 1) eraser(ctx, x + (o.a - 1.5) * w * .22 + Math.sin(lt * 34) * 34 + 30, by - 20, w / 700); if (f > 0 && f < 1.0) pencil(ctx, x + (o.b - 1.5) * w * .22 + Math.sin(lt * 30) * 16, by, w / 560); }
+
+
+// speech bubble with a tail; lines = [[text, size, color], ...]
+function say(ctx, x, y, w, h, lines, tx, ty, bg = '#fff', sc = 1) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); path(ctx, [[tx * .35 - 50, h / 2 - 12], [tx, ty], [tx * .35 + 60, h / 2 - 12]]); fillStroke(ctx, bg, 9); rrect(ctx, -w / 2, -h / 2, w, h, 56); fillStroke(ctx, bg, 9); rrect(ctx, tx * .35 - 44, h / 2 - 26, 96, 22, 0); ctx.fillStyle = bg; ctx.fill();
+  const tot = lines.reduce((a, l) => a + l[1] * 1.2, 0); let yy = -tot / 2; for (const [s, z, c] of lines) { yy += z * .6; text(ctx, s, 0, yy, z, c || INK, INK, 0); yy += z * .6; } ctx.restore(); }
+const RES = { cols: PAL.red, hairCol: '#6b7386' };
+const TG = '#ffb4b4', EG = '#8fd0ff';
+function trio(ctx, t, y, face, arms) { [230, 540, 850].forEach((x, i) => S(Object.assign({}, [P2, P1, P3][i], { x, y, s: 440, face: Object.assign({ eyes: 'normal', mouth: 'smile', look: [(1 - i) * .3, -.8], t }, face), arms: arms || { L: [.4, -.1], R: [.4, -.1] } }))); }
+function stripStep(ctx, x, y, w, top, big, bg, sc) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); rrect(ctx, -w / 2, -105, w, 210, 24); fillStroke(ctx, bg, 8); text(ctx, top, 0, -48, 44, INK, INK, 0); text(ctx, big, 0, 32, 60, INK, INK, 0); ctx.restore(); }
+
+
+const W4 = ['APPLE', 'SHARK', 'PIANO', 'MOON'], SPX = [-345, -115, 115, 345];
+const TRK = '#ffd56b', NOP = '#ffb4b4', GAM = '#c9b8ff';
+const P1 = Object.assign({}, STUDENT, { hairCol: HC[0] }), P2 = Object.assign({}, STUDENT3, { hairCol: HC[1] }), P3 = Object.assign({}, STUDENT2, { hairCol: HC[2] });
+// four furniture spots, feet on y = 0
+function spot(ctx, i, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (i === 0) { rrect(ctx, -62, -230, 124, 230, 8); fillStroke(ctx, '#d2553f', 8); circle(ctx, 36, -110, 10); fillStroke(ctx, FT.yellow, 5); rrect(ctx, -36, -205, 72, 60, 6); fillStroke(ctx, '#bfe6ff', 6); }
+  if (i === 1) { rrect(ctx, -100, -140, 200, 110, 24); fillStroke(ctx, '#3f9b7c', 8); rrect(ctx, -84, -80, 168, 55, 14); fillStroke(ctx, '#5cc4a0', 7); for (const d of [-104, 68]) { rrect(ctx, d, -100, 36, 84, 14); fillStroke(ctx, '#3f9b7c', 7); } line(ctx, -80, -16, -80, 0, 10); line(ctx, 80, -16, 80, 0, 10); }
+  if (i === 2) { rrect(ctx, -64, -230, 128, 228, 16); fillStroke(ctx, '#e8eef7', 8); line(ctx, -64, -145, 64, -145, 7); line(ctx, -40, -200, -40, -168, 9); line(ctx, -40, -122, -40, -70, 9); }
+  if (i === 3) { rrect(ctx, -106, -150, 26, 150, 8); fillStroke(ctx, '#9a5a2e', 7); rrect(ctx, -90, -70, 196, 48, 10); fillStroke(ctx, '#7fa8ff', 7); rrect(ctx, -84, -100, 66, 36, 14); fillStroke(ctx, '#fff', 6); line(ctx, 96, -24, 96, 0, 10); }
+  ctx.restore(); }
+// cutaway home, centre x, floor at y. o.w = how many words are parked (0..4, fractional pops), o.lit = spot index lit up, o.walk = 0..1 walker
+function home(ctx, x, y, s, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  path(ctx, [[-520, -470], [0, -650], [520, -470]]); fillStroke(ctx, '#c4532f', 10); rrect(ctx, -475, -470, 950, 500, 10); fillStroke(ctx, '#fff1cf', 10); ctx.fillStyle = '#c98a52'; ctx.fillRect(-470, 0, 940, 26); line(ctx, -475, 0, 475, 0, 8);
+  for (let i = 0; i < 4; i++) { if (o.lit >= i) halo2(ctx, SPX[i], -330, 150); spot(ctx, i, SPX[i], -2, 1); if (o.tags) text(ctx, ['door', 'couch', 'fridge', 'bed'][i], SPX[i], -285, 50, INK, INK, 0); const k = clamp(((o.w || 0) - i) * 1); if (k > 0) wordCard(ctx, SPX[i], -350, 276, W4[i], o.lit >= i ? FT.yellow : '#fff', i % 2 ? .05 : -.05, .78 * backOut(k)); }
+  if (o.walk != null) { const wx = lerp(-460, 400, o.walk); S(Object.assign({}, P1, { x: wx, y: 14 + bob(t * 1.6), s: 285, face: { eyes: 'happy', mouth: 'grin', look: [.8, -.3], t }, arms: { L: [.5 + Math.sin(t * 12) * .4, .2], R: [.5 - Math.sin(t * 12) * .4, .2] } })); }
+  ctx.restore(); }
+function grid72(ctx, y, n, col, off = 'rgba(255,255,255,.18)') { for (let i = 0; i < 72; i++) { rrect(ctx, 112 + (i % 18) * 48, y + Math.floor(i / 18) * 54, 38, 42, 7); fillStroke(ctx, i < n ? col : off, 4); } }
+
+
+const C0 = '#ffb4b4', C1 = '#ffd0a1', C2 = '#a7f0bb';           // math, read answers, quizzed
+const Q1 = P2, Q2 = P1, Q3 = P3;                                 // math student, reader, quizzed student
+const PROF = { cols: PAL.red, hairCol: '#6b7386' };
+const still = { L: [.4, -.1], R: [.4, -.1] };
+// screen playing the lecture. o.on = which of the four parts is lit (0..4 progress), o.pause = paused sign
+function lecture(ctx, x, y, s, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -60, 250, 120, 80, 8); fillStroke(ctx, '#6b7386', 8); rrect(ctx, -170, 320, 340, 32, 14); fillStroke(ctx, '#6b7386', 8); rrect(ctx, -430, -270, 860, 540, 34); fillStroke(ctx, '#16161c', 10);
+  ctx.save(); rrect(ctx, -400, -240, 800, 480, 18); ctx.clip(); ctx.fillStyle = '#2f6b57'; ctx.fillRect(-400, -240, 800, 480); ctx.fillStyle = '#c98a52'; ctx.fillRect(-400, 150, 800, 100);
+  text(ctx, 'STATISTICS', 130, -180, 62, '#fff', INK, 0); [90, 150, 210, 130, 70].forEach((h, i) => { rrect(ctx, -30 + i * 72, 90 - h, 54, h, 6); fillStroke(ctx, PCOL[i % 4], 6); }); line(ctx, -50, 92, 350, 92, 8, '#fff');
+  S(Object.assign({}, PROF, { x: -245, y: 185, s: 390, face: { eyes: 'normal', mouth: !o.pause && Math.sin(t * 16) > 0 ? 'o' : 'smile', look: [.5, 0], t }, arms: { L: [.4, -.1], R: [1.6 + Math.sin(t * 5) * .12, .2] } }));
+  if (o.pause) { ctx.fillStyle = 'rgba(10,10,20,.5)'; ctx.fillRect(-400, -240, 800, 480); rrect(ctx, -75, -90, 52, 170, 12); fillStroke(ctx, '#fff', 8); rrect(ctx, 23, -90, 52, 170, 12); fillStroke(ctx, '#fff', 8); }
+  const p = o.p == null ? 0 : o.p; for (let i = 0; i < 4; i++) { rrect(ctx, -380 + i * 192, 196, 184, 28, 8); fillStroke(ctx, '#fff', 5); const k = clamp(p - i); if (k > 0) { rrect(ctx, -380 + i * 192, 196, 184 * k, 28, 8); fillStroke(ctx, FT.red, 5); } } ctx.restore(); ctx.restore(); }
+function pizza(ctx, x, y, s, r = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); path(ctx, [[-70, -60], [70, -60], [0, 90]]); fillStroke(ctx, '#ffd45e', 9); rrect(ctx, -84, -88, 168, 38, 19); fillStroke(ctx, '#c98a52', 8); for (const [a, b] of [[-28, -22], [28, -14], [0, 34]]) { circle(ctx, a, b, 14); fillStroke(ctx, FT.red, 5); } ctx.restore(); }
+function dream(ctx, x, y, w, tx, ty, t, sc = 1) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); bubble(ctx, 0, 0, w, w * .68, tx - x, ty - y); pizza(ctx, 0, 4, w / 300, Math.sin(t * 3) * .15); ctx.restore(); }
+function qcard(ctx, x, y, sc, ans, col) { ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); paper(ctx, 0, 0, 860, 520); ctx.fillStyle = col; rrect(ctx, -426, -256, 852, 96, 12); ctx.fill(); text(ctx, 'QUESTION', 0, -208, 56, INK, INK, 0); text(ctx, "What's a sample?", 0, -88, 76, INK, INK, 0); line(ctx, -360, -20, 360, -20, 6, '#c3c8d6'); if (ans) ans(); ctx.restore(); }
+function answerText(ctx, k = 1) { ctx.save(); ctx.beginPath(); ctx.rect(-420, -10, 840 * k, 260); ctx.clip(); text(ctx, 'A small part of', 0, 70, 68, FT.purple, INK, 0); text(ctx, 'a bigger group', 0, 155, 68, FT.purple, INK, 0); ctx.restore(); }
+function glyph(ctx, i, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); text(ctx, ['+', '?', '?'][i], 0, 0, 80, INK, INK, 0); ctx.restore(); }
+// three bars; vals = [[value, growth 0..1], ...]
+const LAB = [['group 1', 'math'], ['group 2', 'read answers'], ['group 3', 'quizzed']], CB = [C0, C1, C2];
+function bars(ctx, vals, hot, max) { const base = 1000, H = 500; line(ctx, 110, base, 970, base, 12, '#fff'); vals.forEach(([v, k], i) => { const x = 235 + i * 305, h = H * v / max * k; rrect(ctx, x - 115, base - H, 230, H, 14); fillStroke(ctx, 'rgba(255,255,255,.1)', 4); if (k > 0) { rrect(ctx, x - 115, base - h, 230, h, 14); fillStroke(ctx, CB[i], 9); bigNum(ctx, Math.round(v * k) + '%', x, base - Math.max(h, 140) + 78, i === hot ? 118 : 92, 1, i === 2 ? FT.yellow : '#fff'); } text(ctx, LAB[i][0], x, base + 42, 42, '#fff', INK, 6); text(ctx, LAB[i][1], x, base + 92, 42, CB[i], INK, 6); }); }
+function chartShot(ctx, lt, t, bg, title, sub, tc, vals, hot, max, who, face, up) { const cc = { x: 540, y: 960, z: 1 + lt * .02, r: 0 }; applyCam(ctx, cc, 1); fill(ctx, bg); badge(ctx, title, 540, 300, 66, tc, -.02, 1); text(ctx, sub, 540, 415, 48, '#fff', INK, 6); bars(ctx, vals, hot, max); src(ctx, 1180); S(Object.assign({}, who, { x: 540, y: 1790, s: 340, face, arms: up ? { L: [2.4, .3], R: [2.4, .3] } : still })); }
+const grow = (lt, at) => easeInOut(clamp((lt - at) / .5));
+const SUBW = "how often their mind wandered";
+
+function src(ctx, y) { badge(ctx, 'Scullin et al. (2018), J. Exp. Psychology: General', 540, y, 32, '#fff', 0, 1); }
+const PICC = '#ffd0a1', WRDC = '#bfe0ff';
+const NAMES = ['CUP', 'KEY', 'TREE', 'FISH', 'SUN', 'HOUSE'];
+function icon(ctx, i, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (i === 0) { ctx.beginPath(); ctx.arc(70, 0, 38, 0, TAU); ctx.lineWidth = 30; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 14; ctx.strokeStyle = FT.red; ctx.stroke(); path(ctx, [[-78, -72], [72, -72], [58, 78], [-64, 78]]); fillStroke(ctx, FT.red, 9); }
+  if (i === 1) { rrect(ctx, -20, -14, 122, 28, 6); fillStroke(ctx, FT.yellow, 8); rrect(ctx, 48, 8, 20, 38, 4); fillStroke(ctx, FT.yellow, 7); rrect(ctx, 80, 8, 20, 46, 4); fillStroke(ctx, FT.yellow, 7); circle(ctx, -52, 0, 48); fillStroke(ctx, FT.yellow, 9); circle(ctx, -58, 0, 17); fillStroke(ctx, '#fff', 7); }
+  if (i === 2) { rrect(ctx, -18, 20, 36, 82, 6); fillStroke(ctx, '#9a5a2e', 8); circle(ctx, -40, 0, 46); fillStroke(ctx, '#4cb06a', 8); circle(ctx, 42, 0, 46); fillStroke(ctx, '#4cb06a', 8); circle(ctx, 0, -42, 56); fillStroke(ctx, '#5cc97c', 8); }
+  if (i === 3) { path(ctx, [[48, 0], [104, -50], [104, 50]]); fillStroke(ctx, '#3f8fe0', 8); ctx.beginPath(); ctx.ellipse(-14, 0, 84, 52, 0, 0, TAU); fillStroke(ctx, '#5fb0ff', 9); circle(ctx, -56, -12, 10); ctx.fillStyle = INK; ctx.fill(); }
+  if (i === 4) { for (let k = 0; k < 8; k++) { const a = k * TAU / 8; line(ctx, Math.cos(a) * 66, Math.sin(a) * 66, Math.cos(a) * 98, Math.sin(a) * 98, 18); line(ctx, Math.cos(a) * 68, Math.sin(a) * 68, Math.cos(a) * 95, Math.sin(a) * 95, 9, FT.yellow); } circle(ctx, 0, 0, 52); fillStroke(ctx, FT.yellow, 9); }
+  if (i === 5) { rrect(ctx, -66, -14, 132, 98, 5); fillStroke(ctx, '#fff1cf', 8); path(ctx, [[-90, -10], [0, -92], [90, -10]]); fillStroke(ctx, FT.red, 9); rrect(ctx, -20, 26, 40, 58, 4); fillStroke(ctx, '#9a5a2e', 7); }
+  ctx.restore(); }
+// a pair on one card: left | right. kind 'pic' or 'word'; o.hide = right side is a question mark
+function pair(ctx, x, y, s, a, b, kind, o = {}) { ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s); paper(ctx, 0, 0, 800, 360); ctx.fillStyle = kind === 'pic' ? PICC : WRDC; rrect(ctx, -396, -176, 792, 40, 12); ctx.fill(); line(ctx, 0, -120, 0, 145, 7, '#c3c8d6');
+  [[a, -200], [b, 200]].forEach(([i, dx], n) => { if (n && o.hide) { text(ctx, '?', dx, 25, 230, FT.purple, INK, 0); return; } if (kind === 'pic') icon(ctx, i, dx, 20, 1.25); else text(ctx, NAMES[i], dx, 25, NAMES[i].length > 4 ? 92 : 108, INK, INK, 0); }); ctx.restore(); }
+// "how sure" slider, v 0..1
+function sure(ctx, x, y, w, v, col, lab) { if (lab) text(ctx, lab, x, y - 78, 54, INK, INK, 0); rrect(ctx, x - w / 2, y - 30, w, 60, 30); fillStroke(ctx, '#fff', 8); if (v > .03) { rrect(ctx, x - w / 2, y - 30, Math.max(60, w * v), 60, 30); fillStroke(ctx, col, 8); } circle(ctx, x - w / 2 + Math.max(30, w * v), y, 46); fillStroke(ctx, '#fff', 9); }
+function tag(ctx, x, y, s, rot, l1, l2, col) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); path(ctx, [[-350, 0], [-250, -130], [350, -130], [350, 130], [-250, 130]]); fillStroke(ctx, col || FT.gold, 10); circle(ctx, -270, 0, 22); fillStroke(ctx, '#fff', 8); text(ctx, l1, 45, -46, 92, INK, INK, 0); if (l2) text(ctx, l2, 45, 56, 92, INK, INK, 0); ctx.restore(); }
+function box(ctx, x, y, w, h, s1, s2, col) { rrect(ctx, x - w / 2, y - h / 2, w, h, 26); fillStroke(ctx, col, 9); text(ctx, s1, x, y - (s2 ? 34 : 0), 48, INK, INK, 0); if (s2) text(ctx, s2, x, y + 36, 48, INK, INK, 0); }
+function flow(ctx, y, to1, to2, col, ok, k) { box(ctx, 240, y, 300, 200, 'YOUR', 'TYPE', FT.gold); arrow(ctx, 405, 625, y, ok ? FT.green : FT.red, k); box(ctx, 840, y, 300, 200, to1, to2, col); if (k > .95) chip(ctx, 515, y, ok, .9); }
+
+const SPK = '#ffd0a1', BEAT = '#bfe0ff', SNG = '#c9b8ff';
+function note(ctx, x, y, s, col = FT.purple, r = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); line(ctx, 22, 0, 22, -120, 20, INK); line(ctx, 22, -118, 74, -84, 26, INK); line(ctx, 22, 0, 22, -118, 8, col); line(ctx, 24, -116, 70, -86, 12, col); ctx.beginPath(); ctx.ellipse(-8, 2, 36, 26, -.35, 0, TAU); fillStroke(ctx, col, 8); ctx.restore(); }
+function notes(ctx, t, pts, s = 1) { pts.forEach(([x, y], i) => note(ctx, x, y + Math.sin(t * 6 + i * 1.7) * 18, s * (.9 + .15 * Math.sin(i * 2.3)), PCOL[i % 4], Math.sin(t * 4 + i) * .18)); }
+function mic(ctx, x, y, s, r = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); path(ctx, [[-20, 30], [20, 30], [12, 190], [-12, 190]]); fillStroke(ctx, '#3a3d4a', 8); circle(ctx, 0, 0, 48); fillStroke(ctx, '#c3c8d6', 9); line(ctx, -34, 24, 34, 24, 10); ctx.restore(); }
+function headset(ctx, x, y, s) { ctx.beginPath(); ctx.arc(x, y - s * .765, s * .185, Math.PI, TAU); ctx.lineWidth = s * .035; ctx.strokeStyle = INK; ctx.stroke(); for (const d of [-1, 1]) { rrect(ctx, x + d * s * .185 - s * .035, y - s * .81, s * .07, s * .12, s * .025); fillStroke(ctx, FT.red, s * .012); } }
+// phrase card: Hungarian on top, English under it
+function phrase(ctx, x, y, w, hu, en, o = {}) { const sc = o.sc == null ? 1 : o.sc; if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(sc * w / 700, sc * w / 700); paper(ctx, 0, 0, 700, 300); ctx.fillStyle = o.col || FT.gold; rrect(ctx, -346, -146, 692, 36, 12); ctx.fill(); text(ctx, hu, 0, en ? -32 : 16, o.z || 108, INK, INK, 0); if (en) text(ctx, en, 0, 86, 58, '#6b7386', INK, 0); ctx.restore(); }
+function speaker(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -110, -160, 220, 320, 28); fillStroke(ctx, '#3a3d4a', 9); circle(ctx, 0, -85, 38); fillStroke(ctx, '#c3c8d6', 8); circle(ctx, 0, 50, 76 + Math.sin(t * 24) * 5); fillStroke(ctx, '#c3c8d6', 9); circle(ctx, 0, 50, 28); fillStroke(ctx, '#3a3d4a', 6); ctx.restore(); }
+const PH = [['Hol van?', 'Where is it?'], ['Nem értem', "I don't understand"], ['Igen, köszönöm', 'Yes, thank you']];
+const LB = [['spoken', SPK], ['to a beat', BEAT], ['sung', SNG]];
+function chart(ctx, vals, max, hot) { const base = 1000, H = 470; line(ctx, 110, base, 970, base, 12, '#fff'); vals.forEach(([v, k], i) => { const x = 235 + i * 305, h = H * v / max * k; if (k > 0) { rrect(ctx, x - 115, base - h, 230, h, 14); fillStroke(ctx, LB[i][1], 9); bigNum(ctx, (v * k).toFixed(1), x, base - h + (h > 240 ? 90 : -62), i === hot ? 135 : 104, 1, i === 2 ? FT.yellow : '#fff'); } text(ctx, LB[i][0], x, base + 55, 56, LB[i][1], INK, 6); }); }
+function chartBG(ctx, lt, title, sub, z = 1) { applyCam(ctx, { x: 540, y: 960, z: z + lt * .02, r: 0 }, 1); fill(ctx, '#1b2a5a'); badge(ctx, title, 540, 300, 76, FT.gold, -.02, 1); text(ctx, sub, 540, 415, 50, '#fff', INK, 6); src(ctx, 1165); }
+const sing = t => Math.sin(t * 9) > -.3 ? 'o' : 'grin';
+
+const MAPC = '#ffb4b4', MEMC = '#a7f0bb';
+const NP = [[-270, -190], [270, -190], [-285, 180], [285, 180], [0, -290], [0, 285]], NC = ['#ffc4d0', '#bfe0ff', '#ffe08a', '#c9b8ff', '#b7f7c8', '#ffd0a1'];
+const OTT = ['FUR', 'FOOD', 'OCEAN', 'PAWS', 'SHELLS', 'BABIES'], BIO = ['CELLS', 'GENES', 'PLANTS', 'FOOD', 'ANIMALS', 'WATER'];
+// mind map, grows branch by branch with k 0..1
+function mmap(ctx, x, y, s, k, c, labs, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); paper(ctx, 0, 0, 860, 760);
+  NP.forEach(([nx, ny], i) => { const a = clamp(k * 6 - i); if (a <= 0) return; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(nx * .7 * a, ny * .2 * a, nx * a, ny * a); ctx.lineWidth = 16; ctx.strokeStyle = PCOL[i % 4]; ctx.stroke(); });
+  NP.forEach(([nx, ny], i) => { const a = clamp(k * 6 - i - .4) ; if (a <= 0) return; ctx.save(); ctx.translate(nx, ny); ctx.scale(backOut(a), backOut(a)); ctx.beginPath(); ctx.ellipse(0, 0, 125, 62, 0, 0, TAU); fillStroke(ctx, NC[i], 8); text(ctx, labs[i], 0, 2, 46, INK, INK, 0); ctx.restore(); });
+  ctx.beginPath(); ctx.ellipse(0, 0, 175, 78, 0, 0, TAU); fillStroke(ctx, FT.gold, 10); text(ctx, c, 0, 2, 50, INK, INK, 0); ctx.restore(); }
+function otter(ctx, x, y, s, t = 0) { ctx.save(); ctx.translate(x, y + Math.sin(t * 3) * 6); ctx.scale(s, s); const B = '#9a6440', L = '#e8cba6';
+  path(ctx, [[150, 0], [265, -45], [275, 0], [160, 45]]); fillStroke(ctx, B, 9); ctx.beginPath(); ctx.ellipse(20, 10, 175, 74, 0, 0, TAU); fillStroke(ctx, B, 9); ctx.beginPath(); ctx.ellipse(35, -14, 118, 42, 0, 0, TAU); ctx.fillStyle = L; ctx.fill();
+  for (const ex of [-205, -95]) { circle(ctx, ex, -88, 20); fillStroke(ctx, B, 8); } circle(ctx, -150, -40, 76); fillStroke(ctx, B, 9); ctx.beginPath(); ctx.ellipse(-150, -18, 48, 36, 0, 0, TAU); ctx.fillStyle = L; ctx.fill();
+  for (const ex of [-178, -122]) { circle(ctx, ex, -58, 9); ctx.fillStyle = INK; ctx.fill(); } ctx.beginPath(); ctx.ellipse(-150, -34, 15, 10, 0, 0, TAU); ctx.fillStyle = INK; ctx.fill(); ctx.beginPath(); ctx.arc(-150, -20, 18, .3, Math.PI - .3); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  for (const px of [-20, 40]) { ctx.beginPath(); ctx.ellipse(px, -52, 20, 28, .2, 0, TAU); fillStroke(ctx, B, 7); } ctx.beginPath(); ctx.ellipse(10, -86, 46, 26, 0, 0, TAU); fillStroke(ctx, '#ffd9c9', 7); ctx.restore(); }
+function otterText(ctx, x, y, s, rot, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); paper(ctx, 0, 0, 560, 700); text(ctx, 'SEA OTTERS', 0, -275, 72, INK, INK, 0); ctx.save(); rrect(ctx, -235, -215, 470, 210, 14); ctx.clip(); ctx.fillStyle = '#8fd0ff'; ctx.fillRect(-235, -215, 470, 210); ctx.fillStyle = '#4aa8ff'; ctx.fillRect(-235, -90, 470, 90); ctx.restore(); otter(ctx, -10, -92, .68, t); for (let i = 0; i < 7; i++) line(ctx, -225, 45 + i * 42, i === 6 ? 60 : 225, 45 + i * 42, 11, '#b9bfce'); ctx.restore(); }
+// blank sheet filled from memory, k 0..1
+function recall(ctx, x, y, s, k, rot, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); paper(ctx, 0, 0, 640, 700); text(ctx, 'WHAT I REMEMBER', 0, -285, 58, INK, INK, 0); const n = k * 8; for (let i = 0; i < 8; i++) { const a = clamp(n - i), yy = -200 + i * 64; line(ctx, -270, yy + 22, 270, yy + 22, 4, '#dfe2ea'); if (a > 0) { ctx.beginPath(); ctx.moveTo(-260, yy); for (let q = 0; q <= 500 * a * (i % 3 === 2 ? .7 : 1); q += 12) ctx.lineTo(-260 + q, yy + Math.sin(q * .13 + i) * 11); ctx.lineWidth = 9; ctx.strokeStyle = FT.purple; ctx.stroke(); } if (a > 0 && a < 1) pencil(ctx, -260 + 500 * a, yy + 8, .8); } ctx.restore(); }
+function seg(ctx, x, y, w, h, a, b, col, k = 1) { if (k <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(x - 8, y - 8, (w + 16) * k, h + 16); ctx.clip(); rrect(ctx, x, y, w, h, 14); fillStroke(ctx, col, 7); text(ctx, a, x + w / 2, y + h / 2 - 25, w < 170 ? 40 : 48, INK, INK, 0); text(ctx, b + ' min', x + w / 2, y + h / 2 + 28, w < 170 ? 38 : 46, INK, INK, 0); ctx.restore(); }
+const RDC = '#fffdf5';
+function lineMap(ctx, y, k) { const u = 28; seg(ctx, 120, y, 5 * u, 140, 'READ', '5', RDC, clamp(k * 6)); seg(ctx, 120 + 5 * u, y, 25 * u, 140, 'DRAW THE MAP', '25', MAPC, clamp((k * 6 - 1) / 5)); }
+function lineMem(ctx, y, k) { const u = 28; [[0, 5, 'READ', RDC], [5, 10, 'RECALL', MEMC], [15, 5, 'READ', RDC], [20, 10, 'RECALL', MEMC]].forEach(([s, d, l, c]) => seg(ctx, 120 + s * u, y, d * u, 140, l, '' + d, c, clamp((k * 30 - s) / d))); }
+function two(ctx, v, hot) { const base = 1000, H = 560; line(ctx, 160, base, 920, base, 12, '#fff'); [['MAP', MAPC], ['MEMORY', MEMC]].forEach(([l, c], i) => { const x = 340 + i * 400, k = v[i][1], h = H * v[i][0] / 72 * k; if (k > 0) { rrect(ctx, x - 145, base - h, 290, h, 14); fillStroke(ctx, c, 9); bigNum(ctx, Math.round(v[i][0] * k) + '%', x, base - Math.max(h, 170) + 95, i === hot ? 150 : 122, 1, i ? FT.yellow : '#fff'); } text(ctx, l + ' GROUP', x, base + 58, 45, c, INK, 6); }); }
+
+
+const RC = ['#a7f0bb', '#bfe0ff', '#ffe08a', '#ffb4b4'], RT = ['1x', '1.5x', '2x', '2.5x'], RV = [1, 1.5, 2, 2.5];
+const PP = [P1, P2, P3, Object.assign({}, STUDENT, { cols: PAL.red, hairCol: '#16161c' })];
+function temple(ctx, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); path(ctx, [[-150, -60], [0, -140], [150, -60]]); fillStroke(ctx, '#fff1cf', 8); for (let i = 0; i < 4; i++) { rrect(ctx, -125 + i * 73, -50, 32, 130, 4); fillStroke(ctx, '#fff', 7); } rrect(ctx, -160, 80, 320, 26, 4); fillStroke(ctx, '#d8d3c6', 7); ctx.restore(); }
+// lecture video on a screen. topic 0 = Rome, 1 = house prices; r = speed; p = progress 0..1
+function vid(ctx, x, y, s, t, topic, r, p, o = {}) { ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s); rrect(ctx, -430, -290, 860, 580, 34); fillStroke(ctx, '#16161c', 10);
+  ctx.save(); rrect(ctx, -400, -260, 800, 520, 18); ctx.clip(); ctx.fillStyle = topic ? '#3f5a8a' : '#8a4a5c'; ctx.fillRect(-400, -260, 800, 520); rrect(ctx, -90, -225, 460, 350, 14); fillStroke(ctx, '#fffdf5', 7); text(ctx, topic ? 'HOUSE PRICES' : 'ROMAN EMPIRE', 140, -170, 54, INK, INK, 0); topic ? icon(ctx, 5, 140, 0, 1.3) : temple(ctx, 140, 15, .92);
+  S(Object.assign({}, PROF, { x: -250, y: 200, s: 400, face: { eyes: r > 2.2 ? 'wide' : 'normal', mouth: Math.sin(t * 13 * r) > 0 ? 'o' : 'smile', look: [.5, 0], t }, arms: { L: [.4, -.1], R: [1.5 + Math.sin(t * 5 * r) * .3, .2] } }));
+  ctx.fillStyle = 'rgba(10,10,20,.75)'; ctx.fillRect(-400, 165, 800, 100); path(ctx, [[-370, 188], [-370, 240], [-325, 214]]); fillStroke(ctx, '#fff', 4); rrect(ctx, -300, 202, 660, 24, 12); fillStroke(ctx, '#6b7386', 4); if (p > .02) { rrect(ctx, -300, 202, 660 * clamp(p), 24, 12); fillStroke(ctx, FT.red, 4); }
+  ctx.restore(); ctx.restore(); }
+function words(ctx, t, x0, x1, y0, y1, n, v, sz = 46) { const WW = ['value', 'Rome', 'market', 'empire', 'price', 'army', 'law', 'trade', 'home', 'Caesar', 'cost', 'road']; for (let i = 0; i < n; i++) { const R = rng(i + 5), yy = y0 + (i + .5) / n * (y1 - y0), k = (R() + t * v) % 1; badge(ctx, WW[i % 12], lerp(x0, x1, k), yy, sz, PCOL.map((_, q) => ['#fff', '#ffe08a', '#bfe0ff', '#ffc4d0'][q])[i % 4], Math.sin(i * 2) * .06, 1); } }
+function row(ctx, i, y, k, t, prog) { if (k <= 0) return; ctx.save(); ctx.translate(540, y); ctx.scale(k, k); rrect(ctx, -430, -85, 860, 170, 26); fillStroke(ctx, RC[i], 8); text(ctx, RT[i], -315, 2, 92, INK, INK, 0); const L = 600 / RV[i]; rrect(ctx, -195, -28, L, 56, 14); fillStroke(ctx, '#fff', 7); const q = clamp(prog * RV[i]); if (q > .05) { rrect(ctx, -195, -28, L * q, 56, 14); fillStroke(ctx, FT.red, 7); } if (i) text(ctx, ['', '10 min', '7 min', '6 min'][i], -195 + L + 110, 2, 48, INK, INK, 0); else text(ctx, '14 min', 105, 2, 44, INK, INK, 0); ctx.restore(); }
+function four(ctx, vals, hot) { const base = 1000, H = 500; line(ctx, 90, base, 990, base, 12, '#fff'); vals.forEach(([v, k], i) => { const x = 200 + i * 227, h = H * v / 70 * k; if (k > 0) { rrect(ctx, x - 98, base - h, 196, h, 14); fillStroke(ctx, RC[i], 9); bigNum(ctx, Math.round(v * k) + '%', x, base - Math.max(h, 130) + 80, i === hot ? 80 : 70, 1, i === hot ? FT.yellow : '#fff'); } text(ctx, RT[i], x, base + 56, 66, RC[i], INK, 6); }); }
+function board(ctx, lt, title, vals, hot, z = 1) { applyCam(ctx, { x: 540, y: 960, z: z + lt * .015, r: 0 }, 1); fill(ctx, '#1b2a5a'); badge(ctx, title, 540, 295, 74, FT.gold, -.02, 1); text(ctx, 'average score, by video speed', 540, 405, 48, '#fff', INK, 6); four(ctx, vals, hot); src(ctx, 1165); }
+const UP = { L: [2.4, .3], R: [2.4, .3] };
+const face = (t, eyes, mouth, look = [0, -.8]) => ({ eyes, mouth, look, t });
+
+function zzz(ctx, x, y, t) { for (let i = 0; i < 3; i++) { const p = (t * .8 + i / 3) % 1; text(ctx, 'z', x + p * 120 + i * 10, y - p * 180, 50 + p * 40, '#fff', INK, 8); } }
+function moon(ctx, x, y, r) { const f = -.5693; ctx.beginPath(); ctx.arc(x, y, r, f + .9947, f + TAU - .9947); ctx.arc(x + r * .5, y - r * .32, r * .84, f + Math.PI + 1.5125, f + Math.PI - 1.5125, true); ctx.closePath(); fillStroke(ctx, '#fff3c4', 8); }
+function stars(ctx, t, n = 26) { const R = rng(4); for (let i = 0; i < n; i++) { circle(ctx, R() * 1080, 180 + R() * 900, 3 + 3 * Math.abs(Math.sin(t * 2 + i))); ctx.fillStyle = '#fff'; ctx.fill(); } }
+const NIGHT = '#232a63', DONE = '#ffb4b4', TODO = '#a7f0bb';
+const SBOX = src;
+// person in bed, (x, y) = middle of the mattress top. o.eyes 'wide'|'shut', o.wires = sensors on the head, o.col blanket, o.hair
+function bed2(ctx, x, y, s, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const b = Math.sin(t * 2.6) * 7, aw = o.eyes === 'wide';
+  rrect(ctx, -440, -210, 40, 420, 14); fillStroke(ctx, '#7c4622', 8); rrect(ctx, 400, -60, 40, 270, 14); fillStroke(ctx, '#7c4622', 8); rrect(ctx, -410, 20, 820, 120, 20); fillStroke(ctx, '#fff', 8); rrect(ctx, -390, -70, 240, 110, 46); fillStroke(ctx, '#e8f4ff', 8);
+  ctx.save(); ctx.translate(-235, -105); ctx.rotate(aw ? 0 : -.35); circle(ctx, 0, 0, 98); fillStroke(ctx, '#fff', 9); ctx.beginPath(); ctx.arc(0, 0, 100, Math.PI * 1.05, Math.PI * 1.95); ctx.quadraticCurveTo(30, -52, -96, -18); fillStroke(ctx, o.hair || '#3b2417', 8);
+  for (const d of [-1, 1]) { if (aw) { circle(ctx, d * 36 + 6, 6, 24); fillStroke(ctx, '#fff', 6); circle(ctx, d * 36 + 10, 0, 10); ctx.fillStyle = INK; ctx.fill(); } else { ctx.beginPath(); ctx.arc(d * 34 + 6, 4, 17, .2, Math.PI - .2); ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.stroke(); } }
+  if (aw) line(ctx, -12, 56, 26, 56, 8); else { ctx.beginPath(); ctx.arc(6, 38, 18, .2, Math.PI - .2); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); }
+  const wr = aw ? 0 : .35, WX = o.wires ? o.wires[0] * Math.cos(wr) - o.wires[1] * Math.sin(wr) : 0, WY = o.wires ? o.wires[0] * Math.sin(wr) + o.wires[1] * Math.cos(wr) : 0; if (o.wires) [[-62, -62, FT.red], [0, -92, FT.yellow], [62, -62, FT.green]].forEach(([a, c, k], i) => { ctx.beginPath(); ctx.moveTo(a, c); ctx.quadraticCurveTo(a + 60, c - 150 - i * 20, WX + i * 26, WY); ctx.lineWidth = 14; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = k; ctx.stroke(); circle(ctx, a, c, 17); fillStroke(ctx, k, 6); }); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-160, 90); ctx.quadraticCurveTo(-170, -60 - b, -20, -75 - b); ctx.quadraticCurveTo(180, -95 - b, 400, -20); ctx.lineTo(400, 90); ctx.closePath(); fillStroke(ctx, o.col || FT.purple, 9); ctx.restore(); }
+// sleep monitor with brain waves
+function monitor(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -30, 150, 60, 70, 6); fillStroke(ctx, '#6b7386', 8); rrect(ctx, -210, -160, 420, 320, 26); fillStroke(ctx, '#16161c', 9); ctx.save(); rrect(ctx, -185, -135, 370, 270, 12); ctx.clip(); ctx.fillStyle = '#0f3d33'; ctx.fillRect(-185, -135, 370, 270);
+  [[-70, FT.red], [0, FT.yellow], [70, '#5cc97c']].forEach(([yy, c], i) => { ctx.beginPath(); for (let q = -185; q <= 185; q += 5) { const v = Math.sin(q * .07 + t * 9 + i * 2) * 14 + Math.sin(q * .19 + t * 13 + i) * 12; q === -185 ? ctx.moveTo(q, yy + v) : ctx.lineTo(q, yy + v); } ctx.lineWidth = 8; ctx.strokeStyle = c; ctx.stroke(); }); ctx.restore(); ctx.restore(); }
+// list on paper. k 0..1 written; done = green ticks, else empty boxes
+function list(ctx, x, y, s, title, items, done, k, rot = 0, col = FT.gold) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); const n = items.length, h = 190 + n * 112; paper(ctx, 0, 0, 660, h); ctx.fillStyle = col; rrect(ctx, -326, -h / 2 + 4, 652, 116, 12); ctx.fill(); text(ctx, title, 0, -h / 2 + 64, 68, INK, INK, 0);
+  items.forEach((it, i) => { const a = clamp(k * n - i), yy = -h / 2 + 195 + i * 112; if (a <= 0) return; rrect(ctx, -282, yy - 34, 68, 68, 12); fillStroke(ctx, '#fff', 8); if (done) check(ctx, -246, yy - 4, 1.05, a); ctx.save(); ctx.beginPath(); ctx.rect(-190, yy - 60, 500 * a, 120); ctx.clip(); ctx.textAlign = 'left'; ctx.font = '700 58px Poppins'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1b1640'; ctx.fillText(it, -180, yy + 2); ctx.restore(); if (a < 1) pencil(ctx, -180 + 430 * a, yy + 26, .8); }); ctx.restore(); }
+const TD = ['study for quiz', 'call grandma', 'pack my bag', 'do laundry'], DN = ['went to class', 'ate lunch', 'did homework', 'went running'];
+const FLOAT = [['quiz!', '#ffe08a'], ['laundry', '#bfe0ff'], ['call grandma', '#ffc4d0'], ['pack bag', '#c9b8ff']];
+function night(ctx, lt, t, z = 1, k = .03) { cam0(ctx, lt, NIGHT, z, k, 0); stars(ctx, t); }
+function timer(ctx, x, y, r, k) { circle(ctx, x, y, r); fillStroke(ctx, '#fff', 12); ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r * .82, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.closePath(); ctx.fillStyle = FT.red; ctx.fill(); circle(ctx, x, y, r * .56); fillStroke(ctx, '#fff', 8); text(ctx, '5', x, y - r * .1, r * .58, INK, INK, 0); text(ctx, 'min', x, y + r * .28, r * .24, INK, INK, 0); }
+// two bars: average minutes to fall asleep
+function sleepBars(ctx, lt, title, a, b, hot, z = 1) { applyCam(ctx, { x: 540, y: 960, z: z + lt * .015, r: 0 }, 1); fill(ctx, '#1b2a5a'); badge(ctx, title, 540, 295, 66, FT.gold, -.02, 1); text(ctx, 'average, first night in the lab', 540, 400, 46, '#fff', INK, 6); const base = 1000, H = 500; line(ctx, 160, base, 920, base, 12, '#fff');
+  [[25, a, 'DONE LIST', DONE], [16, b, 'TO-DO LIST', TODO]].forEach(([v, k, l, c], i) => { const x = 330 + i * 420, h = H * v / 25 * k; if (k > 0) { rrect(ctx, x - 145, base - h, 290, h, 14); fillStroke(ctx, c, 9); bigNum(ctx, '' + Math.round(v * k), x, base - Math.max(h, 190) + 95, i === hot ? 170 : 140, 1, i ? FT.yellow : '#fff'); if (k > .9) text(ctx, 'minutes', x, base - 45, 54, INK, INK, 0); } text(ctx, l, x, base + 58, 56, c, INK, 6); }); src(ctx, 1165); }
+
+// A hook
+SHOTS.push(mk(0, 1.96, 'cut', (ctx, lt, t) => {
+  night(ctx, lt, t, 1.0, .05); badge(ctx, "CAN'T SLEEP?", 540, 300, 118, FT.gold, -.03, 1); moon(ctx, 870, 500, 80); bed2(ctx, 540, 1040, 1.06, t, { eyes: 'wide' }); [[250, 640, .01], [560, 520, .1], [390, 775, .5], [840, 800, .85]].forEach(([x, y, at], i) => badge(ctx, FLOAT[i][0], x + Math.sin(t * 5 + i * 2) * 14, y + Math.cos(t * 6 + i) * 12, 58, FLOAT[i][1], Math.sin(t * 7 + i) * .06, i ? pop(lt, at) : 1));
+}));
+SHOTS.push(mk(1.96, 2.88, 'whip', (ctx, lt, t) => {
+  cam0(ctx, lt, '#ffe08a', 1.0, .05, 0); badge(ctx, 'GRAB A PEN', 540, 300, 120, FT.gold, -.03, 1); list(ctx, 540, 780, 1.0, 'TOMORROW', TD, false, .25 + lt * .5, -.03, FT.gold); S(Object.assign({}, P1, { x: 540, y: 1880, s: 440, face: face(t, 'happy', 'grin'), arms: UP }));
+}));
+// B study
+SHOTS.push(mk(2.88, 4.64, 'whip', (ctx, lt, t) => {
+  cam0(ctx, lt, '#c9b8ff', 1.0, .03, 0); badge(ctx, '2018 STUDY', 540, 310, 112, FT.gold, -.02, 1); path(ctx, [[160, 680], [540, 470], [920, 680]]); fillStroke(ctx, '#2f6b57', 10); rrect(ctx, 170, 680, 740, 110, 6); fillStroke(ctx, '#fff1cf', 9); text(ctx, 'BAYLOR UNIVERSITY', 540, 736, 62, INK, INK, 0); rrect(ctx, 210, 790, 660, 300, 4); fillStroke(ctx, '#d8d3c6', 9); for (let i = 0; i < 5; i++) { rrect(ctx, 232 + i * 143, 790, 48, 300, 8); fillStroke(ctx, '#fff', 8); } rrect(ctx, 150, 1090, 780, 44, 8); fillStroke(ctx, '#b9b3a4', 9); src(ctx, 1200); trio(ctx, t, 1860);
+}));
+SHOTS.push(mk(4.64, 6.0, 'cut', (ctx, lt, t) => {
+  cam0(ctx, lt, '#bfe0ff', 1.0, .035, 0); const k = easeInOut(clamp(lt / .6)); bigNum(ctx, '' + Math.round(57 * k), 540, 490, 300); badge(ctx, 'ADULTS, AGES 18 TO 30', 540, 725, 66, FT.gold, .02, 1); for (let i = 0; i < 18; i++) { const a = clamp(k * 18 - i); if (a > 0) S(Object.assign({}, PP[i % 4], { x: 170 + (i % 9) * 92, y: 1010 + Math.floor(i / 9) * 190, s: 190 * a, face: face(t, 'normal', 'smile', [0, 0]), arms: still })); } trio(ctx, t, 1870);
+}));
+SHOTS.push(mk(6.0, 8.88, 'whip', (ctx, lt, t) => {
+  night(ctx, lt, t, 1.0, .02); badge(ctx, 'ONE NIGHT IN A SLEEP LAB', 540, 300, 64, FT.gold, -.02, 1); monitor(ctx, 760, 620, 1.0, t); bed2(ctx, 540, 1010, 1, t, { eyes: 'wide', wires: [350, -190], hair: HC[1], col: FT.blue }); badge(ctx, 'sensors show when you fall asleep', 540, 1190, 48, '#fff', 0, pop(lt, .9));
+}));
+// C the writing
+SHOTS.push(mk(8.88, 11.01, 'whip', (ctx, lt, t) => {
+  cam0(ctx, lt, '#d9d2ff', 1.0, .03, 0); badge(ctx, 'BEFORE BED: WRITE', 540, 300, 84, FT.gold, -.02, 1); timer(ctx, 540, 740, 300, clamp(1 - lt * .35)); pencil(ctx, 900, 980, 1.7); badge(ctx, 'pencil and paper', 540, 1140, 56, '#fff', 0, pop(lt, .7)); trio(ctx, t, 1870);
+}));
+SHOTS.push(mk(11.01, 12.9, 'whip', (ctx, lt, t) => {
+  cam0(ctx, lt, DONE, 1.0, .03, 0); badge(ctx, 'GROUP 1: ALREADY DONE', 540, 295, 70, '#fff', -.02, 1); list(ctx, 540, 770, 1.12, 'DONE LIST', DN, true, clamp(.12 + lt / 1.4), -.02, '#ff8a8a'); S(Object.assign({}, P2, { x: 540, y: 1870, s: 440, face: face(t, 'normal', 'smile'), arms: still }));
+}));
+SHOTS.push(mk(12.9, 14.88, 'whip', (ctx, lt, t) => {
+  cam0(ctx, lt, TODO, 1.0, .03, 0); badge(ctx, 'GROUP 2: STILL TO DO', 540, 295, 72, '#fff', .02, 1); list(ctx, 540, 740, 1.05, 'TO-DO LIST', TD, false, clamp(.12 + lt / 1.4), .02, '#5cc97c'); badge(ctx, 'for tomorrow + the next few days', 540, 1165, 50, FT.gold, 0, pop(lt, .8)); S(Object.assign({}, P3, { x: 540, y: 1870, s: 440, face: face(t, 'normal', 'smile'), arms: still }));
+}));
+SHOTS.push(mk(14.88, 17.2, 'whip', (ctx, lt, t) => {
+  const off = clamp((lt - .4) / .15); cam0(ctx, lt, mix('#ffe08a', NIGHT, off), 1.0, .025, 0); if (off > .5) { stars(ctx, t); moon(ctx, 220, 560, 90); } badge(ctx, 'LIGHTS OUT, 10:30 PM', 540, 300, 76, FT.gold, -.02, 1); monitor(ctx, 760, 620, 1.0, t);
+  [[P2, FT.red, HC[1], 'done list', DONE, 290], [P3, FT.green, HC[2], 'to-do list', TODO, 800]].forEach(([p, col, h, l, c, x], i) => { bed2(ctx, x, 1010, .53, t, { eyes: i && off > .5 && lt > 1.6 ? 'shut' : 'wide', wires: i ? [60, -300] : [715, -560], hair: h, col }); badge(ctx, l, x, 1185, 58, c, 0, 1); });
+}));
+// D results
+SHOTS.push(mk(17.2, 19.76, 'whip', (ctx, lt, t) => {
+  sleepBars(ctx, lt, 'TIME TO FALL ASLEEP', easeInOut(clamp((lt - .5) / 1.3)), 0, 0); bed2(ctx, 540, 1650, .8, t, { eyes: 'wide', hair: HC[1], col: FT.red });
+}));
+SHOTS.push(mk(19.76, 21.68, 'cut', (ctx, lt, t) => {
+  sleepBars(ctx, lt, 'TIME TO FALL ASLEEP', 1, easeInOut(clamp((lt - .6) / .75)), 1, 1.02); bed2(ctx, 540, 1650, .8, t, { eyes: lt > 1.3 ? 'shut' : 'wide', hair: HC[2], col: FT.green }); if (lt > 1.3) zzz(ctx, 450, 1600, t);
+}));
+SHOTS.push(mk(21.68, 23.04, 'whip', (ctx, lt, t) => {
+  night(ctx, lt, t, 1.0, .05); bigNum(ctx, '' + Math.round(9 * clamp(lt / .4)), 540, 510, 420); badge(ctx, 'MINUTES FASTER', 540, 800, 96, TODO, -.02, 1); src(ctx, 930); bed2(ctx, 540, 1130, .62, t, { eyes: 'shut', hair: HC[2], col: FT.green });
+}));
+// E why
+SHOTS.push(mk(23.04, 24.96, 'whip', (ctx, lt, t) => {
+  night(ctx, lt, t, 1.0, .03); badge(ctx, 'WHY? THE LIKELY REASON', 540, 300, 66, FT.gold, -.02, 1); brainShape(ctx, 540, 780, 1.2, .2 + .2 * Math.sin(t * 10)); badge(ctx, 'unfinished', 540, 780, 84, '#ffe08a', -.04, pop(lt, 1.3)); S(Object.assign({}, P1, { x: 540, y: 1870, s: 460, face: face(t, 'wide', 'flat'), arms: still }));
+}));
+SHOTS.push(mk(24.96, 26.64, 'cut', (ctx, lt, t) => {
+  night(ctx, lt, t, 1.02, .05); badge(ctx, 'STUCK ON REPEAT', 540, 300, 86, FT.gold, .02, 1); brainShape(ctx, 540, 770, 1.2, .2); FLOAT.forEach(([w, c], i) => { const a = t * 3.2 + i * TAU / 4; badge(ctx, w, 540 + Math.cos(a) * 270, 770 + Math.sin(a) * 280, 60, c, Math.sin(t * 30 + i) * .06, 1); }); S(Object.assign({}, P1, { x: 540, y: 1870, s: 460, face: face(t, 'wide', 'o', [Math.sin(t * 18) * .8, -.8]), arms: UP }));
+}));
+SHOTS.push(mk(26.64, 27.84, 'whip', (ctx, lt, t) => {
+  cam0(ctx, lt, '#d9d2ff', 1.0, .04, 0); badge(ctx, 'WRITE THEM DOWN', 540, 300, 90, FT.gold, -.02, 1); brainShape(ctx, 270, 740, .72, 1); list(ctx, 765, 770, .72, 'TO DO', TD, false, clamp(lt / .9), .02, '#5cc97c'); FLOAT.forEach(([w, c], i) => { const k = easeInOut(clamp((lt - i * .2) / .3)); if (k < 1) badge(ctx, w, lerp(270, 740, k), lerp(600 + i * 95, 650 + i * 80, k), 46, c, 0, 1 - k * .5); }); S(Object.assign({}, P1, { x: 540, y: 1870, s: 460, face: face(t, 'happy', 'smile'), arms: still }));
+}));
+SHOTS.push(mk(27.84, 29.28, 'whip', (ctx, lt, t) => {
+  night(ctx, lt, t, 1.0, .04); badge(ctx, 'ON PAPER.', 540, 480, 130, FT.yellow, -.04, 1); badge(ctx, 'OFF YOUR MIND.', 540, 730, 104, TODO, .03, pop(lt, .6)); bed2(ctx, 540, 1080, .8, t, { eyes: lt > .6 ? 'shut' : 'wide' }); if (lt > .6) zzz(ctx, 430, 1010, t);
+}));
+// F fix
+SHOTS.push(mk(29.28, 30.9, 'whip', (ctx, lt, t) => {
+  cam0(ctx, lt, '#7d62ff', 1.0, .04, 0); badge(ctx, 'TONIGHT: 5 MINUTES', 540, 300, 80, FT.gold, -.02, 1); timer(ctx, 540, 760, 310, clamp(1 - lt * .3)); S(Object.assign({}, P1, { x: 540, y: 1870, s: 460, face: face(t, 'happy', 'smile'), arms: UP }));
+}));
+SHOTS.push(mk(30.9, 32.18, 'cut', (ctx, lt, t) => {
+  cam0(ctx, lt, '#7d62ff', 1.02, .04, 0); badge(ctx, "WRITE TOMORROW'S LIST", 540, 300, 70, FT.gold, .02, 1); list(ctx, 540, 770, 1.12, 'TOMORROW', ['flash cards', 'pack my bag', 'math quiz', 'call grandma'], false, clamp(.3 + lt / 1.2), -.02, FT.gold); S(Object.assign({}, P1, { x: 540, y: 1870, s: 440, face: face(t, 'happy', 'grin'), arms: still }));
+}));
+// G send
+SHOTS.push(mk(32.18, 36.0, 'whip', (ctx, lt, t) => {
+  night(ctx, lt, t, 1.02, .012); rrect(ctx, 90, 260, 900, 230, 30); fillStroke(ctx, '#fff', 8); text(ctx, "send this to the friend who's", 540, 335, 56, INK, INK, 0); text(ctx, 'wide awake at 2 a.m.', 540, 418, 66, FT.purple, INK, 0);
+  clock(ctx, 820, 690, 125, 2, 0); bed2(ctx, 540, 1070, 1, t, { eyes: 'wide', col: FT.blue }); if (lt < 2) FLOAT.slice(0, 2).forEach(([w, c], i) => badge(ctx, w, 260 + i * 270, 640 + i * 110 + Math.sin(t * 6 + i) * 12, 58, c, Math.sin(t * 7 + i) * .06, 1)); else list(ctx, 400, 720, .42 * pop(lt, 2), 'TO DO', TD, false, 1, -.05, '#5cc97c'); if (lt > .8) badge(ctx, 'Follow @flash_them_cards', 540, 1480, 58, FT.gold, .01, pop(lt, .8));
+}));
