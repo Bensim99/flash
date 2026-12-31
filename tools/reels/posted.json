@@ -345,5 +345,15 @@
   "hook_formula": "cold open with the result",
   "source": "https://castel.psych.ucla.edu/wp-content/uploads/sites/111/2022/03/Applied-Cognitive-Psychology-2021-Murphy-Learning-in-double-time-The-effect-of-lecture-video-speed-on-immediate-and.pdf (Murphy, Hoover, Agadzhanyan, Kuehn & Castel 2022, Applied Cognitive Psychology 36(1), 69-82, Experiment 1; the 'too fast to follow' reason is the authors' likely explanation)",
   "media_id": "18358248277281606"
+ },
+ {
+  "id": "034",
+  "date": "2026-12-31",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "Bedtime to-do list: 57 adults aged 18-30, one night in a Baylor University sleep lab; 5 minutes of writing before a 10:30 pm lights out, half listed finished tasks, half listed tasks still to do (tomorrow and next few days); sensors: asleep in about 25 vs 16 minutes; On paper. Off your mind.",
+  "hook_formula": "name the viewer + quick fix",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411/ (Scullin et al. 2018, Journal of Experimental Psychology: General 147(1), 139-146; 25.09 vs 15.82 min, p=.02; the 'unfinished jobs' reason is the likely explanation, not proven)",
+  "media_id": "18122252324040273"
  }
 ]
