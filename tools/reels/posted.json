@@ -375,5 +375,15 @@
   "hook_formula": "contrarian (myth)",
   "source": "https://core.ac.uk/download/70653523.pdf (Lally, van Jaarsveld, Potts & Wardle 2010, European Journal of Social Psychology 40, 998-1009, doi 10.1002/ejsp.674; 82 analysed, 39 good fits, median 66 days to 95% of plateau, IQR 39-102; values past day 84 are model estimates; miss = -0.29 points on a 0-42 scale)",
   "media_id": "18449595874196452"
+ },
+ {
+  "id": "037",
+  "date": "2027-01-01",
+  "slot": "19:00",
+  "kind": "explainer",
+  "gag": "Fixed mistakes come back: 50 Duke undergraduates answered 120 science questions (38% right) and saw the correct answer for 6 s after each; 25 retook the quiz 6 minutes later, 25 a week later; mistakes corrected 86% vs 56%; Fixed once isn't fixed.",
+  "hook_formula": "mistake",
+  "source": "https://scispace.com/pdf/the-hypercorrection-effect-persists-over-a-week-but-high-3hxdkh7nbu.pdf (Butler, Fazio & Marsh 2011, Psychonomic Bulletin & Review 18, 1238-1244, doi 10.3758/s13423-011-0173-y; errors corrected .86 vs .56, t(48) = 9.13; authors suggest repeated retrieval practice with feedback)",
+  "media_id": "18364579315169173"
  }
 ]
