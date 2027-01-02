@@ -385,5 +385,15 @@
   "hook_formula": "mistake",
   "source": "https://scispace.com/pdf/the-hypercorrection-effect-persists-over-a-week-but-high-3hxdkh7nbu.pdf (Butler, Fazio & Marsh 2011, Psychonomic Bulletin & Review 18, 1238-1244, doi 10.3758/s13423-011-0173-y; errors corrected .86 vs .56, t(48) = 9.13; authors suggest repeated retrieval practice with feedback)",
   "media_id": "18364579315169173"
+ },
+ {
+  "id": "038",
+  "date": "2027-01-02",
+  "slot": "13:00",
+  "kind": "explainer",
+  "gag": "One good night of sleep won't save your test: 88 MIT students in one chemistry class wore sleep trackers for a 14-week semester, sleep compared with 8 quizzes + 3 midterms; night before = no significant link, month before midterms = longer sleepers tended to score higher; earlier-bedtime half 77% vs later half 71% (split at 1:47 am); a link, not proof; Not one night. Every night.",
+  "hook_formula": "contrarian",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6773696 (Okano, Kaczmarzyk, Dave, Gabrieli & Grossman 2019, npj Science of Learning 4:16; night before midterms all rs < .20, ps > .05; month before, duration rs .25-.34; bedtime median split 77.25 vs 70.68, p = .01)",
+  "media_id": "18094299341710077"
  }
 ]
